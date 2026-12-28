@@ -44,7 +44,7 @@ const numbered = sections.map((s, i) => ({ id: slug(s.title), heading: `${i + 1}
         }
       </ul>
     </nav>
-    <div class="flex flex-col gap-7 lg:gap-9">
+    <div class="flex max-w-[800px] flex-col gap-7 lg:gap-9">
       <slot />
       {
         numbered.map((s) => (

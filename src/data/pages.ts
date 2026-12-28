@@ -1,29 +1,25 @@
 import { profilePath, psychiatrists, type Doctor } from '../config/doctors.ts';
+import { settings } from '../config/settings.ts';
+import { withCountryCode } from '../lib/phone.ts';
 
-/**
- * Every page: its address, code, title and description. The layout, the menus, the sitemap and the build checks read it.
- *
- * `area` decides the rules a page follows:
- *  - 'google': Google and Meta ads. The stricter wording rules, and tracking on the live site.
- *  - 'care':   Meta ads only, under /care/. No Google page links here, no tracking, not in the sitemap.
- */
-export type Area = 'google' | 'care';
+const phone = withCountryCode(settings.phone);
+
+/** Every page: its address, code, title and description. The layout, the menus, the sitemap and the build checks read it. */
 export type Photo = 'waiting-hall' | 'consultation-room' | 'ward';
 
 export interface PageInfo {
   path: string;
   /** Page code, the "Ref:" line in WhatsApp. '' for the privacy notice and the terms. */
   code: string;
-  area: Area;
   title: string;
   /** '' on the 404 page, which needs none. */
   description: string;
   photo?: Photo;
-  /** Lead source code of a /care/ page. */
-  source?: string;
+  /** On a doctor's profile: the name that its WhatsApp buttons type. */
+  doctor?: string;
 }
 
-const page = (p: Omit<PageInfo, 'area'> & { area?: Area }): PageInfo => ({ area: 'google', ...p });
+const page = (p: PageInfo): PageInfo => p;
 
 export const pages = {
   home: page({
@@ -47,7 +43,7 @@ export const pages = {
     photo: 'consultation-room',
     title: 'Book a Psychiatrist Consultation in LB Nagar | Bharosa',
     description:
-      'Request a call back or call +91 95050 58886 to see a psychiatrist in Karmanghat, LB Nagar. OPD Monday to Saturday, 9 AM to 9 PM.',
+      `Request a call back or call ${phone} to see a psychiatrist in Karmanghat, LB Nagar. OPD Monday to Saturday, 9 AM to 9 PM.`,
   }),
   emergency: page({
     path: '/emergency/',
@@ -55,7 +51,7 @@ export const pages = {
     photo: 'waiting-hall',
     title: '24x7 Psychiatric Emergency in LB Nagar, Hyderabad | Bharosa',
     description:
-      'In a mental health crisis, call +91 95050 58886 any time. Psychiatric emergency care in Karmanghat, LB Nagar, open day and night.',
+      `In a mental health crisis, call ${phone} any time. Psychiatric emergency care in Karmanghat, LB Nagar, open day and night.`,
   }),
   inpatient: page({
     path: '/inpatient-care/',
@@ -137,44 +133,14 @@ export const pages = {
     title: 'Page Not Found | Bharosa Neuro Psychiatry Hospital',
     description: '',
   }),
-  careAlcohol: page({
-    path: '/care/alcohol/',
-    code: 'ALC',
-    area: 'care',
-    source: 'BLN-ALC-M',
-    photo: 'ward',
-    title: 'Alcohol De-addiction Care in LB Nagar, Hyderabad | Bharosa',
-    description:
-      'Medical care for alcohol dependence in Karmanghat, LB Nagar: supervised withdrawal care, therapy, family sessions and follow-ups.',
-  }),
-  careDrugs: page({
-    path: '/care/drugs/',
-    code: 'DRG',
-    area: 'care',
-    source: 'BLN-DRG-M',
-    photo: 'ward',
-    title: 'Drug De-addiction Care in LB Nagar, Hyderabad | Bharosa',
-    description:
-      'Medical care for dependence on cannabis, opioids, other drugs and tobacco in Karmanghat, LB Nagar, with family support.',
-  }),
-  careProgramme: page({
-    path: '/care/100-day-programme/',
-    code: 'HDP',
-    area: 'care',
-    source: 'BLN-HDP-M',
-    photo: 'waiting-hall',
-    title: '100-Day Treatment Programme in LB Nagar | Bharosa',
-    description:
-      'A longer programme of hospital care, therapy and follow-ups in Karmanghat, LB Nagar, for people at risk of relapse.',
-  }),
 } as const satisfies Record<string, PageInfo>;
 
 export function profilePage(d: Doctor): PageInfo {
   return {
     path: profilePath(d),
     code: 'DOC',
-    area: 'google',
     photo: 'consultation-room',
+    doctor: d.name,
     title: `${d.name}, Psychiatrist in LB Nagar | Bharosa`,
     description: `${d.name}, ${d.role}: degrees, registration, languages and OPD days at Bharosa Neuro Psychiatry Hospital, Karmanghat.`,
   };
@@ -182,9 +148,9 @@ export function profilePage(d: Doctor): PageInfo {
 
 export const allPages: readonly PageInfo[] = [...Object.values(pages), ...psychiatrists.map(profilePage)];
 
-/** Addresses the sitemap lists: the Google pages, without the 404 page and without profiles that nothing links to. */
+/** Addresses the sitemap lists: every page except the 404 page and profiles that nothing links to. */
 export const sitemapPaths: readonly string[] = allPages
-  .filter((p) => p.area === 'google' && p.code !== '404')
+  .filter((p) => p.code !== '404')
   .map((p) => p.path)
   .filter((path) => !psychiatrists.some((d) => !d.listed && profilePath(d) === path));
 

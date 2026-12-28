@@ -58,14 +58,17 @@ export const unconfirmed: readonly Claim[] = [
   { claim: 'NABH Entry Level Pre-Accredited (question 12)', where: 'Home', confirmed: false },
   { claim: 'Times of India health award 2026', where: 'Home', confirmed: false },
   { claim: 'OPD 9 AM to 9 PM, Monday to Saturday', where: 'Every page', confirmed: false },
-  { claim: 'Day care 10 AM to 4 PM, Monday to Saturday', where: 'Every page', confirmed: false },
+  { claim: 'Day care 10 AM to 4 PM, Monday to Saturday, at LB Nagar (the brief also speaks of day care at Banjara Hills)', where: 'Every page', confirmed: false },
   { claim: 'Call back "usually within 2 hours"', where: 'Form, /consultation/', confirmed: false },
-  { claim: 'Dr. B. Nikitha Reddy: 6+ years, MD from IMH Visakhapatnam, portrait (question 11)', where: 'Home, /doctors/, profile', confirmed: false },
-  { claim: 'Dr. A. Uday Kiran: 10+ years', where: 'Home, /doctors/, profile, About', confirmed: false },
   { claim: 'English, Telugu and Hindi at LB Nagar', where: 'Most pages', confirmed: false },
   { claim: 'A team on site day and night', where: 'Home, /psychiatry-services/, /emergency/', confirmed: false },
   { claim: 'Which therapies run at LB Nagar', where: '/counselling/, /child-and-teen/, /day-care/', confirmed: false },
   { claim: 'Email contact@bharosahospitals.com', where: 'Footer, /visit/, privacy, terms', confirmed: false },
+  // From the doctors' own websites. Their texts are in src/data/portfolios.ts.
+  { claim: 'Dr. B. Nikitha Reddy: 6+ years, MD from IMH Visakhapatnam, portrait (question 11). Conditions, services, quote and training from the doctor’s own site', where: 'Home, /doctors/, profile', confirmed: false },
+  { claim: 'Dr. A. Uday Kiran: 10+ years, languages, training dates, book "Peace of Mind Formula"', where: 'Home, /doctors/, profile, About', confirmed: false },
+  { claim: 'Dr. Rahul Patley: 41 articles, 35 chapters, 2 books, posts at NIMHANS and Monash Health', where: 'Profile', confirmed: false },
+  { claim: 'Dr. Rajkumar Garkipati: still works at Bharosa LB Nagar; registration number, training, research', where: 'Profile (nothing links to it)', confirmed: false },
 ];
 
 export interface Approval {
@@ -78,22 +81,23 @@ export const approvals: readonly Approval[] = [
   { wording: 'FAQ answers on the service pages', who: 'Dr. A. Uday Kiran', approved: false },
   { wording: 'The lists of signs and the therapy descriptions', who: 'Dr. A. Uday Kiran', approved: false },
   { wording: '"What the first visit covers" and "Support for carers" on /older-adults/', who: 'Dr. A. Uday Kiran', approved: false },
-  { wording: 'All text on the /care/ pages', who: 'Dr. A. Uday Kiran', approved: false },
-  { wording: 'The privacy notice as designed, and that it may name Wanexa (section 7)', who: 'Bharosa and legal', approved: false },
+  { wording: 'Each doctor’s profile: what they treat, their services, quote and training', who: 'The doctor it is about', approved: false },
+  { wording: 'The privacy notice', who: 'Bharosa and legal', approved: false },
   {
     wording:
-      'Added to the privacy notice while building: "Some pages do not use this tag." (sections 3 to 5), "and keeps a cookie that remembers the ad you came from" (3), "It uses cookies to tell one visit from another." (4)',
+      'Changed in the privacy notice while building: cookies of the Google tag (sections 3 and 4), the code for ads and pages (2), Google’s map (section "Google Maps"), when WhatsApp gets the name and number, and "our messaging provider" instead of its name',
     who: 'Bharosa and legal',
     approved: false,
   },
   { wording: 'The terms of use, sections 6 and 9 above all', who: 'Bharosa and legal', approved: false },
-  { wording: 'Added while building: WhatsApp buttons type "<code>: Enquiry from the website"', who: 'Arjun', approved: false },
+  { wording: 'Added while building: WhatsApp buttons type "<code>: Enquiry from the website", and "Doctor: <name>" on a doctor’s card or profile', who: 'Arjun', approved: false },
   { wording: 'Added while building: "Show the map here" on the map of /visit/', who: 'Arjun', approved: false },
-  { wording: 'The lead source codes (BLN-…)', who: 'Whoever sorts leads in Wanexa', approved: false },
+  { wording: 'Added while building: "Come any time, or call us on the way" and "Still unsure? Call us, day or night" on /emergency/', who: 'Arjun', approved: false },
+  { wording: 'The lead source codes BLN-WEB-G and BLN-WEB', who: 'Whoever sorts the leads', approved: false },
 ];
 
 export interface Question {
-  /** Number in CLAUDE.md, section 6. */
+  /** Number in CLAUDE.md, section 6. Questions 5 to 9 were about Meta, which this site no longer serves. */
   id: number;
   question: string;
   /** What the site does until there is an answer. */
@@ -105,12 +109,7 @@ export const questions: readonly Question[] = [
   { id: 1, question: 'Which WhatsApp number gets the leads: 95050 58886 or 63049 39820?', now: 'WhatsApp opens without a contact', answered: false },
   { id: 2, question: 'Which domain?', now: 'Preview address only', answered: false },
   { id: 3, question: 'Registered address, Clinical Establishment Reg. No. and GSTIN, exactly as in the Google verification?', now: 'Hidden', answered: false },
-  { id: 4, question: 'Dr. Priyanka and Dr. Madhu Vamsi Ganduri: on the site or not? And Dr. Raj Kumar?', now: 'Two pages that nothing links to, no Dr. Raj Kumar', answered: false },
-  { id: 5, question: 'Meta pixel on /care/: strip the address, use neutral addresses, or leave it off?', now: 'Off', answered: false },
-  { id: 6, question: 'Should /care/ have the Google Ads tag, when it gets no Google traffic?', now: 'Off', answered: false },
-  { id: 7, question: 'Should /care/ move to its own subdomain, so that Google never meets it?', now: 'Same site', answered: false },
-  { id: 8, question: 'Will Meta retarget these visitors?', now: 'The privacy notice says no', answered: false },
-  { id: 9, question: '"Severe alcohol withdrawal" as a reason to come: on which pages?', now: 'On /care/alcohol/ only', answered: false },
+  { id: 4, question: 'Dr. Priyanka, Dr. Madhu Vamsi Ganduri and Dr. Rajkumar Garkipati: list them (settings.listDoctor) or delete their pages?', now: 'Three pages that nothing links to', answered: false },
   { id: 10, question: 'A line about ECT on /inpatient-care/?', now: 'Hidden', answered: false },
   { id: 11, question: 'Dr. B. Nikitha Reddy: years of experience, college, and is the portrait a real photo?', now: "The brief's facts and the current portrait", answered: false },
   { id: 12, question: 'NABH: "Entry Level Pre-Accredited" or "accredited"? Certificate number?', now: "The brief's wording, no number", answered: false },
@@ -125,6 +124,7 @@ export interface Chore {
 /** Things no check can see. */
 export const chores: readonly Chore[] = [
   { chore: 'Test the form on a real Android phone (Chrome) and a real iPhone (Safari), also with pop-ups blocked', done: false },
+  { chore: 'Run "pnpm check" and "pnpm test:browser" on the version that goes live', done: false },
   { chore: 'Google Ads account: automatic enhanced conversions off, and no GA4 events imported as a second set of conversions', done: false },
   { chore: 'GA4 property: "Enhanced measurement" and Google signals off, because it records the addresses of links', done: false },
   { chore: 'Hosting: security logs kept for at least one year, or privacy section 11 changed', done: false },

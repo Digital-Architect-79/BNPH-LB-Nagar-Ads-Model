@@ -1,11 +1,14 @@
 ---
 import type { ComponentProps } from 'astro/types';
 import { pageAt } from '@/data/pages';
-import { whatsappHref } from '@/lib/links';
+import { whatsappLink } from '@/lib/links';
 import Button from './Button.astro';
 
-type Props = Omit<ComponentProps<typeof Button>, 'href' | 'icon'>;
-const { ...rest } = Astro.props;
+interface Props extends Omit<ComponentProps<typeof Button>, 'href' | 'icon'> {
+  /** The doctor the message is about. */
+  doctor?: string;
+}
+const { doctor, ...rest } = Astro.props;
 ---
 
-<Button href={whatsappHref(pageAt(Astro.url.pathname))} icon="chat" target="_blank" rel="noopener" data-action="whatsapp" {...rest}><slot /></Button>
+<Button {...whatsappLink(pageAt(Astro.url.pathname), doctor)} icon="chat" {...rest}><slot /><span class="sr-only"> (opens in a new tab)</span></Button>

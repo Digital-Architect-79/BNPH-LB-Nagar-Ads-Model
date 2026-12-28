@@ -2,7 +2,7 @@ import { getImage } from 'astro:assets';
 import { place } from '@/data/images';
 import type { Photo } from '@/data/pages';
 
-const widths = [480, 640, 828, 1080, 1280];
+const widths = [480, 640, 828, 1080];
 
 /**
  * The hero photo in the sizes browsers may pick from. On phones it sits behind an almost solid wash,
@@ -10,7 +10,7 @@ const widths = [480, 640, 828, 1080, 1280];
  */
 export async function heroImage(photo: Photo) {
   const src = place(photo);
-  const make = (format: 'avif' | 'webp', quality: number) => getImage({ src, format, quality, widths, width: 1280 });
+  const make = (format: 'avif' | 'webp', quality: number) => getImage({ src, format, quality, widths: [...widths.filter((width) => width < src.width), src.width], width: src.width });
   const [avif, webp] = await Promise.all([make('avif', 50), make('webp', 72)]);
   return {
     avif: avif.srcSet.attribute,

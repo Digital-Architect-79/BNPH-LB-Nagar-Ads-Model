@@ -19,7 +19,7 @@ const rooms: { photo: Photo; name: string }[] = [
   <ul class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
     {
       rooms.map((r) => (
-        <li class="overflow-hidden rounded-card border border-line bg-white">
+        <li class="group overflow-hidden rounded-card border border-line bg-white sm:max-lg:last:odd:col-span-2">
           <Picture
             src={place(r.photo)}
             alt={placeAlt[r.photo]}
@@ -28,7 +28,7 @@ const rooms: { photo: Photo; name: string }[] = [
             widths={[400, 640, 800, 1280]}
             sizes="(min-width: 1024px) 384px, (min-width: 600px) 50vw, calc(100vw - 40px)"
             loading="lazy"
-            class="aspect-[348/197] w-full object-cover lg:aspect-[382/212]"
+            class="aspect-[348/197] w-full object-cover sm:max-lg:group-last:group-odd:aspect-[710/250] lg:aspect-[382/212]"
           />
           <h3 class="type-card-large px-[22px] py-[18px]">{r.name}</h3>
         </li>

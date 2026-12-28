@@ -1,22 +1,21 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { review } from '../../scripts/check-launch.mjs';
-import { contentPolicy, trackersOn } from '../../src/lib/security.ts';
-import { pages } from '../../src/data/pages.ts';
+import { contentPolicy, hasGoogleTag } from '../../src/lib/security.ts';
 
 const settings = {
   siteUrl: 'https://lbnagar.example.com',
   whatsapp: '919505058886',
-  googleAds: { id: 'AW-1', labels: { whatsapp: 'a', call: 'b', form: 'c' } },
-  ga4Id: 'G-1',
+  googleAds: { id: 'AW-123456789', labels: { whatsapp: 'a', call: 'b', form: 'c' } },
+  ga4Id: 'G-AB12CD34EF',
 };
-const facts = { missing: { gstin: 'x', parking: '' }, optional: ['parking'], questions: [], unconfirmed: [], approvals: [], chores: [] };
-const doctors = { listedDoctors: [{ name: 'Dr. A', registration: '1', opdDays: 'Monday', years: '6+', colleges: 'x', languages: '' }], psychologists: [] };
+const facts = { missing: { gstin: '36ABCDE1234F1Z5', grievanceOfficerEmail: 'officer@example.com', parking: '' }, optional: ['parking'], questions: [], unconfirmed: [], approvals: [], chores: [] };
+const doctors = { listedDoctors: [{ name: 'Dr. A', registration: '1', opdDays: 'Monday', years: '', languages: 'English' }], psychologists: [] };
 const open = (change = {}) => review({ settings, facts, doctors, ...change }).open;
 
 test('ready when everything is filled in and answered; hidden lines do not block', () => {
   assert.deepEqual(open(), {});
-  assert.deepEqual(review({ settings, facts, doctors }).hidden, ['parking', 'Dr. A: languages']);
+  assert.deepEqual(review({ settings, facts, doctors }).hidden, ['parking', 'Dr. A: years']);
 });
 
 test('an empty or wrong WhatsApp number blocks the launch', () => {
@@ -40,21 +39,32 @@ test('open questions, facts, claims, approvals, chores and missing registration 
     { facts: { ...facts, chores: [{ chore: 'x', done: false }] } },
     { doctors: { ...doctors, listedDoctors: [{ ...doctors.listedDoctors[0], registration: '' }] } },
     { doctors: { ...doctors, listedDoctors: [{ ...doctors.listedDoctors[0], opdDays: '' }] } },
+    { doctors: { ...doctors, listedDoctors: [{ ...doctors.listedDoctors[0], languages: '' }] } },
   ];
   for (const change of blocked) assert.equal(Object.keys(open(change)).length, 1, JSON.stringify(change));
 });
 
-test('no trackers in a preview, and none under /care/ even in a live build', () => {
-  assert.deepEqual(trackersOn(pages.home, false), { google: false, meta: false });
-  assert.equal(trackersOn(pages.home, true).meta, true);
-  for (const page of [pages.careAlcohol, pages.careDrugs, pages.careProgramme]) assert.deepEqual(trackersOn(page, true), { google: false, meta: false });
+test('IDs, labels and numbers in the wrong form block the launch', () => {
+  const blocked = [
+    { settings: { ...settings, googleAds: { ...settings.googleAds, id: '123456789' } } },
+    { settings: { ...settings, googleAds: { ...settings.googleAds, labels: { whatsapp: 'a', call: 'a', form: 'c' } } } },
+    { settings: { ...settings, ga4Id: 'UA-1234' } },
+    { facts: { ...facts, missing: { ...facts.missing, gstin: '12345' } } },
+    { facts: { ...facts, missing: { ...facts.missing, grievanceOfficerEmail: 'officer' } } },
+  ];
+  for (const change of blocked) assert.equal(Object.keys(open(change)).length, 1, JSON.stringify(change));
+});
+
+test('no Google tag in a preview', () => {
+  assert.equal(hasGoogleTag(false), false);
 });
 
 test('the security policy opens only what a page needs', () => {
-  const closed = contentPolicy({ trackers: { google: false, meta: false }, googleMap: false });
-  assert.doesNotMatch(closed, /google|facebook|unsafe/);
+  const closed = contentPolicy({ googleTag: false, googleMap: false });
+  assert.doesNotMatch(closed, /google|unsafe/);
   assert.match(closed, /frame-src 'none'/);
-  assert.match(contentPolicy({ trackers: { google: false, meta: false }, googleMap: true }), /frame-src https:\/\/www\.google\.com(;|$)/);
-  assert.match(contentPolicy({ trackers: { google: true, meta: true }, googleMap: false }), /script-src 'self' https:\/\/www\.googletagmanager\.com/);
-  assert.doesNotMatch(contentPolicy({ trackers: { google: true, meta: true }, googleMap: true }), /unsafe/);
+  assert.match(contentPolicy({ googleTag: false, googleMap: true }), /frame-src https:\/\/www\.google\.com(;|$)/);
+  const open = contentPolicy({ googleTag: true, googleMap: true });
+  assert.match(open, /script-src 'self' https:\/\/www\.googletagmanager\.com/);
+  assert.doesNotMatch(open, /unsafe|facebook/);
 });

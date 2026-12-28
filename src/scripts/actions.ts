@@ -10,7 +10,13 @@ const listeners: Listener[] = [];
 
 export function announce(kind: ActionKind): void {
   heard.push(kind);
-  listeners.forEach((listener) => listener(kind));
+  for (const listener of listeners) {
+    try {
+      listener(kind);
+    } catch {
+      /* Counting may fail. Calling and WhatsApp may not. */
+    }
+  }
 }
 
 /** Also passes on what happened before the listener was ready. */

@@ -10,11 +10,12 @@ import Split from '@/components/ui/Split.astro';
 interface Props {
   of: keyof typeof faqs;
   tone?: Tone;
+  lead?: string;
 }
-const { of, tone = 'white' } = Astro.props;
+const { of, tone = 'white', lead = 'Still unsure? Call or WhatsApp us.' } = Astro.props;
 ---
 
-<Split {tone} eyebrow="Questions" title="Questions families ask" lead="Still unsure? Call or WhatsApp us.">
+<Split {tone} eyebrow="Questions" title="Questions families ask" {lead}>
   <Art slot="picture" name="faqs" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
   <div>
     {

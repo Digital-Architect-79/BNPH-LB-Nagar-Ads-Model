@@ -19,14 +19,21 @@ export function review({ settings, facts, doctors }) {
     [settings.googleAds.labels.form, 'googleAds.labels.form: conversion label'],
     [settings.ga4Id, 'ga4Id: the Analytics property, G-…'],
   ];
+  const labels = Object.values(settings.googleAds.labels);
   const wrong = [
     [settings.whatsapp && !/^91[6-9]\d{9}$/.test(settings.whatsapp), 'whatsapp must be 91 and ten digits, without a plus sign'],
     [settings.siteUrl && !/^https:\/\/[a-z\d.-]+$/.test(settings.siteUrl), 'siteUrl must start with https:// and have no slash at the end'],
     [/\.vercel\.app$/.test(settings.siteUrl), 'siteUrl must be the hospital’s own domain, not vercel.app'],
+    [settings.googleAds.id && !/^AW-\d{6,}$/.test(settings.googleAds.id), 'googleAds.id must look like AW-123456789'],
+    [settings.ga4Id && !/^G-[A-Z\d]{6,}$/.test(settings.ga4Id), 'ga4Id must look like G-AB12CD34EF'],
+    [labels.every(Boolean) && new Set(labels).size < labels.length, 'googleAds.labels must be three different labels'],
+    [facts.missing.gstin && !/^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/.test(facts.missing.gstin), 'gstin must have 15 characters, like 36ABCDE1234F1Z5'],
+    [facts.missing.grievanceOfficerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(facts.missing.grievanceOfficerEmail), 'grievanceOfficerEmail must be an email address'],
   ];
   const profiles = doctors.listedDoctors.flatMap((doctor) => [
     ...(blank(doctor.registration) ? [`${doctor.name}: registration number (the /doctors/ page promises it)`] : []),
     ...(blank(doctor.opdDays) ? [`${doctor.name}: OPD days (the /doctors/ page promises them)`] : []),
+    ...(blank(doctor.languages) ? [`${doctor.name}: languages (the profile’s description promises them)`] : []),
   ]);
   const open = {
     'Open questions (CLAUDE.md, section 6)': facts.questions.filter((q) => !q.answered).map((q) => `${q.id}. ${q.question} Now: ${q.now}.`),
@@ -39,7 +46,7 @@ export function review({ settings, facts, doctors }) {
   };
   const hidden = [
     ...facts.optional.filter((key) => blank(facts.missing[key])),
-    ...doctors.listedDoctors.flatMap((d) => ['years', 'colleges', 'languages'].filter((key) => blank(d[key])).map((key) => `${d.name}: ${key}`)),
+    ...doctors.listedDoctors.flatMap((d) => ['years'].filter((key) => blank(d[key])).map((key) => `${d.name}: ${key}`)),
     ...doctors.psychologists.filter((p) => blank(p.degrees)).map((p) => `${p.name}: degrees`),
   ];
   return { open: Object.fromEntries(Object.entries(open).filter(([, items]) => items.length)), hidden };

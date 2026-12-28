@@ -17,7 +17,7 @@ export const settings = {
    */
   whatsapp: '',
 
-  /** Google tag: pages outside /care/ only, and only in a build made with TRACKING=on. */
+  /** Google tag: only in a build made with TRACKING=on. */
   googleAds: {
     /** AW-… */
     id: '',
@@ -27,13 +27,8 @@ export const settings = {
   /** G-… */
   ga4Id: '',
 
-  /** Meta pixel: pages outside /care/ only (question 5), and only in a build made with TRACKING=on. */
-  metaPixelId: '726965446828601',
-  /** Will Meta show ads to people who visited this site (question 8)? Decides the wording of privacy section 6. */
-  metaRetargeting: false,
-
-  /** Dr. Priyanka and Dr. Madhu Vamsi Ganduri (question 4). false: their pages exist, but nothing links to them. */
-  listUnconfirmedDoctors: false,
+  /** Doctors whose place on this site is not confirmed (question 4). false: the page exists, but nothing links to it. */
+  listDoctor: { priyanka: false, madhuVamsi: false, rajkumar: false },
 } as const;
 
 /** The Google Maps search that every "Get directions" and map link opens. */

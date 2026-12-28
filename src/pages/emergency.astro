@@ -32,7 +32,6 @@ const signs = [
       { figure: 'Family', label: 'Told the plan by the team' },
     ]}
   />
-  {/* "Severe alcohol withdrawal" belongs in this list for Meta visitors only, so it is on /care/ instead (question 9). */}
   <Split tone="grey" eyebrow="When to come" title="Come or call if you see any of these">
     <Art slot="picture" name="arriving" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
     <PanelRows rows={signs.map((text) => ({ icon: 'activity', text }))} />
@@ -52,6 +51,6 @@ const signs = [
     <Note>Admissions follow the Mental Healthcare Act, 2017. The team explains the type of admission and the person’s rights.</Note>
   </Section>
   <LeadDoctor />
-  <Questions of="emergency" />
+  <Questions of="emergency" lead="Still unsure? Call us, day or night." />
   <YourVisit />
 </Page>

@@ -21,12 +21,12 @@ test('with pop-ups blocked, WhatsApp opens in the same tab', async ({ page }) =>
   await page.addInitScript(() => {
     window.open = () => null;
   });
-  await page.goto('/care/alcohol/');
+  await page.goto('/older-adults/');
   const f = form(page);
   await f.fill('Sita', '09876543210');
   await f.submit.click();
   await page.waitForURL(/^https:\/\/wa\.me\//);
-  expect(typedText(page.url())).toBe(message('BLN-ALC-M', 'ALC', 'Sita'));
+  expect(typedText(page.url())).toBe(message('BLN-WEB', 'OLD', 'Sita'));
 });
 
 test('"Open WhatsApp again" opens the same request', async ({ page }) => {
@@ -36,6 +36,8 @@ test('"Open WhatsApp again" opens the same request', async ({ page }) => {
   const first = page.waitForEvent('popup');
   await f.submit.click();
   const url = (await first).url();
+  // Right after sending, taps are ignored for a moment.
+  await page.waitForTimeout(700);
   const second = page.waitForEvent('popup');
   await f.again.click();
   expect((await second).url()).toBe(url);
@@ -60,7 +62,7 @@ test('an empty form shows an error next to each field and moves to the first', a
 
   await f.name.fill('Ravi');
   await expect(page.getByText('Enter your name')).toBeHidden();
-  await expect(f.name).not.toHaveAttribute('aria-invalid');
+  await expect(f.name).toHaveAttribute('aria-invalid', 'false');
   await f.submit.click();
   await expect(f.mobile).toBeFocused();
   await f.mobile.fill('12345');
@@ -80,6 +82,7 @@ test('a filled spam trap shows the sent state and opens nothing', async ({ page,
   await page.locator('#callback-extra').evaluate((trap: HTMLInputElement) => (trap.value = 'http://spam.example'));
   await f.submit.click();
   await expect(f.sent).toBeVisible();
+  await page.waitForTimeout(700);
   await f.again.click();
   await page.waitForTimeout(300);
   expect(context.pages()).toHaveLength(1);
@@ -98,7 +101,7 @@ test('Enter in a field sends the form', async ({ page }) => {
 test('the name and number go to WhatsApp and nowhere else', async ({ page, context }) => {
   const addresses: string[] = [];
   context.on('request', (request) => addresses.push(`${request.url()} ${request.postData() ?? ''} ${JSON.stringify(request.headers())}`));
-  await page.goto('/?fbclid=test');
+  await page.goto('/?gclid=test');
   const f = form(page);
   await f.fill('Zyxwv Tester', '9123456780');
   const popup = page.waitForEvent('popup');
@@ -119,4 +122,29 @@ test('names in Telugu and odd characters arrive as typed', async ({ page }) => {
   const popup = page.waitForEvent('popup');
   await f.submit.click();
   expect(typedText((await popup).url())).toBe(message('BLN-WEB', 'VIS', 'రవి కుమార్ & "Sons" #1?'));
+});
+
+test('a double tap on the button opens WhatsApp once and nothing else', async ({ page, context }) => {
+  await page.goto('/doctors/');
+  const f = form(page);
+  await f.fill();
+  await f.submit.dblclick();
+  await expect(f.sent).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(context.pages()).toHaveLength(2);
+  expect(new URL(page.url()).pathname).toBe('/doctors/');
+});
+
+test('a browser that throws on a new tab still gets to WhatsApp', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.open = () => {
+      throw new Error('blocked');
+    };
+  });
+  await page.goto('/about/');
+  const f = form(page);
+  await f.fill();
+  await f.submit.click();
+  await page.waitForURL(/^https:\/\/wa\.me\//);
+  expect(typedText(page.url())).toBe(message('BLN-WEB', 'ABT'));
 });

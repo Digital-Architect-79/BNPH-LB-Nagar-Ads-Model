@@ -11,9 +11,24 @@ const input = (id: string) => document.getElementById(id) as HTMLInputElement;
 
 /** Opens WhatsApp in a new tab, or in this one when the browser blocks new tabs. */
 function openWhatsApp(url: string): void {
-  const tab = window.open(url, '_blank');
+  let tab: Window | null = null;
+  try {
+    tab = window.open(url, '_blank');
+  } catch {
+    /* Some in-app browsers throw instead of returning nothing. */
+  }
   if (tab) tab.opener = null;
   else location.href = url;
+}
+
+/** A double tap on "Request a call back" must not press what appears in its place. */
+function ignoreTaps(milliseconds: number): void {
+  const stop = (event: Event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  document.addEventListener('click', stop, true);
+  setTimeout(() => document.removeEventListener('click', stop, true), milliseconds);
 }
 
 export function setUpCallbackForm(): void {
@@ -43,15 +58,14 @@ export function setUpCallbackForm(): void {
       note.textContent = ok ? '' : message;
       note.hidden = ok;
     }
-    if (ok) field.removeAttribute('aria-invalid');
-    else field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-invalid', String(!ok));
     return ok;
   };
 
   // A message goes away as soon as its field is right.
   for (const item of checks) {
     item.field.addEventListener('input', () => {
-      if (item.field.hasAttribute('aria-invalid') && item.valid()) check(item);
+      if (item.field.getAttribute('aria-invalid') === 'true' && item.valid()) check(item);
     });
   }
 
@@ -59,6 +73,7 @@ export function setUpCallbackForm(): void {
     form.hidden = true;
     sent.hidden = false;
     sent.querySelector('h2')?.focus();
+    ignoreTaps(600);
   };
 
   form.addEventListener('submit', (event) => {

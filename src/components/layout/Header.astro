@@ -8,7 +8,7 @@ import logo from '@/assets/brand/logo-onlight.png';
 import { pages, pageAt } from '@/data/pages';
 import { services, topLinks } from '@/data/nav';
 import { hospital } from '@/config/facts';
-import { callHref, phoneFull, whatsappHref } from '@/lib/links';
+import { callHref, phoneFull, whatsappLink } from '@/lib/links';
 import Icon from '@/components/ui/Icon.astro';
 import CallButton from '@/components/ui/CallButton.astro';
 import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
@@ -16,12 +16,12 @@ import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
 const page = pageAt(Astro.url.pathname);
 const current = (href: string) => (href === page.path ? ('page' as const) : undefined);
 const square = 'size-11 items-center justify-center rounded-button';
-/** The open menu shows only the logo and the close button. */
-const shortcut = 'flex group-has-[details[open]]/tools:hidden';
+/** The open menu shows only the logo and the close button. On a low screen its own buttons are out of sight, so these stay. */
+const shortcut = 'flex [@media(min-height:730px)]:group-has-[details[open]]/tools:hidden';
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-linen">
-  <div class="mx-auto flex h-[67px] max-w-[1280px] items-center justify-between px-4 lg:h-[87px] lg:px-10">
+  <div class="mx-auto flex h-[67px] max-w-[1280px] items-center justify-between gap-2 px-4 lg:h-[87px] lg:px-10">
     <div class="flex items-center lg:gap-8 xl:gap-12">
       <a href={pages.home.path} class="flex min-h-11 items-center rounded-input">
         <Picture src={logo} alt={hospital.name} formats={['avif']} fallbackFormat="webp" widths={[160, 210, 320, 420, 480, 630]} sizes="(min-width: 1024px) 210px, 160px" loading="eager" class="h-auto w-40 lg:w-[210px]" />
@@ -34,7 +34,7 @@ const shortcut = 'flex group-has-[details[open]]/tools:hidden';
                 Services
                 <Icon name="chevron-down" size={15} class="transition group-open:rotate-180" />
               </summary>
-              <ul class="absolute top-full left-0 mt-3 grid w-[760px] grid-cols-3 gap-1 rounded-card border border-line bg-white p-3.5 text-ink shadow-menu">
+              <ul class="absolute top-full left-0 mt-3 grid w-[760px] max-xl:-left-10 grid-cols-3 gap-1 rounded-card border border-line bg-white p-3.5 text-ink shadow-menu">
                 {
                   services.map((s) => (
                     <li>
@@ -67,7 +67,7 @@ const shortcut = 'flex group-has-[details[open]]/tools:hidden';
 
     <div class="group/tools flex gap-2 lg:hidden">
       <a href={callHref} data-action="call" class:list={[square, shortcut, 'border border-ink']} aria-label={`Call ${phoneFull}`}><Icon name="phone" size={20} /></a>
-      <a href={whatsappHref(page)} data-action="whatsapp" target="_blank" rel="noopener" class:list={[square, shortcut, 'bg-yellow']} aria-label="Chat on WhatsApp"><Icon name="chat" size={20} /></a>
+      <a {...whatsappLink(page)} class:list={[square, shortcut, 'bg-yellow']} aria-label="Chat on WhatsApp (opens in a new tab)"><Icon name="chat" size={20} /></a>
       <details class="group" data-menu data-mobile-menu>
         <summary class:list={[square, 'flex border border-line-strong']} aria-label="Menu">
           <Icon name="menu" size={20} class="group-open:hidden" />

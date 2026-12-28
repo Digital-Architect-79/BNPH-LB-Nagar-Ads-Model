@@ -15,5 +15,5 @@ export async function filesIn(folder) {
     .sort();
 }
 
-/** The address a built page is served at: "care/alcohol/index.html" → "/care/alcohol/". */
+/** The address a built page is served at: "day-care/index.html" → "/day-care/". */
 export const addressOf = (file) => `/${file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`;

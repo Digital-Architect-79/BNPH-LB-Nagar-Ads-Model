@@ -36,7 +36,7 @@ const error = 'type-note mt-1.5 text-yellow';
 >
   {/* Without JavaScript the button still opens WhatsApp, with the page's code but without the details. */}
   <form class="flex flex-col gap-[18px]" action={`https://wa.me/${settings.whatsapp}`} target="_blank" data-callback-form>
-    <input type="hidden" name="text" value={enquiryMessage({ source: page.source ?? DEFAULT_SOURCE, ref: page.code })} />
+    <input type="hidden" name="text" value={enquiryMessage({ source: DEFAULT_SOURCE, ref: page.code, doctor: page.doctor })} />
     <div class="flex flex-col gap-1.5">
       <h2 id="callback-title" class="type-panel">Request a call back</h2>
       <p class="type-small text-on-dark">Your request opens in WhatsApp. Tap Send there and the front desk will call you back.</p>
@@ -59,7 +59,7 @@ const error = 'type-note mt-1.5 text-yellow';
               />
               <label for={f.id}>{f.label}</label>
             </div>
-            <p id={`${f.id}-error`} class={error} hidden />
+            <p id={`${f.id}-error`} class={error} role="alert" hidden />
           </div>
         ))
       }
@@ -82,21 +82,23 @@ const error = 'type-note mt-1.5 text-yellow';
             id="callback-consent"
             type="checkbox"
             required
+            aria-invalid="false"
             aria-describedby="callback-consent-error"
             class="peer absolute -inset-[11px] z-10 size-11 cursor-pointer opacity-0"
           />
           <span class="block size-full rounded-check border border-line-strong bg-white peer-checked:border-yellow peer-checked:bg-yellow peer-aria-invalid:border-2 peer-aria-invalid:border-yellow peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-yellow"></span>
-          <Icon name="check" size={16} class="absolute inset-[3px] hidden stroke-[3] text-ink peer-checked:block" />
+          <Icon name="check" size={16} class="absolute inset-[3px] hidden stroke-[3] text-ink peer-checked:block forced-colors:text-[CanvasText]" />
         </span>
         <label for="callback-consent" class="type-note text-on-dark">
           I agree to Bharosa Neuro Psychiatry Hospital contacting me about my request on call or WhatsApp, as set out in the <a
             href={pages.privacy.path}
             target="_blank"
-            class="tap-text font-semibold text-white">Privacy notice<span class="sr-only"> (opens in a new tab)</span></a
+            rel="opener"
+            class="tap-text font-semibold text-white after:h-6">Privacy notice<span class="sr-only"> (opens in a new tab)</span></a
           >. Please don’t include health details here.
         </label>
       </div>
-      <p id="callback-consent-error" class={error} hidden></p>
+      <p id="callback-consent-error" class={error} role="alert" hidden></p>
     </div>
 
     {/* Spam trap: people never see it, so anything typed here comes from a program. */}

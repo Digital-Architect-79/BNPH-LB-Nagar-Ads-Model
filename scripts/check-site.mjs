@@ -9,7 +9,8 @@ import { hospital } from '../src/config/facts.ts';
 import { profilePath, psychiatrists } from '../src/config/doctors.ts';
 import { settings } from '../src/config/settings.ts';
 import { allPages, pages, sitemapPaths } from '../src/data/pages.ts';
-import { enquiryMessage, whatsappUrl } from '../src/lib/lead.ts';
+import { DEFAULT_SOURCE, enquiryMessage, whatsappUrl } from '../src/lib/lead.ts';
+import { contentPolicy, hasGoogleTag } from '../src/lib/security.ts';
 import { addressOf, dist, filesIn } from './files.mjs';
 import { readHtml } from './html.mjs';
 
@@ -26,7 +27,9 @@ for (const page of parsed.values()) Object.assign(page, readHtml(page.html));
 
 const unlisted = psychiatrists.filter((doctor) => !doctor.listed).map(profilePath);
 const noForm = new Set([pages.emergency, pages.privacy, pages.terms, pages.notFound].map((page) => page.path));
-const TRACKERS = /googletagmanager|google-analytics\.com|gtag|dataLayer|doubleclick|facebook\.(?:com|net)|fbevents|fbq|id="tracking"|AW-\w+|(?<!\w)G-[A-Z0-9]{8,}/;
+const GOOGLE_TAG = /googletagmanager|google-analytics\.com|gtag|dataLayer|doubleclick|id="tracking"|AW-\w+|(?<!\w)G-[A-Z0-9]{8,}/;
+/** This site is for Google Ads only: no other tracker, not even in a live build. */
+const OTHER_TRACKERS = /facebook\.(?:com|net)|connect\.facebook|fbevents|fbq|clarity\.ms|hotjar|tiktok|linkedin/i;
 
 /* Pages */
 const expected = allPages.map((page) => page.path);
@@ -43,14 +46,15 @@ for (const info of allPages) {
   const { elements, html, text } = page;
   const all = (name) => elements.filter((element) => element.name === name);
   const meta = (name) => all('meta').find(({ attrs }) => attrs.name === name || attrs.property === name)?.attrs.content;
-  const care = info.area === 'care';
 
   /* Head */
   if (all('html')[0]?.attrs.lang !== 'en-IN') fail(at, 'the language is not set');
   if (all('title').map((title) => title.text).join() !== info.title) fail(at, 'the title differs from src/data/pages.ts');
   if (info.title.length > 60) fail(at, `the title has ${info.title.length} characters`);
   if ((meta('description') ?? '') !== info.description) fail(at, 'the description differs from src/data/pages.ts');
-  if (meta('robots') !== 'noindex, follow') fail(at, 'robots must be "noindex, follow"');
+  const robots = all('meta').filter(({ attrs }) => /^(?:robots|googlebot|adsbot.*)$/i.test(attrs.name ?? ''));
+  if (robots.map(({ attrs }) => attrs.content).join('|') !== 'noindex, follow') fail(at, 'needs one robots tag, "noindex, follow"');
+  if (all('meta').some(({ attrs }) => /^refresh$/i.test(attrs['http-equiv'] ?? ''))) fail(at, 'sends visitors on to another page');
   if (meta('generator')) fail(at, 'has a generator tag');
 
   /* Structure */
@@ -82,20 +86,23 @@ for (const info of allPages) {
       fail(at, 'has a link without an address');
     } else if (href.startsWith('#')) {
       if (!ids.includes(href.slice(1))) fail(at, `${href} points nowhere`);
+    } else if (href.startsWith('//')) {
+      fail(at, `links to another site: ${href}`);
     } else if (href.startsWith('/')) {
       const { pathname, hash } = new URL(href, 'https://site.invalid');
       const file = fileFor(pathname);
       if (!file) fail(at, `${href} does not exist`);
       if (!pathname.endsWith('/')) fail(at, `${href} needs a slash at the end`);
       if (hash && !parsed.get(pathname)?.elements.some((element) => element.attrs.id === hash.slice(1))) fail(at, `${href} points nowhere`);
-      if (!care && pathname.startsWith('/care/')) fail(at, `links to ${href}`);
       if (unlisted.includes(pathname) && pathname !== at) fail(at, `links to ${href}, which is not confirmed`);
     } else if (href.startsWith('tel:')) {
       if (![`tel:${settings.phone}`, 'tel:112'].includes(href)) fail(at, `${href} is not our number`);
     } else if (href.startsWith('mailto:')) {
       if (href !== `mailto:${hospital.email}`) fail(at, `${href} is not our email`);
     } else if (href.startsWith('https://wa.me/')) {
-      const right = whatsappUrl(settings.whatsapp, enquiryMessage({ source: info.source ?? 'BLN-WEB', ref: info.code }));
+      const doctor = attrs['data-doctor'];
+      if (doctor && !psychiatrists.some(({ name }) => name === doctor)) fail(at, `a WhatsApp link names an unknown doctor: ${doctor}`);
+      const right = whatsappUrl(settings.whatsapp, enquiryMessage({ source: DEFAULT_SOURCE, ref: info.code, doctor }));
       if (href !== right) fail(at, `a WhatsApp link carries the wrong number, code or text: ${decodeURIComponent(href)}`);
     } else if (!href.startsWith('https://www.google.com/maps')) {
       fail(at, `links to another site: ${href}`);
@@ -114,7 +121,7 @@ for (const info of allPages) {
     if (name === 'a' || name === 'form') continue;
     const loaded = [attrs.src, name === 'link' && !/canonical/.test(attrs.rel) ? attrs.href : undefined, ...[attrs.srcset, attrs.imagesrcset].flatMap((set) => (set ?? '').split(/,\s+/).map((part) => part.trim().split(/\s+/)[0]))];
     for (const address of loaded.filter(Boolean)) {
-      if (!address.startsWith('/')) fail(at, `<${name}> loads ${address} from elsewhere`);
+      if (!/^\/(?!\/)/.test(address)) fail(at, `<${name}> loads ${address} from elsewhere`);
       else if (!has.has(address.slice(1))) fail(at, `<${name}> loads ${address}, which does not exist`);
     }
   }
@@ -144,37 +151,47 @@ for (const info of allPages) {
       if ('name' in attrs) fail(at, `${attrs.id} has a name, so its content could end up in an address`);
       if (!all('label').some((label) => label.attrs.for === attrs.id && label.text)) fail(at, `${attrs.id} has no label`);
     }
+    for (const id of ['callback-name', 'callback-mobile', 'callback-consent']) if (!inputs.some(({ attrs }) => attrs.id === id && 'required' in attrs)) fail(at, `${id} must be required`);
+    const [hidden, ...more] = all('input').filter(({ attrs }) => attrs.type === 'hidden');
+    const typed = [DEFAULT_SOURCE, ...(info.code ? [`Ref: ${info.code}`] : [])];
+    if (more.length || hidden?.attrs.name !== 'text' || !typed.every((words) => hidden.attrs.value.includes(words))) fail(at, 'the hidden WhatsApp text of the form is wrong');
+    if (form[0].attrs.action !== `https://wa.me/${settings.whatsapp}`) fail(at, 'the form leads somewhere else than our WhatsApp');
+    if (!/I agree to Bharosa Neuro Psychiatry Hospital contacting me/.test(form[0].text) || !/Privacy notice/.test(form[0].text)) fail(at, 'the consent text is missing from the form');
     if (all('select').length || all('textarea').length) fail(at, 'the form has extra fields');
     if (at === pages.child.path && !/A parent or guardian must make the request\./.test(form[0].text)) fail(at, 'the note for parents is missing from the form');
   }
 
   /* Trackers */
   const policy = all('meta').find(({ attrs }) => attrs['http-equiv'] === 'Content-Security-Policy')?.attrs.content;
-  if (!policy) fail(at, 'has no content security policy');
-  if ((care || !withTracking) && TRACKERS.test(html)) fail(at, `has a tracker: ${TRACKERS.exec(html)?.[0]}`);
-  if (withTracking && !care && !all('script').some(({ attrs }) => attrs.id === 'tracking')) fail(at, 'is not tracked in a live build');
+  const googleTag = hasGoogleTag(withTracking);
+  if (policy !== contentPolicy({ googleTag, googleMap: at === pages.visit.path })) fail(at, 'the content security policy differs from src/lib/security.ts');
+  if (OTHER_TRACKERS.test(html)) fail(at, `has a tracker: ${OTHER_TRACKERS.exec(html)?.[0]}`);
+  if (!googleTag && GOOGLE_TAG.test(html)) fail(at, `has a tracker: ${GOOGLE_TAG.exec(html)?.[0]}`);
+  if (googleTag && !all('script').some(({ attrs }) => attrs.id === 'tracking')) fail(at, 'has no Google tag in a live build');
   if (/undefined|NaN|\[object/.test(text)) fail(at, 'shows a programming mistake');
 }
 
 /* Scripts and trackers in shared files */
 for (const file of files.filter((name) => name.endsWith('.js'))) {
   const code = await read(file);
-  if (!withTracking && TRACKERS.test(code)) fail(file, 'contains a tracker, but this build has tracking off');
+  if (OTHER_TRACKERS.test(code)) fail(file, `contains a tracker: ${OTHER_TRACKERS.exec(code)?.[0]}`);
+  if (!withTracking && GOOGLE_TAG.test(code)) fail(file, 'contains a tracker, but this build has tracking off');
   if (/console\.\w+\(/.test(code)) fail(file, 'writes to the console');
   if (code.includes('sourceMappingURL')) fail(file, 'points to a source map');
 }
 
 /* Sitemap and robots.txt */
 const sitemap = [...(await read('sitemap.xml')).matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, address]) => address.replace(settings.siteUrl, ''));
-if (sitemap.join() !== sitemapPaths.join()) fail('sitemap.xml', 'does not list exactly the Google pages');
-if (sitemap.some((path) => path.startsWith('/care/') || unlisted.includes(path))) fail('sitemap.xml', 'lists a page it must leave out');
-if (/care/i.test(await read('robots.txt'))) fail('robots.txt', 'mentions /care/');
+if (sitemap.join() !== sitemapPaths.join()) fail('sitemap.xml', 'does not list exactly the pages people may find');
+if (sitemap.some((path) => path === pages.notFound.path || unlisted.includes(path))) fail('sitemap.xml', 'lists a page it must leave out');
+// Google Ads disapproves ads whose page its robot may not open.
+if (/^\s*disallow:\s*\S/im.test(await read('robots.txt'))) fail('robots.txt', 'keeps robots out, and Google’s ad check is one of them');
 
 /* Pictures: only ours, and without the notes cameras and programs leave in them */
-const allowedPhotos = /^(?:consultation-room|waiting-hall|ward|ballepu-yamini|dr-a-uday-kiran|dr-b-nikitha-reddy|dr-rahul-patley|prathima|rapulu-gayathri|logo-onlight|logo-ondark|favicon|apple-touch-icon)\./;
+const allowedPhotos = /^(?:consultation-room|waiting-hall|ward|ballepu-yamini|dr-a-uday-kiran|dr-b-nikitha-reddy|dr-rahul-patley|dr-rajkumar-garkipati|prathima|rapulu-gayathri|logo-onlight|logo-ondark|favicon|apple-touch-icon)\./;
 await Promise.all(
   files
-    .filter((file) => /\.(?:png|jpe?g|webp|avif)$/.test(file))
+    .filter((file) => /\.(?:png|jpe?g|webp|avif|gif|ico)$/.test(file))
     .map(async (file) => {
       const name = file.split('/').pop();
       if (!allowedPhotos.test(name)) return fail(file, 'is not on the list of approved pictures');

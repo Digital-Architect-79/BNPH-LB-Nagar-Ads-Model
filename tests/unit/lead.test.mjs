@@ -4,7 +4,7 @@ import { callbackMessage, cleanName, enquiryMessage, sourceFor, whatsappUrl } fr
 import { normaliseMobile, spaced, withCountryCode } from '../../src/lib/phone.ts';
 
 test('a mobile number may have spaces, +91 or a leading 0', () => {
-  for (const input of ['9876543210', '98765 43210', ' 98765-43210 ', '+91 98765 43210', '+919876543210', '919876543210', '0091 98765 43210', '09876543210', '+91 09876543210', '(98765) 43210', '98765\u00a043210', '\u202a+91 98765 43210\u202c']) {
+  for (const input of ['9876543210', '98765 43210', ' 98765-43210 ', '+91 98765 43210', '+919876543210', '919876543210', '0091 98765 43210', '09876543210', '+91 09876543210', '(98765) 43210', '98765\u00a043210', '\u202a+91 98765 43210\u202c', '98765–43210', '98765 — 43210', '९८७६५ ४३२१०', '౯౮౭౬౫ ౪౩౨౧౦']) {
     assert.equal(normaliseMobile(input), '9876543210', JSON.stringify(input));
   }
   for (const first of ['6', '7', '8', '9']) assert.equal(normaliseMobile(`${first}123456789`), `${first}123456789`);
@@ -21,19 +21,13 @@ test('numbers are written in groups of five', () => {
   assert.equal(withCountryCode('+919505058886'), '+91 95050 58886');
 });
 
-test('the source code: the page itself, then the ad click, then the code kept from before', () => {
-  assert.equal(sourceFor({ search: '' }), 'BLN-WEB');
-  for (const key of ['gclid', 'gbraid', 'wbraid']) assert.equal(sourceFor({ search: `?${key}=abc` }), 'BLN-WEB-G');
-  assert.equal(sourceFor({ search: '?fbclid=abc' }), 'BLN-WEB-M');
-  assert.equal(sourceFor({ search: '?gclid=a&fbclid=b' }), 'BLN-WEB-G');
-  assert.equal(sourceFor({ own: 'BLN-ALC-M', search: '?gclid=abc', stored: 'BLN-WEB-G' }), 'BLN-ALC-M');
-  assert.equal(sourceFor({ search: '', stored: 'BLN-WEB-M' }), 'BLN-WEB-M');
-  assert.equal(sourceFor({ search: '?gclid=abc', stored: 'BLN-WEB-M' }), 'BLN-WEB-G');
-});
-
-test('a code from storage is used only when it looks like one of ours', () => {
-  for (const stored of ['', 'x', 'BLN-WEB-G: hello', '<b>', 'BLN-WEB-GG', null, undefined]) assert.equal(sourceFor({ search: '', stored }), 'BLN-WEB');
-  assert.equal(sourceFor({ search: '?gclid=' }), 'BLN-WEB');
+test('the source code: an ad click, now or earlier in the visit', () => {
+  assert.equal(sourceFor(''), 'BLN-WEB');
+  for (const key of ['gclid', 'gbraid', 'wbraid']) assert.equal(sourceFor(`?${key}=abc`), 'BLN-WEB-G');
+  assert.equal(sourceFor('?gclid='), 'BLN-WEB');
+  assert.equal(sourceFor('?utm_source=x'), 'BLN-WEB');
+  assert.equal(sourceFor('', 'BLN-WEB-G'), 'BLN-WEB-G');
+  for (const stored of ['', 'x', 'BLN-WEB-G: hello', '<b>', 'BLN-WEB-GG', null, undefined]) assert.equal(sourceFor('', stored), 'BLN-WEB');
 });
 
 test('the call-back message is exactly the one in CLAUDE.md', () => {
@@ -46,6 +40,7 @@ test('the call-back message is exactly the one in CLAUDE.md', () => {
 test('the message of a WhatsApp button', () => {
   assert.equal(enquiryMessage({ source: 'BLN-WEB', ref: 'OPD' }), 'BLN-WEB: Enquiry from the website\nRef: OPD');
   assert.equal(enquiryMessage({ source: 'BLN-WEB', ref: '' }), 'BLN-WEB: Enquiry from the website');
+  assert.equal(enquiryMessage({ source: 'BLN-WEB-G', ref: 'DOC', doctor: 'Dr. A' }), 'BLN-WEB-G: Enquiry from the website\nDoctor: Dr. A\nRef: DOC');
 });
 
 test('a name stays one line of ordinary text, in any script', () => {

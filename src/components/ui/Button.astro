@@ -17,8 +17,8 @@ interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
 const { look, icon, iconAfter, small = false, href, type = 'button', class: className, ...rest } = Astro.props;
 
 const looks: Record<Look, string> = {
-  dark: 'bg-ink text-white hover:bg-raised',
-  yellow: 'bg-yellow text-ink hover:brightness-95',
+  dark: 'border border-transparent bg-ink text-white hover:bg-raised',
+  yellow: 'border border-transparent bg-yellow text-ink hover:brightness-95',
   white: 'border border-line bg-white text-ink shadow-button hover:bg-linen',
   outline: 'border border-ink text-ink hover:bg-ink/5',
   'outline-soft': 'border border-line-strong text-ink hover:bg-ink/5',

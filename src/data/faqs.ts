@@ -1,4 +1,6 @@
+import { listedDoctors } from '../config/doctors.ts';
 import { missing } from '../config/facts.ts';
+import { phoneFull } from '../lib/links.ts';
 
 export interface Faq {
   q: string;
@@ -8,7 +10,7 @@ export interface Faq {
 /* Answers used on more than one page. */
 const referral: Faq = { q: 'Do I need a referral?', a: 'No. You can book directly or come to the OPD.' };
 const opdHours: Faq = { q: 'When is the OPD open?', a: 'Monday to Saturday, 9 AM to 9 PM.' };
-const night: Faq = { q: 'Is there help at night?', a: 'Yes. Psychiatric emergency care is open 24x7. Call +91 95050 58886.' };
+const night: Faq = { q: 'Is there help at night?', a: `Yes. Psychiatric emergency care is open 24x7. Call ${phoneFull}.` };
 const languages: Faq = { q: 'What languages do you speak?', a: 'English, Telugu and Hindi.' };
 const whoStays: Faq = {
   q: 'Who needs a hospital stay?',
@@ -22,8 +24,6 @@ const familyComesToo: Faq = {
   a: 'Yes. Family members are welcome, and they can join the consultation.',
 };
 const papers = 'Previous prescriptions and reports, a list of current medicines and ID proof.';
-const stayNeeded: Faq = { q: 'Is a hospital stay always needed?', a: 'A psychiatrist decides after an assessment.' };
-const familyTakesPart: Faq = { q: 'Can the family take part?', a: 'Yes. Family sessions are part of care.' };
 
 export const faqs = {
   home: [
@@ -55,9 +55,9 @@ export const faqs = {
   emergency: [
     {
       q: 'Can we come without calling first?',
-      a: 'Yes. The psychiatric emergency is open 24x7. If you can, call +91 95050 58886 on the way.',
+      a: `Yes. The psychiatric emergency is open 24x7. If you can, call ${phoneFull} on the way.`,
     },
-    { q: 'What if there is immediate danger?', a: 'Call 112 first. Then call us on +91 95050 58886.' },
+    { q: 'What if there is immediate danger?', a: `Call 112 first. Then call us on ${phoneFull}.` },
     {
       q: 'Will the person be admitted?',
       a: 'Not always. A psychiatrist decides after seeing the person, and the family is told the plan.',
@@ -88,7 +88,7 @@ export const faqs = {
     { q: 'What are the timings?', a: 'Monday to Saturday, 10 AM to 4 PM.' },
     { q: 'Does the person go home every day?', a: 'Yes. They are home by evening.' },
     { q: 'Who decides if day care is right?', a: 'A psychiatrist sees the person first and explains the options.' },
-    { q: 'What if things get worse?', a: 'Come to the psychiatric emergency, open 24x7, or call +91 95050 58886.' },
+    { q: 'What if things get worse?', a: `Come to the psychiatric emergency, open 24x7, or call ${phoneFull}.` },
     languages,
   ],
   child: [
@@ -123,38 +123,11 @@ export const faqs = {
       q: 'What is the difference between a psychiatrist and a psychologist?',
       a: 'A psychiatrist is a medical doctor who can diagnose and prescribe. A psychologist offers counselling and therapy, and does not prescribe medicines.',
     },
-    {
-      q: 'How can I check a doctor’s registration?',
-      a: 'Each profile shows the medical council registration number. You can look it up on the council’s website.',
-    },
+    ...(listedDoctors.every((d) => d.registration)
+      ? [{ q: 'How can I check a doctor’s registration?', a: 'Each profile shows the medical council registration number. You can look it up on the council’s website.' }]
+      : []),
     languages,
   ],
   profile: [referral, familyComesToo, { q: 'What should I bring?', a: papers }, night],
   visit: [opdHours, night, referral, languages],
-  careAlcohol: [
-    stayNeeded,
-    {
-      q: 'Is it safe to stop suddenly at home?',
-      a: 'After heavy, regular drinking, stopping suddenly can be dangerous. Speak to a doctor first.',
-    },
-    familyTakesPart,
-    afterDischarge,
-    languages,
-  ],
-  careDrugs: [
-    stayNeeded,
-    familyTakesPart,
-    {
-      q: 'Who sees the person’s details?',
-      a: 'Only the staff who need them for care. The Mental Healthcare Act, 2017 protects confidentiality.',
-    },
-    afterDischarge,
-    languages,
-  ],
-  careProgramme: [
-    { q: 'Who decides if the programme is right?', a: 'A psychiatrist, after an assessment.' },
-    familyVisits,
-    { q: 'What happens after the 100 days?', a: 'Follow-ups with the same team, and day care if needed.' },
-    languages,
-  ],
 } as const satisfies Record<string, readonly Faq[]>;

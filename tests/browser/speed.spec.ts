@@ -9,7 +9,7 @@ const { defaultBrowserType: _, ...phone } = devices['Pixel 7'];
 test.use(phone);
 test.describe.configure({ mode: 'serial' });
 
-for (const path of ['/', '/emergency/', '/inpatient-care/', '/doctors/dr-b-nikitha-reddy/', '/care/alcohol/']) {
+for (const path of ['/', '/emergency/', '/inpatient-care/', '/doctors/dr-b-nikitha-reddy/', '/doctors/']) {
   test(`${path} loads in under 3 seconds and does not jump`, async ({ page }) => {
     const browser = await page.context().newCDPSession(page);
     await browser.send('Network.enable');

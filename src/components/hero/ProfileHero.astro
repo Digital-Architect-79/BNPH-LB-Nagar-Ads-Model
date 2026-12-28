@@ -2,6 +2,7 @@
 /** Hero of a doctor's profile: portrait, name, degrees and the call-back form. */
 import { registrationLine, type Doctor } from '@/config/doctors';
 import type { IconName } from '@/data/icons';
+import { portfolios } from '@/data/portfolios';
 import { phoneFull } from '@/lib/links';
 import Button from '@/components/ui/Button.astro';
 import CallButton from '@/components/ui/CallButton.astro';
@@ -15,9 +16,12 @@ interface Props {
   doctor: Doctor;
 }
 const { doctor } = Astro.props;
+const intro = portfolios[doctor.slug]?.intro;
 const facts: { icon: IconName; text: string }[] = [
   { icon: 'award', text: doctor.degrees },
   { icon: 'shield-check', text: registrationLine(doctor) },
+  { icon: 'globe', text: doctor.languages },
+  { icon: 'calendar', text: doctor.opdDays && `OPD: ${doctor.opdDays}` },
 ];
 ---
 
@@ -35,13 +39,14 @@ const facts: { icon: IconName; text: string }[] = [
   <div class="flex flex-col gap-[18px] lg:gap-3.5 lg:self-end">
     <Eyebrow>Bharosa LB Nagar</Eyebrow>
     <h1 id="page-title" class="type-name">{doctor.name}</h1>
-    <p class="type-body text-ink-2">{doctor.role}</p>
+    <p class="type-label">{doctor.role}</p>
+    {intro && <p class="type-body">{intro}</p>}
     {
       facts
         .filter((f) => f.text)
         .map((f) => (
-          <p class="type-small flex items-center gap-2.5 text-ink-2">
-            <Icon name={f.icon} class="text-ink" />
+          <p class="type-small flex items-start gap-2.5">
+            <Icon name={f.icon} class="mt-[3px]" />
             {f.text}
           </p>
         ))

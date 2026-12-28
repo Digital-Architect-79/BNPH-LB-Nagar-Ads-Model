@@ -5,7 +5,7 @@ for (const height of [560, 664, 839]) {
   test(`the bottom bar never covers the form button on a screen ${height} px high`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 390, height });
-    for (const path of ['/', '/child-and-teen/', '/care/alcohol/', '/doctors/dr-b-nikitha-reddy/']) {
+    for (const path of ['/', '/child-and-teen/', '/older-adults/', '/doctors/dr-b-nikitha-reddy/']) {
       await page.goto(path);
       // Moves the button up through the whole screen in steps smaller than the button, and looks at both boxes after each.
       const { covered, seen } = await page.evaluate(async () => {
@@ -64,6 +64,8 @@ test('everything to tap is at least 44 px', async ({ page }) => {
         for (const element of document.querySelectorAll<HTMLElement>('a[href], button, summary, input:not([type=hidden])')) {
           const box = element.getBoundingClientRect();
           if (!element.checkVisibility({ visibilityProperty: true }) || element.closest('.sr-only, [aria-hidden=true], [inert]')) continue;
+          // The link in the consent text is lower on purpose: a tap on the words around it has to tick the box.
+          if (element.closest('label')) continue;
           count++;
           // An invisible area around the element counts too.
           const area = getComputedStyle(element, '::after');

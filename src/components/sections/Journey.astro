@@ -1,0 +1,21 @@
+---
+/** Training and posts of a doctor, one under the other along a line. */
+interface Props {
+  items: readonly { when: string; title: string; text: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ol class="rounded-card border border-line bg-white px-5 py-6 lg:px-9 lg:py-8">
+  {
+    items.map((j) => (
+      <li class="group relative pb-6 pl-9 last:pb-0">
+        <span class="absolute top-2 bottom-[-8px] left-[7px] w-0.5 bg-line group-last:hidden" aria-hidden="true" />
+        <span class="absolute top-1 left-0 size-4 rounded-full border-2 border-ink bg-yellow" aria-hidden="true" />
+        <p class="type-note-strong text-ink-2">{j.when}</p>
+        <h3 class="type-label">{j.title}</h3>
+        <p class="type-card-text text-ink-2">{j.text}</p>
+      </li>
+    ))
+  }
+</ol>

@@ -1,13 +1,24 @@
 ---
-/** One profile per psychiatrist in src/config/doctors.ts. Facts that are still missing leave their row out. */
-import { psychiatrists, registrationLine, yearsOnProfile, type Doctor } from '@/config/doctors';
+/**
+ * One profile per psychiatrist in src/config/doctors.ts, built like the doctors' own websites: what they treat, their
+ * services, training and research (src/data/portfolios.ts). A section without content stays out.
+ */
+import { psychiatrists, yearsOnCard, type Doctor } from '@/config/doctors';
+import { portfolios } from '@/data/portfolios';
+import type { TrustItem } from '@/data/trust';
 import Page from '@/layouts/Page.astro';
 import ProfileHero from '@/components/hero/ProfileHero.astro';
 import Art from '@/components/ui/Art.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
 import Split from '@/components/ui/Split.astro';
+import ArtCards from '@/components/sections/ArtCards.astro';
 import FirstVisitSteps from '@/components/sections/FirstVisitSteps.astro';
+import Journey from '@/components/sections/Journey.astro';
 import PanelRows from '@/components/sections/PanelRows.astro';
 import Questions from '@/components/sections/Questions.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
 import YourVisit from '@/components/sections/YourVisit.astro';
 
 export function getStaticPaths() {
@@ -17,24 +28,66 @@ interface Props {
   doctor: Doctor;
 }
 const { doctor } = Astro.props;
+const portfolio = portfolios[doctor.slug];
+const languages = doctor.languages.split(/, | and /).filter(Boolean).length;
+const figures: TrustItem[] = [
+  ...(yearsOnCard(doctor) ? [{ figure: doctor.years, label: 'Years of experience' }] : []),
+  ...(portfolio?.figures ?? []),
+  ...(languages ? [{ figure: `${languages} languages`, label: doctor.languages }] : []),
+];
 ---
 
 <Page>
   <ProfileHero {doctor} />
-  <Split tone="white" eyebrow="Profile" title="Training and registration">
-    <Art slot="picture" name="psychiatry-consultation" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
-    <PanelRows
-      rows={[
-        { icon: 'award', label: 'Degrees', value: doctor.degrees },
-        { icon: 'home', label: 'Colleges', value: doctor.colleges },
-        { icon: 'shield-check', label: 'Registration', value: registrationLine(doctor) },
-        { icon: 'clock', label: 'Experience', value: yearsOnProfile(doctor) },
-        { icon: 'globe', label: 'Languages', value: doctor.languages },
-        { icon: 'calendar', label: 'OPD days', value: doctor.opdDays },
-      ]}
-    />
-  </Split>
+  {
+    portfolio && (
+      <>
+        <TrustStrip items={figures} />
+        <Section tone="grey" eyebrow="Conditions" title={`What ${doctor.shortName} treats`} lead={portfolio.treats.lead}>
+          <ArtCards items={portfolio.treats.items} />
+        </Section>
+        <Split tone="dark" eyebrow="Services" title={portfolio.services.title} lead={portfolio.services.text}>
+          <div class="flex flex-col gap-6">
+            <PanelRows dark rows={portfolio.services.list.map((text) => ({ icon: 'check', text }))} />
+            <Button look="yellow" icon="calendar" href="#call-back" class="sm:self-start">
+              Book with {doctor.shortName}
+            </Button>
+          </div>
+        </Split>
+      </>
+    )
+  }
   <FirstVisitSteps />
-  <Questions of="profile" />
+  {
+    portfolio && (
+      <Split tone="white" eyebrow={`About ${doctor.shortName}`} title={portfolio.about.title} lead={portfolio.about.text}>
+        {portfolio.about.quote && (
+          <blockquote slot="picture" class="type-label rounded-card border-l-4 border-yellow bg-linen px-5 py-4 lg:px-6 lg:py-5">“{portfolio.about.quote}”</blockquote>
+        )}
+        <Journey items={portfolio.journey} />
+      </Split>
+    )
+  }
+  {
+    portfolio?.research && (
+      <Split tone="grey" eyebrow="Research" title={portfolio.research.title} lead={portfolio.research.text}>
+        <Art slot="picture" name="evidence" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
+        <ul class="flex flex-col gap-2.5 lg:gap-3.5">
+          {portfolio.research.list.map((r) => (
+            <li class="flex items-start gap-3.5 rounded-row border border-line bg-white p-4 lg:p-5">
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-input bg-yellow">
+                <Icon name={r.kind === 'book' ? 'book' : 'file-text'} size={20} />
+              </span>
+              <div class="flex min-w-0 flex-col gap-1">
+                <h3 class="type-label">{r.title}</h3>
+                <p class="type-card-text text-ink-2">{r.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Split>
+    )
+  }
+  <Questions of="profile" tone={portfolio && !portfolio.research ? 'grey' : 'white'} />
   <YourVisit />
 </Page>

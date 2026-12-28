@@ -13,9 +13,9 @@ const three = items.length === 3;
 <ol class:list={['grid gap-7 sm:grid-cols-2 lg:gap-6', three ? 'lg:grid-cols-3' : 'lg:grid-cols-4']}>
   {
     items.map((s, i) => (
-      <li class="overflow-hidden rounded-card border border-line bg-white pb-6">
-        <Art name={s.art} class={`aspect-[348/175] w-full ${three ? 'lg:aspect-[382/190]' : 'lg:aspect-[280/161]'}`} />
-        <div class="type-label relative -mt-6 ml-5 flex size-[46px] items-center justify-center rounded-full border-4 border-white bg-yellow" aria-hidden="true">
+      <li class="group overflow-hidden rounded-card border border-line bg-white pb-6 sm:max-lg:last:odd:col-span-2">
+        <Art name={s.art} class={`aspect-[348/175] w-full sm:max-lg:group-last:group-odd:aspect-[710/210] ${three ? 'lg:aspect-[382/190]' : 'lg:aspect-[280/161]'}`} />
+        <div class="type-label relative -mt-5 mb-1 ml-6 flex size-[38px] items-center justify-center rounded-full bg-yellow ring-4 ring-white" aria-hidden="true">
           {i + 1}
         </div>
         <div class="flex flex-col gap-1.5 px-[22px] pt-1">

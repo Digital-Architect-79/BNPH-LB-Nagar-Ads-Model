@@ -5,7 +5,7 @@ import { hospital, missing } from '@/config/facts';
 import { footerLinks } from '@/data/nav';
 import { pageAt } from '@/data/pages';
 import type { IconName } from '@/data/icons';
-import { callHref, mapsHref, phoneFull, whatsappHref } from '@/lib/links';
+import { callHref, mapsHref, phoneFull, whatsappLink } from '@/lib/links';
 import Icon from '@/components/ui/Icon.astro';
 
 const page = pageAt(Astro.url.pathname);
@@ -18,7 +18,7 @@ interface Row {
 const visit: Row[] = [
   { icon: 'map-pin', text: hospital.address, link: { href: mapsHref, target: '_blank', rel: 'noopener' } },
   { icon: 'phone', text: phoneFull, link: { href: callHref, 'data-action': 'call' } },
-  { icon: 'whatsapp', text: 'WhatsApp', link: { href: whatsappHref(page), 'data-action': 'whatsapp', target: '_blank', rel: 'noopener' } },
+  { icon: 'whatsapp', text: 'WhatsApp', link: whatsappLink(page) },
   { icon: 'mail', text: hospital.email, link: { href: `mailto:${hospital.email}` } },
 ];
 const hours: Row[] = [
@@ -63,7 +63,10 @@ const list = '-my-[11px] flex flex-col lg:my-0 lg:gap-3 pointer-coarse:-my-[11px
                   <li>
                     <Tag {...r.link} class:list={['type-foot flex items-start gap-3', r.link && ['py-[11px] hover:underline lg:py-0 pointer-coarse:py-[11px]', tap]]}>
                       <Icon name={r.icon} class="mt-0.5 text-yellow" />
-                      <span class="min-w-0">{r.text}</span>
+                      <span class="min-w-0">
+                        {r.text}
+                        {r.link?.target && <span class="sr-only"> (opens in a new tab)</span>}
+                      </span>
                     </Tag>
                   </li>
                 );

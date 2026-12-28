@@ -13,7 +13,13 @@ import Linked from '@/components/ui/Linked.astro';
 import Section from '@/components/ui/Section.astro';
 import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
 
-const loadsMap = pageAt(Astro.url.pathname) === pages.visit;
+const page = pageAt(Astro.url.pathname);
+const loadsMap = page === pages.visit;
+/** On the emergency page nobody has to book first. */
+const lead =
+  page === pages.emergency
+    ? 'Come any time, or call us on the way. The psychiatric emergency is open 24x7.'
+    : 'Request a call back, WhatsApp or call. You can also walk in to the OPD.';
 const rows: { icon: IconName; text: string }[] = [
   { icon: 'map-pin', text: hospital.address },
   { icon: 'clock', text: 'OPD: Monday to Saturday, 9 AM to 9 PM' },
@@ -37,7 +43,7 @@ const pill = 'type-strong absolute bottom-4 left-4 flex min-h-11 items-center ga
   tone="linen"
   eyebrow="Your visit"
   title="Find us in LB Nagar"
-  lead="Request a call back, WhatsApp or call. You can also walk in to the OPD."
+  {lead}
   align="left"
   gap="close"
 >
@@ -55,7 +61,7 @@ const pill = 'type-strong absolute bottom-4 left-4 flex min-h-11 items-center ga
             <span class="type-note-strong rounded-full bg-white px-3 py-1 shadow-map-pill group-hover:underline">Show the map here</span>
           ) : (
             <span class={`${pill} group-hover:underline`}>
-              Open in Google Maps
+              Open in Google Maps<span class="sr-only"> (opens in a new tab)</span>
               <Icon name="arrow-right" size={15} />
             </span>
           )
@@ -64,7 +70,7 @@ const pill = 'type-strong absolute bottom-4 left-4 flex min-h-11 items-center ga
       {
         loadsMap && (
           <a href={mapsHref} target="_blank" rel="noopener" class={`${pill} hover:underline`}>
-            Open in Google Maps
+            Open in Google Maps<span class="sr-only"> (opens in a new tab)</span>
             <Icon name="arrow-right" size={15} />
           </a>
         )

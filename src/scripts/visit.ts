@@ -20,12 +20,13 @@ function store(code: string): void {
   }
 }
 
-export const source = sourceFor({ own: page.source, search: location.search, stored: stored() });
+export const source = sourceFor(location.search, stored());
 export const pageCode = page.ref ?? '';
 export const whatsappNumber = page.whatsapp ?? '';
 
 export function labelWhatsAppLinks(): void {
   if (source !== DEFAULT_SOURCE) store(source);
-  const url = whatsappUrl(whatsappNumber, enquiryMessage({ source, ref: pageCode }));
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-action="whatsapp"]')) link.href = url;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-action="whatsapp"]')) {
+    link.href = whatsappUrl(whatsappNumber, enquiryMessage({ source, ref: pageCode, doctor: link.dataset.doctor }));
+  }
 }

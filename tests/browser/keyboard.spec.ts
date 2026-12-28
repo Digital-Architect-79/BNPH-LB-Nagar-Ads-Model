@@ -4,7 +4,7 @@ import { addresses, expect, form, test } from './support.ts';
 test('every stop on the way through a page is visible and has a focus ring', async ({ page }) => {
   // Without smooth scrolling, so that each stop is measured where it ends up.
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const path of ['/', '/emergency/', '/doctors/', '/visit/', '/care/drugs/', '/privacy/']) {
+  for (const path of ['/', '/emergency/', '/doctors/', '/visit/', '/doctors/dr-rahul-patley/', '/privacy/']) {
     await page.goto(path);
     const stops: string[] = [];
     for (let step = 0; step < 140; step++) {
@@ -55,6 +55,18 @@ test('the Services menu works with the keyboard and closes by itself', async ({ 
   await menu.getByRole('link').last().focus();
   await page.keyboard.press('Tab');
   await expect(menu).toBeHidden();
+});
+
+test('the open Services menu fits every desktop width', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [1024, 1100, 1279, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.locator('header nav details').evaluate((menu: HTMLDetailsElement) => (menu.open = true));
+    const box = await page.locator('header nav details ul').first().boundingBox();
+    expect(box!.x, `${width} px`).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width, `${width} px`).toBeLessThanOrEqual(width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  }
 });
 
 test('buttons that lead to the form put the cursor in its first field', async ({ page }) => {

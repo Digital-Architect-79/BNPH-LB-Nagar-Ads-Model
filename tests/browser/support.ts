@@ -5,7 +5,6 @@ export { expect };
 export { trackedSite } from '../../playwright.config.ts';
 
 export const addresses = allPages.map((page) => page.path);
-export const isCare = (path: string): boolean => path.startsWith('/care/');
 
 /**
  * `outside`: every request that tries to leave this computer. A stand-in answers it, so nothing real is contacted.

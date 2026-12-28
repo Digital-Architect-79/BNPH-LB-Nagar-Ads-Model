@@ -15,4 +15,4 @@ const found = Object.keys(links).map((k) => k.replace(/[+.]/g, '\\$&'));
 const parts = Astro.props.text.split(new RegExp(`(${found.join('|')})`));
 ---
 
-{parts.map((part) => (links[part] ? <a {...links[part]} class="tap-text">{part}</a> : part))}
+{parts.map((part) => (links[part] ? <a {...links[part]} class="tap-text"><span class="relative z-1">{part}</span></a> : part))}

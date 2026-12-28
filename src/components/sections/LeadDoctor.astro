@@ -9,7 +9,6 @@ import Section from '@/components/ui/Section.astro';
 
 /** /emergency/ has no form, so its button leads to the one on the consultation page. */
 const form = pageAt(Astro.url.pathname) === pages.emergency ? `${pages.consultation.path}#call-back` : '#call-back';
-const shortName = `Dr. ${leadDoctor.name.split(' ').at(-1)}`;
 const years = yearsOnCard(leadDoctor);
 const facts: { icon: IconName; text: string; class: string }[] = [
   { icon: 'award', text: leadDoctor.cardDegrees, class: 'type-strong' },
@@ -41,7 +40,7 @@ const facts: { icon: IconName; text: string; class: string }[] = [
           ))
       }
       <div class="flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center lg:gap-3 lg:pt-4">
-        <Button look="dark" icon="calendar" href={form}>Book with {shortName}</Button>
+        <Button look="dark" icon="calendar" href={form}>Book with {leadDoctor.shortName}</Button>
         <Button look="outline-soft" small iconAfter="arrow-right" href={profilePath(leadDoctor)}>
           Profile<span class="sr-only"> of {leadDoctor.name}</span>
         </Button>

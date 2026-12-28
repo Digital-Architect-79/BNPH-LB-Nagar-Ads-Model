@@ -22,7 +22,7 @@ const { eyebrow, title, lead, guardian } = Astro.props;
   <div class="flex flex-col gap-[18px] lg:self-end">
     <Eyebrow>{eyebrow}</Eyebrow>
     <h1 id="page-title" class={title.length > 50 ? 'type-h1-long' : 'type-h1'}>{title}</h1>
-    <p class="type-lead text-ink-2">{lead}</p>
+    <p class="type-lead">{lead}</p>
   </div>
   <CallbackForm {guardian} />
   <div class="flex flex-col gap-[18px] lg:self-start">

@@ -1,4 +1,4 @@
-/** The addresses search engines and ad reviewers may list. Pages under /care/ are never in it (src/data/pages.ts). */
+/** The addresses search engines and ad reviewers may list (src/data/pages.ts). */
 import { settings } from '@/config/settings';
 import { sitemapPaths } from '@/data/pages';
 

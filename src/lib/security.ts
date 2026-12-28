@@ -1,9 +1,5 @@
-/**
- * The content security policy of a page: what the browser may load on it.
- * Pages under /care/ get no exceptions, so even a script added by mistake could not reach Google or Meta from there.
- */
+/** The content security policy of a page: what the browser may load on it. Without tracking, nothing from another site. */
 import { settings } from '../config/settings.ts';
-import type { PageInfo } from '../data/pages.ts';
 
 const googleHosts = [
   'https://www.googletagmanager.com',
@@ -16,30 +12,18 @@ const googleHosts = [
   'https://pagead2.googlesyndication.com',
 ];
 
-export interface Trackers {
-  google: boolean;
-  meta: boolean;
-}
+/** Does this build carry the Google tag? Only when it was made with TRACKING=on and an ID is set. */
+export const hasGoogleTag = (trackingBuild: boolean): boolean => trackingBuild && Boolean(settings.googleAds.id || settings.ga4Id);
 
-/** Which trackers a page carries. None in a build without TRACKING=on, and never under /care/. */
-export function trackersOn(page: PageInfo, trackingBuild: boolean): Trackers {
-  const allowed = trackingBuild && page.area !== 'care';
-  return {
-    google: allowed && Boolean(settings.googleAds.id || settings.ga4Id),
-    meta: allowed && Boolean(settings.metaPixelId),
-  };
-}
-
-export function contentPolicy({ trackers, googleMap }: { trackers: Trackers; googleMap: boolean }): string {
-  const google = trackers.google ? googleHosts : [];
-  const meta = trackers.meta ? ['https://www.facebook.com'] : [];
+export function contentPolicy({ googleTag, googleMap }: { googleTag: boolean; googleMap: boolean }): string {
+  const google = googleTag ? googleHosts : [];
   const rules: Record<string, string[]> = {
     'default-src': ["'self'"],
     'script-src': ["'self'", ...google],
     'style-src': ["'self'"],
-    'img-src': ["'self'", ...google, ...meta],
+    'img-src': ["'self'", ...google],
     'font-src': ["'self'"],
-    'connect-src': ["'self'", ...google, ...meta],
+    'connect-src': ["'self'", ...google],
     'frame-src': googleMap ? ['https://www.google.com'] : ["'none'"],
     // Without JavaScript the form goes to wa.me, which passes it on to api.whatsapp.com.
     'form-action': ["'self'", 'https://wa.me', 'https://api.whatsapp.com'],

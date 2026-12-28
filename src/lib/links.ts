@@ -10,9 +10,17 @@ export const phoneShort = spaced(settings.phone.slice(-10));
 export const phoneFull = withCountryCode(settings.phone);
 export const callHref = `tel:${settings.phone}`;
 
-/** WhatsApp link with the page's code typed in. The page script swaps in the ad's own source code if there is one. */
-export const whatsappHref = (page: PageInfo): string =>
-  whatsappUrl(settings.whatsapp, enquiryMessage({ source: page.source ?? DEFAULT_SOURCE, ref: page.code }));
+/**
+ * What makes a link a WhatsApp button: the message carries the page's code and, for a doctor, the doctor's name.
+ * The page script swaps in the ad's own source code if there is one.
+ */
+export const whatsappLink = (page: PageInfo, doctor = page.doctor) => ({
+  href: whatsappUrl(settings.whatsapp, enquiryMessage({ source: DEFAULT_SOURCE, ref: page.code, doctor })),
+  target: '_blank',
+  rel: 'noopener',
+  'data-action': 'whatsapp',
+  'data-doctor': doctor,
+});
 
 export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
 export const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(mapsQuery)}&output=embed`;

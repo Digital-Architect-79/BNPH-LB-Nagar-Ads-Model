@@ -1,4 +1,5 @@
 ---
+import { listedDoctors } from '@/config/doctors';
 import { trust } from '@/data/trust';
 import Page from '@/layouts/Page.astro';
 import Hero from '@/components/hero/Hero.astro';
@@ -7,13 +8,19 @@ import Psychologists from '@/components/sections/Psychologists.astro';
 import Questions from '@/components/sections/Questions.astro';
 import TrustStrip from '@/components/sections/TrustStrip.astro';
 import YourVisit from '@/components/sections/YourVisit.astro';
+
+/** The design promises registration numbers and OPD days. Until every doctor has both, the page promises what is there. */
+const complete = listedDoctors.every((d) => d.registration && d.opdDays);
+const lead = complete
+  ? 'Each profile lists degrees, registration number and OPD days, so you know who you are meeting.'
+  : 'Each profile shows training, languages and what the doctor treats, so you know who you are meeting.';
 ---
 
 <Page>
   <Hero
-    eyebrow="Our doctors"
+    eyebrow="Our team"
     title="Psychiatrists and psychologists at Bharosa LB Nagar"
-    lead="Each profile lists degrees, registration number and OPD days, so you know who you are meeting."
+    {lead}
   />
   <TrustStrip items={[trust.campus, trust.opd, trust.emergency, trust.languages]} />
   <Doctors />

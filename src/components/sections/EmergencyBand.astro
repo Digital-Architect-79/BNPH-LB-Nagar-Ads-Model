@@ -8,7 +8,7 @@ import SectionHeader from '@/components/ui/SectionHeader.astro';
 
 <section class="on-dark section-y bg-ink" aria-labelledby="emergency-band">
   <div class="wrap grid gap-6 lg:grid-cols-[minmax(0,608fr)_minmax(0,520fr)] lg:items-center lg:gap-[72px]">
-    <Art name="emergency-psychiatry" class="aspect-[350/180] w-full rounded-card lg:order-last lg:aspect-[520/300] lg:rounded-panel" />
+    <Art name="emergency-psychiatry" class="aspect-[350/180] w-full rounded-card bg-ink! lg:order-last lg:aspect-[520/300] lg:rounded-panel" />
     <div class="flex flex-col gap-6 lg:gap-[26px]">
       <SectionHeader
         id="emergency-band"
@@ -20,7 +20,7 @@ import SectionHeader from '@/components/ui/SectionHeader.astro';
       />
       <div class="flex flex-col gap-2.5 sm:flex-row lg:gap-3">
         <CallButton look="yellow">Call 24x7</CallButton>
-        <Button look="outline-light" icon="navigation" href={mapsHref} target="_blank" rel="noopener">Get directions</Button>
+        <Button look="outline-light" icon="navigation" href={mapsHref} target="_blank" rel="noopener">Get directions<span class="sr-only"> (opens in a new tab)</span></Button>
       </div>
     </div>
   </div>

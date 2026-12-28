@@ -1,30 +1,18 @@
-/**
- * What a WhatsApp message says and which code it starts with. No page names and no list of codes in here:
- * this file is part of the script that every page loads.
- */
-
-/** Every code we use looks like BLN-WEB, BLN-WEB-G … */
-const CODE = /^BLN-[A-Z]{3}(?:-[A-Z])?$/;
+/** What a WhatsApp message says and which code it starts with. This file is part of the script that every page loads. */
 
 export const DEFAULT_SOURCE = 'BLN-WEB';
+/** For a visit that came from a Google ad. */
+export const GOOGLE_SOURCE = 'BLN-WEB-G';
 
-export interface Visit {
-  /** The code a page sets for itself, if it has one. */
-  own?: string | undefined;
-  /** The query part of the address, e.g. "?gclid=…". */
-  search: string;
-  /** The code kept from an earlier page of the same visit. */
-  stored?: string | null | undefined;
-}
-
-/** The code for this visit: the page's own, then the ad click in the address, then the one kept earlier. */
-export function sourceFor({ own, search, stored }: Visit): string {
-  if (own && CODE.test(own)) return own;
+/**
+ * The code for this visit.
+ * @param search the query part of the address, e.g. "?gclid=…"
+ * @param stored the code kept from an earlier page of the same visit
+ */
+export function sourceFor(search: string, stored?: string | null): string {
   const query = new URLSearchParams(search);
-  if (query.get('gclid') || query.get('gbraid') || query.get('wbraid')) return `${DEFAULT_SOURCE}-G`;
-  if (query.get('fbclid')) return `${DEFAULT_SOURCE}-M`;
-  if (stored && CODE.test(stored)) return stored;
-  return DEFAULT_SOURCE;
+  const adClick = query.get('gclid') || query.get('gbraid') || query.get('wbraid');
+  return adClick || stored === GOOGLE_SOURCE ? GOOGLE_SOURCE : DEFAULT_SOURCE;
 }
 
 /**
@@ -49,9 +37,16 @@ export function callbackMessage(lead: { source: string; name: string; mobile: st
   ].join('\n');
 }
 
-/** What the "Chat on WhatsApp" buttons type. The privacy notice and the terms have no page code. */
-export function enquiryMessage(visit: { source: string; ref?: string | undefined }): string {
-  return [`${visit.source}: Enquiry from the website`, ...(visit.ref ? [`Ref: ${visit.ref}`] : [])].join('\n');
+/**
+ * What the WhatsApp buttons type. The privacy notice and the terms have no page code.
+ * On a doctor's card and profile the message also names the doctor.
+ */
+export function enquiryMessage(visit: { source: string; ref?: string | undefined; doctor?: string | undefined }): string {
+  return [
+    `${visit.source}: Enquiry from the website`,
+    ...(visit.doctor ? [`Doctor: ${visit.doctor}`] : []),
+    ...(visit.ref ? [`Ref: ${visit.ref}`] : []),
+  ].join('\n');
 }
 
 /** Without a number, WhatsApp opens with the text typed and asks who to send it to. */

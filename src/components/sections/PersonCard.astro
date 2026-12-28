@@ -23,7 +23,7 @@ const wide = !person.photo;
 
 <li
   class:list={[
-    'grid grid-cols-[96px_minmax(0,1fr)] content-start gap-x-3.5 gap-y-3 rounded-card border border-line bg-white p-3.5 lg:overflow-hidden lg:p-0',
+    'grid grid-cols-[96px_minmax(0,1fr)] content-start gap-x-3.5 gap-y-3 rounded-card border border-line bg-white p-3.5 sm:max-lg:last:odd:col-span-2 lg:overflow-hidden lg:p-0',
     wide ? 'lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-0' : 'lg:flex lg:flex-col lg:gap-0',
   ]}
 >
@@ -50,7 +50,7 @@ const wide = !person.photo;
   {
     doctor && (
       <div class="col-span-2 flex gap-2.5 pt-2.5 max-lg:*:flex-1 lg:col-span-1 lg:mt-auto lg:px-[22px] lg:pt-3.5">
-        <WhatsAppButton look="dark" small>
+        <WhatsAppButton look="dark" small doctor={doctor.name}>
           Book<span class="sr-only"> with {doctor.name} on WhatsApp</span>
         </WhatsAppButton>
         <Button look="outline-soft" small iconAfter="arrow-right" href={profilePath(doctor)}>

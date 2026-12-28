@@ -10,32 +10,30 @@ import { hospital } from '@/config/facts';
 import { place, placeAlt } from '@/data/images';
 import { pageAt, pages } from '@/data/pages';
 import { heroImage } from '@/lib/hero-image';
-import { contentPolicy, trackersOn } from '@/lib/security';
+import { contentPolicy, hasGoogleTag } from '@/lib/security';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import StickyBar from '@/components/layout/StickyBar.astro';
 
 const page = pageAt(Astro.url.pathname);
-const trackers = trackersOn(page, __TRACKING__);
-const policy = contentPolicy({ trackers, googleMap: page.path === pages.visit.path });
+const googleTag = hasGoogleTag(__TRACKING__);
+const policy = contentPolicy({ googleTag, googleMap: page.path === pages.visit.path });
 
 const hero = page.photo ? await heroImage(page.photo) : undefined;
 const url = settings.siteUrl && page !== pages.notFound ? `${settings.siteUrl}${page.path}` : '';
 const share = settings.siteUrl && page.photo ? await getImage({ src: place(page.photo), width: 1200, height: 630, fit: 'cover', format: 'jpeg' }) : undefined;
 
-/** IDs for the tracking script. Only on a live build, and never under /care/. */
-const tracking = {
-  ...(trackers.google && { ads: settings.googleAds.id, labels: settings.googleAds.labels, ga4: settings.ga4Id }),
-  ...(trackers.meta && { pixel: settings.metaPixelId }),
-};
+/** IDs for the tracking script. Only on a live build. */
+const tracking = { ads: settings.googleAds.id, labels: settings.googleAds.labels, ga4: settings.ga4Id };
 ---
 
 <!doctype html>
 <html lang="en-IN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta http-equiv="Content-Security-Policy" content={policy} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* `pnpm dev` writes styles into the page, which the policy forbids. */}
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={policy} />}
     <title>{page.title}</title>
     {page.description && <meta name="description" content={page.description} />}
     <meta name="robots" content="noindex, follow" />
@@ -58,7 +56,7 @@ const tracking = {
     {share && page.photo && <meta property="og:image:alt" content={placeAlt[page.photo]} />}
     <slot name="head" />
   </head>
-  <body data-ref={page.code || undefined} data-source={page.source} data-whatsapp={settings.whatsapp}>
+  <body data-ref={page.code || undefined} data-whatsapp={settings.whatsapp}>
     <a href="#main" class="type-button sr-only rounded-button bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50">Skip to the page</a>
     <Header />
     <main id="main" tabindex="-1" class="outline-none">
@@ -66,7 +64,7 @@ const tracking = {
     </main>
     <Footer />
     <StickyBar />
-    {(trackers.google || trackers.meta) && <script is:inline type="application/json" id="tracking" set:html={JSON.stringify(tracking)} />}
+    {googleTag && <script is:inline type="application/json" id="tracking" set:html={JSON.stringify(tracking)} />}
     <script>
       import '@/scripts/site';
     </script>

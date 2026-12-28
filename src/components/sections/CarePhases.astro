@@ -22,8 +22,8 @@ const phases: { art: ArtName; title: string; text: string }[] = [
   <ol class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
     {
       phases.map((p) => (
-        <li class="overflow-hidden rounded-card border border-line bg-white">
-          <Art name={p.art} class="aspect-[348/172] w-full lg:aspect-[382/186]" />
+        <li class="group overflow-hidden rounded-card border border-line bg-white sm:max-lg:last:odd:col-span-2">
+          <Art name={p.art} class="aspect-[348/172] w-full sm:max-lg:group-last:group-odd:aspect-[710/210] lg:aspect-[382/186]" />
           <div class="flex flex-col gap-1.5 px-[22px] pt-5 pb-6">
             <h3 class="type-card-large">{p.title}</h3>
             <p class="type-small text-ink-2">{p.text}</p>

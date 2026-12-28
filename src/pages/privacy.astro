@@ -1,6 +1,6 @@
 ---
 /**
- * The privacy notice. It has to describe exactly what runs, so sections 3 to 6 follow src/config/settings.ts:
+ * The privacy notice. It has to describe exactly what runs, so sections 3 to 5 follow src/config/settings.ts:
  * a tag that is not set up on the live site has no section, and a preview says that nothing runs on it.
  * If you change src/scripts/tracking.ts, change these sections too.
  */
@@ -18,7 +18,6 @@ const deletion =
 
 /** On a preview every section shows, so it can be read and approved. */
 const inUse = (id: string) => !__TRACKING__ || Boolean(id);
-const somePages = 'Some pages do not use this tag.';
 
 const sections = [
   {
@@ -34,40 +33,36 @@ const sections = [
       'WhatsApp and calls: what you write or tell us.',
       'Hospital records: booking and treatment records, if you become a patient. These are kept by the hospital, not on this website.',
       'Security logs: IP address, browser and time of visit.',
+      'A short code that says whether you came from an ad, and which page you were on. Your browser keeps it until you close the tab, and it is typed at the top and bottom of your WhatsApp message.',
       'Please do not put health details in the form.',
     ],
   },
   inUse(settings.googleAds.id) && {
     title: 'Google Ads conversion tag',
     text: [
-      `When you tap WhatsApp, tap Call or send the form, a Google Ads tag records that it happened. It collects your IP address, your browser and the page you are on, and keeps a cookie that remembers the ad you came from. Your name, phone number and form text do not go to Google. We do not use Google remarketing or enhanced conversions. ${somePages}`,
+      `When you tap WhatsApp, tap Call or send the form, a Google Ads tag records that it happened. It collects your IP address, your browser and the page you are on, and keeps a cookie that remembers the ad you came from. Your name, phone number and form text do not go to Google. We do not use Google remarketing or enhanced conversions.`,
     ],
   },
   inUse(settings.ga4Id) && {
     title: 'Google Analytics 4',
     text: [
-      `Google Analytics counts page visits and taps, in aggregate, so we can see which pages are useful. It uses cookies to tell one visit from another. Your name and phone number are not sent. ${somePages}`,
-    ],
-  },
-  inUse(settings.metaPixelId) && {
-    title: 'Meta pixel',
-    text: [
-      `A Meta pixel records two standard events: Lead (form sent) and Contact (Call or WhatsApp tapped). It collects your IP address, your browser and cookie IDs. We do not add a condition, a page name or anything you typed. ${somePages}`,
+      `Google Analytics counts page visits and taps, in aggregate, so we can see which pages are useful. It uses cookies to tell one visit from another. Your name and phone number are not sent.`,
     ],
   },
   {
     title: 'Remarketing',
+    text: ['We do not use visits to this website to show you ads later, and we do not use Google remarketing.'],
+  },
+  {
+    title: 'Google Maps',
     text: [
-      settings.metaRetargeting
-        ? 'If you visit this website, Meta may show you Bharosa ads on Facebook and Instagram later. You can turn this off in your Meta ad settings.'
-        : 'We do not use visits to this website to show you ads later.',
-      'We never use Google remarketing.',
+      'Google’s map on the "Your visit" page loads only after you tap the map. Google then gets your IP address and browser details. Links that say "Open in Google Maps" or "Get directions" take you to Google.',
     ],
   },
   {
-    title: 'WhatsApp and Wanexa',
+    title: 'WhatsApp',
     text: [
-      'The form opens WhatsApp with your request already typed. Nothing is sent until you tap Send. WhatsApp carries the message, and Wanexa, our messaging provider, shows it to our front desk.',
+      'The form opens WhatsApp with your request already typed. Your name and number pass to WhatsApp when it opens. They reach us only when you tap Send. WhatsApp carries the message, and our messaging provider shows it to our front desk.',
     ],
   },
   {
@@ -121,13 +116,13 @@ const sections = [
   },
   {
     title: 'Changes to this notice',
-    text: ['We update this notice when our services, our ads or the law change. The date at the top shows the last change.'],
+    text: [`We update this notice when our services, our ads or the law change.${missing.legalUpdated && ' The date at the top shows the last change.'}`],
   },
 ].filter((s) => s !== false);
 ---
 
 <Page>
   <LegalText title="Privacy notice" art="privacy" {sections}>
-    {!__TRACKING__ && <Note>This is a preview: no tag or pixel runs on it. Sections 3 to 6 describe the live website.</Note>}
+    {!__TRACKING__ && <Note>This is a preview: no Google tag runs on it. Sections 3 to 5 describe the live website.</Note>}
   </LegalText>
 </Page>
