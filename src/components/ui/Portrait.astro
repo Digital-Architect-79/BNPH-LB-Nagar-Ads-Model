@@ -1,0 +1,41 @@
+---
+/** A doctor's or psychologist's photo, cut to the shape of its box. Round initials while there is no photo. */
+import { Picture } from 'astro:assets';
+import { portrait } from '@/data/images';
+
+interface Props {
+  person: { name: string; photo: string; initials?: string };
+  sizes: string;
+  eager?: boolean;
+  /** The size and shape of the box. */
+  class: string;
+  /** What shows around the person. */
+  behind?: 'grey' | 'sand' | 'white';
+}
+const { person, sizes, eager = false, class: className, behind = 'grey' } = Astro.props;
+const colours = { grey: 'bg-grey', sand: 'bg-sand', white: 'bg-white' };
+---
+
+<span class:list={['@container relative block shrink-0 overflow-hidden', colours[behind], className]}>
+  {
+    person.photo ? (
+      <Picture
+        src={portrait(person.photo)}
+        alt={person.name}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={[120, 200, 300, 450, 720]}
+        {sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        class="absolute inset-0 size-full object-cover object-top"
+      />
+    ) : (
+      <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <span class="type-card-large flex size-[67px] items-center justify-center rounded-full bg-ink text-yellow @min-[200px]:size-[120px] @min-[200px]:text-[32px]/[40px] @min-[200px]:font-bold">
+          {person.initials}
+        </span>
+      </span>
+    )
+  }
+  <slot />
+</span>

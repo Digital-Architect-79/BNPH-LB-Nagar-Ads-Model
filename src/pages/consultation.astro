@@ -1,0 +1,43 @@
+---
+import { trust } from '@/data/trust';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Note from '@/components/ui/Note.astro';
+import Section from '@/components/ui/Section.astro';
+import FirstVisitSteps from '@/components/sections/FirstVisitSteps.astro';
+import ItemTiles from '@/components/sections/ItemTiles.astro';
+import LeadDoctor from '@/components/sections/LeadDoctor.astro';
+import Questions from '@/components/sections/Questions.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+---
+
+<Page>
+  <Hero
+    eyebrow="Outpatient consultation"
+    title="Book a consultation with a psychiatrist in LB Nagar"
+    lead="OPD Monday to Saturday, 9 AM to 9 PM. Request a call back and the front desk calls you, usually within 2 hours."
+  />
+  <TrustStrip
+    items={[
+      { figure: 'No referral', label: 'Book directly or come to the OPD' },
+      trust.opd,
+      trust.familyWelcome,
+      { figure: 'Same doctor', label: 'For your follow-ups' },
+    ]}
+  />
+  <FirstVisitSteps />
+  <Section tone="white" eyebrow="Before you come" title="What to bring">
+    <ItemTiles
+      items={[
+        { icon: 'file-text', title: 'Prescriptions and reports', text: 'Any you have from earlier visits or other hospitals.' },
+        { icon: 'calendar', title: 'List of current medicines', text: 'Names and timings, for every illness.' },
+        { icon: 'user', title: 'ID proof', text: 'For the person who is seeing the doctor.' },
+      ]}
+    />
+    <Note>The front desk tells you the consultation fee when you book.</Note>
+  </Section>
+  <LeadDoctor />
+  <Questions of="consultation" />
+  <YourVisit />
+</Page>

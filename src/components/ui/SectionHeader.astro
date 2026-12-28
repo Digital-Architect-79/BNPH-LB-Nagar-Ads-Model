@@ -1,0 +1,21 @@
+---
+import Linked from './Linked.astro';
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  /** 'split': centred on phones, left on desktop. */
+  align?: 'center' | 'left' | 'split';
+  dark?: boolean;
+}
+const { id, eyebrow, title, lead, align = 'center', dark = false } = Astro.props;
+const aligned = { center: 'text-center', left: '', split: 'text-center lg:text-left' }[align];
+---
+
+<div class:list={['flex flex-col gap-2 lg:gap-2.5', aligned]}>
+  <p class:list={['type-eyebrow', dark ? 'text-yellow' : 'text-ink-2']}>{eyebrow}</p>
+  <h2 id={id} class:list={['type-h2', dark && 'text-white']}>{title}</h2>
+  {lead && <p class:list={['type-intro', dark ? 'text-on-dark' : 'text-ink-2']}><Linked text={lead} /></p>}
+</div>

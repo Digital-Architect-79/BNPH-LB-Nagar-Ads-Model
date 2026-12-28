@@ -1,0 +1,35 @@
+---
+import { pages } from '@/data/pages';
+import Page from '@/layouts/Page.astro';
+import Art from '@/components/ui/Art.astro';
+import CallButton from '@/components/ui/CallButton.astro';
+import Section from '@/components/ui/Section.astro';
+import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
+import ItemTiles from '@/components/sections/ItemTiles.astro';
+---
+
+<Page>
+  <div class="bg-white">
+    <div class="wrap flex flex-col items-center gap-5 pt-9 pb-6 text-center lg:gap-[26px] lg:pt-[72px] lg:pb-10">
+      <Art name="not-found" eager class="aspect-[2/1] w-full max-w-[600px] rounded-form" />
+      <h1 class="type-h1-plain">This page is not here</h1>
+      <p class="type-body text-ink-2 lg:text-[19px]/[30px]">The address may have changed. Call or WhatsApp us, or pick a page below.</p>
+      <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row lg:gap-3">
+        <WhatsAppButton look="dark">Chat on WhatsApp</WhatsAppButton>
+        <CallButton look="yellow">Call 24x7</CallButton>
+      </div>
+    </div>
+  </div>
+  <Section tone="linen" eyebrow="Popular pages" title="Where would you like to go?">
+    <ItemTiles
+      items={[
+        { icon: 'life-buoy', title: '24x7 psychiatric emergency', text: 'Open day and night', href: pages.emergency.path },
+        { icon: 'calendar', title: 'Book a consultation', text: 'OPD Monday to Saturday', href: pages.consultation.path },
+        { icon: 'users', title: 'Our doctors', text: 'Psychiatrists and psychologists', href: pages.doctors.path },
+        { icon: 'home', title: 'Inpatient care', text: 'Nursing round the clock', href: pages.inpatient.path },
+        { icon: 'map-pin', title: 'Your visit', text: 'Address, hours and map', href: pages.visit.path },
+        { icon: 'info', title: 'Psychiatry services', text: 'What we offer in LB Nagar', href: pages.psychiatry.path },
+      ]}
+    />
+  </Section>
+</Page>

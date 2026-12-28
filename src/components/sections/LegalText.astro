@@ -1,0 +1,63 @@
+---
+/** The privacy notice and the terms: title with a drawing, list of contents, numbered sections. */
+import { missing } from '@/config/facts';
+import type { ArtName } from '@/data/art';
+import { slug } from '@/lib/slug';
+import Art from '@/components/ui/Art.astro';
+import Linked from '@/components/ui/Linked.astro';
+
+interface Props {
+  title: string;
+  art: ArtName;
+  sections: readonly { title: string; text: readonly string[] }[];
+}
+const { title, art, sections } = Astro.props;
+const numbered = sections.map((s, i) => ({ id: slug(s.title), heading: `${i + 1}. ${s.title}`, text: s.text }));
+---
+
+<div class="bg-grey">
+  <div class="wrap flex flex-col gap-4 pt-9 pb-10 lg:grid lg:grid-cols-[minmax(0,668fr)_minmax(0,460fr)] lg:items-center lg:gap-[72px] lg:py-16">
+    <div class="flex flex-col gap-4 lg:gap-[18px]">
+      <p class="type-eyebrow-small flex items-center gap-2.5 text-ink-2">
+        <span class="size-2 shrink-0 rounded-full bg-yellow"></span>
+        Bharosa LB Nagar
+      </p>
+      <h1 class="type-h1-plain">{title}</h1>
+      {missing.legalUpdated && <p class="type-body text-ink-2">Last updated: {missing.legalUpdated}</p>}
+    </div>
+    <Art name={art} eager class="aspect-[350/175] w-full rounded-panel sm:max-w-[460px] lg:aspect-[460/230] lg:rounded-form" />
+  </div>
+</div>
+<div class="bg-white">
+  <div class="wrap grid pt-12 pb-16 lg:py-24 lg:grid-cols-[minmax(0,300fr)_minmax(0,800fr)] lg:gap-[100px]">
+    <nav class="max-lg:hidden" aria-labelledby="contents">
+      <h2 id="contents" class="type-eyebrow-small mb-2.5 text-ink-2">On this page</h2>
+      <ul class="flex flex-col gap-2.5 pointer-coarse:gap-0">
+        {
+          numbered.map((s) => (
+            <li>
+              <a href={`#${s.id}`} class="type-card-text block underline-offset-2 hover:underline pointer-coarse:py-[11px]">
+                {s.heading}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="flex flex-col gap-7 lg:gap-9">
+      <slot />
+      {
+        numbered.map((s) => (
+          <section id={s.id} class="flex flex-col gap-2.5">
+            <h2 class="type-card-large lg:type-h3-large">{s.heading}</h2>
+            {s.text.map((t) => (
+              <p class="type-body text-ink-2">
+                <Linked text={t} />
+              </p>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</div>

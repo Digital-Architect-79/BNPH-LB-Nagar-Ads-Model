@@ -1,0 +1,63 @@
+---
+import { trust } from '@/data/trust';
+import { phoneFull } from '@/lib/links';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Art from '@/components/ui/Art.astro';
+import Linked from '@/components/ui/Linked.astro';
+import Note from '@/components/ui/Note.astro';
+import Section from '@/components/ui/Section.astro';
+import Split from '@/components/ui/Split.astro';
+import ItemTiles from '@/components/sections/ItemTiles.astro';
+import LeadDoctor from '@/components/sections/LeadDoctor.astro';
+import PanelRows from '@/components/sections/PanelRows.astro';
+import Questions from '@/components/sections/Questions.astro';
+import SignCards from '@/components/sections/SignCards.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+---
+
+<Page>
+  <Hero
+    eyebrow="Older adults and memory"
+    title="Mental health care for older adults in LB Nagar"
+    lead="Help for memory problems, low mood, sleep and confusion in older family members."
+  />
+  <TrustStrip items={[trust.familyWelcome, trust.opd, trust.emergency, trust.languages]} />
+  <Section tone="grey" eyebrow="What to look for" title="Signs families notice">
+    <SignCards
+      items={[
+        { icon: 'repeat', text: 'Forgetting recent events or repeating questions' },
+        { icon: 'map-pin', text: 'Getting lost in familiar places' },
+        { icon: 'cloud-rain', text: 'Low mood or loss of interest' },
+        { icon: 'moon', text: 'Poor sleep, or day and night mixed up' },
+        { icon: 'user', text: 'New fear or suspicion of people' },
+        { icon: 'bell', text: 'Trouble with money, cooking or medicines' },
+      ]}
+    />
+    <Note look="alert"><Linked text={`Confusion that starts suddenly needs a doctor the same day. Call ${phoneFull} or 112.`} /></Note>
+  </Section>
+  <Split tone="white" eyebrow="The first visit" title="What the first visit covers">
+    <Art slot="picture" name="psychiatry-consultation" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
+    <PanelRows
+      rows={[
+        { icon: 'check', title: 'History', text: 'What the family has noticed, and since when.' },
+        { icon: 'check', title: 'Current medicines', text: 'Every medicine, for every illness.' },
+        { icon: 'check', title: 'Memory and mood check', text: 'Short questions and tasks with the doctor.' },
+        { icon: 'check', title: 'Next steps', text: 'A written plan, with tests if the doctor advises them.' },
+      ]}
+    />
+  </Split>
+  <Section tone="linen" eyebrow="For carers" title="Support for carers">
+    <ItemTiles
+      items={[
+        { icon: 'info', title: 'Know what to expect', text: 'The team explains the condition in plain words.' },
+        { icon: 'home', title: 'Daily care at home', text: 'Simple routines for sleep, meals and safety.' },
+        { icon: 'heart', title: 'Look after yourself', text: 'Space to talk about how caring affects you.' },
+      ]}
+    />
+  </Section>
+  <LeadDoctor />
+  <Questions of="older" />
+  <YourVisit />
+</Page>

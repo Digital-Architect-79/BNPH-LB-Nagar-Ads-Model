@@ -1,0 +1,47 @@
+---
+/** Home only: insurance, and the hospital's recognition. The recognition may not appear on any other page. */
+import { missing } from '@/config/facts';
+import type { IconName } from '@/data/icons';
+import Icon from '@/components/ui/Icon.astro';
+import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
+
+const recognition: { icon: IconName; title: string; detail: string }[] = [
+  {
+    icon: 'shield-check',
+    title: 'NABH Entry Level Pre-Accredited',
+    detail: missing.nabhCertificate && `Certificate No. ${missing.nabhCertificate}`,
+  },
+  { icon: 'award', title: 'Times of India health award 2026', detail: missing.timesAwardName },
+];
+const card = 'rounded-card border border-line bg-white p-6 lg:p-9';
+const tile = 'flex size-[46px] shrink-0 items-center justify-center rounded-input bg-yellow';
+---
+
+<div class="section-y bg-linen">
+  <div class="wrap grid gap-3.5 lg:grid-cols-2 lg:gap-6">
+    <section class={`${card} flex flex-col items-start gap-6`} aria-labelledby="insurance">
+      <div class="flex flex-col gap-3">
+        <span class={tile}><Icon name="credit-card" size={22} /></span>
+        <h2 id="insurance" class="type-h3-large">Ask us about insurance</h2>
+        <p class="type-body text-ink-2">Our front desk checks what your policy covers before admission.</p>
+      </div>
+      <WhatsAppButton look="dark" class="max-sm:w-full">Ask on WhatsApp</WhatsAppButton>
+    </section>
+    <section class={`${card} flex flex-col gap-[22px]`} aria-labelledby="recognition">
+      <h2 id="recognition" class="type-h3-large">Recognition</h2>
+      <ul class="flex flex-col gap-[22px]">
+        {
+          recognition.map((r) => (
+            <li class="flex items-center gap-4">
+              <span class={tile}><Icon name={r.icon} size={22} /></span>
+              <div class="flex min-w-0 flex-col gap-0.5">
+                <h3 class="type-label">{r.title}</h3>
+                {r.detail && <p class="type-card-text text-ink-2">{r.detail}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</div>

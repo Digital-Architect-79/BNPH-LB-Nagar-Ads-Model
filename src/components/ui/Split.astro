@@ -1,0 +1,29 @@
+---
+/**
+ * A section with the heading on the left and a panel on the right.
+ * On phones the heading is centred above the panel. The picture under the heading is for desktop, unless it is a person.
+ */
+import { slug } from '@/lib/slug';
+import SectionHeader from './SectionHeader.astro';
+import type { Tone } from './Section.astro';
+
+interface Props {
+  tone: Tone;
+  eyebrow: string;
+  title: string;
+  lead?: string;
+}
+const { tone, eyebrow, title, lead } = Astro.props;
+const id = slug(title);
+const tones: Record<Tone, string> = { white: 'bg-white', linen: 'bg-linen', grey: 'bg-grey', dark: 'on-dark bg-ink' };
+---
+
+<section class:list={['section-y', tones[tone]]} aria-labelledby={id}>
+  <div class="wrap grid gap-8 lg:grid-cols-[minmax(0,400fr)_minmax(0,720fr)] lg:items-start lg:gap-x-20">
+    <div class="flex flex-col gap-8">
+      <SectionHeader {id} {eyebrow} {title} {lead} align="split" dark={tone === 'dark'} />
+      <slot name="picture" />
+    </div>
+    <slot />
+  </div>
+</section>

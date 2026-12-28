@@ -1,0 +1,96 @@
+---
+import { Picture } from 'astro:assets';
+import logo from '@/assets/brand/logo-ondark.png';
+import { hospital, missing } from '@/config/facts';
+import { footerLinks } from '@/data/nav';
+import { pageAt } from '@/data/pages';
+import type { IconName } from '@/data/icons';
+import { callHref, mapsHref, phoneFull, whatsappHref } from '@/lib/links';
+import Icon from '@/components/ui/Icon.astro';
+
+const page = pageAt(Astro.url.pathname);
+
+interface Row {
+  icon: IconName;
+  text: string;
+  link?: Record<string, string>;
+}
+const visit: Row[] = [
+  { icon: 'map-pin', text: hospital.address, link: { href: mapsHref, target: '_blank', rel: 'noopener' } },
+  { icon: 'phone', text: phoneFull, link: { href: callHref, 'data-action': 'call' } },
+  { icon: 'whatsapp', text: 'WhatsApp', link: { href: whatsappHref(page), 'data-action': 'whatsapp', target: '_blank', rel: 'noopener' } },
+  { icon: 'mail', text: hospital.email, link: { href: `mailto:${hospital.email}` } },
+];
+const hours: Row[] = [
+  { icon: 'clock', text: 'OPD: Mon to Sat, 9 AM to 9 PM' },
+  { icon: 'clock', text: 'Day care: Mon to Sat, 10 AM to 4 PM' },
+  { icon: 'clock', text: 'Psychiatric emergency: 24x7' },
+];
+const operator = [
+  `Operated by ${[hospital.legalName, missing.registeredAddress].filter(Boolean).join(', ')}.`,
+  missing.clinicalRegNo && `Clinical Establishment Reg. No. ${missing.clinicalRegNo}.`,
+  missing.gstin && `GSTIN ${missing.gstin}.`,
+]
+  .filter(Boolean)
+  .join(' ');
+const year = new Date().getFullYear();
+
+/* Links are 44 px tall on touch screens; with a mouse they keep the design's tighter spacing. */
+const tap = 'min-h-11 lg:min-h-0 pointer-coarse:min-h-11';
+const list = '-my-[11px] flex flex-col lg:my-0 lg:gap-3 pointer-coarse:-my-[11px] pointer-coarse:gap-0';
+---
+
+<footer class="on-dark bg-ink pt-14 pb-[116px] text-white lg:pt-[72px] lg:pb-10">
+  <div class="wrap flex flex-col gap-8 lg:gap-14">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:gap-14">
+      <div class="flex flex-col gap-4">
+        <Picture src={logo} alt={hospital.name} formats={['avif']} fallbackFormat="webp" widths={[226, 452, 678]} sizes="226px" class="h-auto w-[226px]" />
+        <p class="type-foot text-on-dark">
+          {hospital.name}, LB Nagar, Hyderabad. Psychiatry, inpatient care and 24x7 psychiatric emergency.
+        </p>
+      </div>
+      {
+        [
+          { title: 'Visit us', rows: visit },
+          { title: 'Hours', rows: hours },
+        ].map(({ title, rows }) => (
+          <div class="flex flex-col gap-3">
+            <h2 class="type-eyebrow-small text-yellow">{title}</h2>
+            <ul class={title === 'Hours' ? 'flex flex-col gap-3' : list}>
+              {rows.map((r) => {
+                const Tag = r.link ? 'a' : 'span';
+                return (
+                  <li>
+                    <Tag {...r.link} class:list={['type-foot flex items-start gap-3', r.link && ['py-[11px] hover:underline lg:py-0 pointer-coarse:py-[11px]', tap]]}>
+                      <Icon name={r.icon} class="mt-0.5 text-yellow" />
+                      <span class="min-w-0">{r.text}</span>
+                    </Tag>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
+      }
+      <nav class="flex flex-col gap-3" aria-label="This site">
+        <h2 class="type-eyebrow-small text-yellow">This site</h2>
+        <ul class={list}>
+          {
+            footerLinks.map((l) => (
+              <li>
+                <a href={l.href} aria-current={l.href === page.path ? 'page' : undefined} class:list={['type-foot flex w-fit min-w-11 items-center hover:underline', tap]}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+    <div class="flex flex-col gap-2.5 border-t border-on-dark pt-6 text-on-dark">
+      <p class="type-foot">Also from Bharosa: Bharosa Mind Center, Road No. 14, Banjara Hills</p>
+      <p class="type-note">{operator}</p>
+      <p class="type-note">© {year} {hospital.name}</p>
+    </div>
+  </div>
+</footer>

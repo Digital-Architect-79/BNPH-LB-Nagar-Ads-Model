@@ -1,0 +1,93 @@
+---
+/**
+ * Map, address and hours. The map is a drawing that opens Google Maps.
+ * On /visit/ a tap on it loads Google's own map in its place; nothing comes from Google before that tap.
+ */
+import { hospital } from '@/config/facts';
+import type { IconName } from '@/data/icons';
+import { pageAt, pages } from '@/data/pages';
+import { mapsEmbed, mapsHref, phoneFull } from '@/lib/links';
+import CallButton from '@/components/ui/CallButton.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Linked from '@/components/ui/Linked.astro';
+import Section from '@/components/ui/Section.astro';
+import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
+
+const loadsMap = pageAt(Astro.url.pathname) === pages.visit;
+const rows: { icon: IconName; text: string }[] = [
+  { icon: 'map-pin', text: hospital.address },
+  { icon: 'clock', text: 'OPD: Monday to Saturday, 9 AM to 9 PM' },
+  { icon: 'clock', text: 'Day care: Monday to Saturday, 10 AM to 4 PM' },
+  { icon: 'clock', text: 'Psychiatric emergency: open 24x7' },
+];
+const roads = [
+  { d: 'M0 56.8C190 85.3 361 9.3 570 37.8', width: 24.7 },
+  { d: 'M114 -9.7L190 588.8', width: 26.6 },
+  { d: 'M0 180.3L570 214.5', width: 11.4 },
+  { d: 'M285 -9.7L313.5 588.8', width: 11.4 },
+  { d: 'M432.25 -9.7L418 588.8', width: 26.6 },
+  { d: 'M0 313.3C228 341.8 380 360.8 570 284.8', width: 24.7 },
+];
+// The pin sits a little higher where it has a caption, to keep clear of the button below.
+const area = `group absolute inset-0 flex flex-col items-center gap-1.5 -outline-offset-3 lg:pt-[154px] ${loadsMap ? 'pt-[58px]' : 'pt-[82px]'}`;
+const pill = 'type-strong absolute bottom-4 left-4 flex min-h-11 items-center gap-2 rounded-full bg-white px-4 shadow-map-pill';
+---
+
+<Section
+  tone="linen"
+  eyebrow="Your visit"
+  title="Find us in LB Nagar"
+  lead="Request a call back, WhatsApp or call. You can also walk in to the OPD."
+  align="left"
+  gap="close"
+>
+  <div class="overflow-hidden rounded-panel border border-line bg-white lg:grid lg:grid-cols-[minmax(0,570fr)_minmax(0,628fr)] lg:rounded-form">
+    <div class="relative min-h-[230px] overflow-hidden bg-linen" data-map>
+      <svg class="absolute inset-0 size-full" viewBox="0 0 570 570" preserveAspectRatio="xMidYMin slice" fill="none" stroke="#fff" aria-hidden="true">
+        {roads.map((r) => <path d={r.d} stroke-width={r.width} />)}
+      </svg>
+      <a href={mapsHref} target="_blank" rel="noopener" class={area} data-map-embed={loadsMap ? mapsEmbed : undefined}>
+        <span class="flex size-[54px] items-center justify-center rounded-full bg-ink text-yellow shadow-pin">
+          <Icon name="map-pin" size={24} />
+        </span>
+        {
+          loadsMap ? (
+            <span class="type-note-strong rounded-full bg-white px-3 py-1 shadow-map-pill group-hover:underline">Show the map here</span>
+          ) : (
+            <span class={`${pill} group-hover:underline`}>
+              Open in Google Maps
+              <Icon name="arrow-right" size={15} />
+            </span>
+          )
+        }
+      </a>
+      {
+        loadsMap && (
+          <a href={mapsHref} target="_blank" rel="noopener" class={`${pill} hover:underline`}>
+            Open in Google Maps
+            <Icon name="arrow-right" size={15} />
+          </a>
+        )
+      }
+    </div>
+    <div class="flex flex-col gap-3.5 px-5 py-6 lg:px-9 lg:py-8">
+      <h3 class="type-card-large lg:type-panel">{hospital.name}, LB Nagar</h3>
+      {
+        rows.map((r) => (
+          <p class="type-small flex gap-3 text-ink-2">
+            <Icon name={r.icon} size={20} class="text-ink" />
+            {r.text}
+          </p>
+        ))
+      }
+      <p class="type-strong flex gap-3">
+        <Icon name="phone" size={20} />
+        <span><Linked text={`In an emergency, call ${phoneFull} or 112.`} /></span>
+      </p>
+      <div class="flex flex-col gap-2.5 pt-2 sm:flex-row">
+        <CallButton look="yellow">Call 24x7</CallButton>
+        <WhatsAppButton look="dark">WhatsApp</WhatsAppButton>
+      </div>
+    </div>
+  </div>
+</Section>

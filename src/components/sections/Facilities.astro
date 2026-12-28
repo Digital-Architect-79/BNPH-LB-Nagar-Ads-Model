@@ -1,0 +1,38 @@
+---
+/**
+ * Real photos of the hospital. The design also has the entrance, the patient bays and the day care room:
+ * add each one here once its real photo is in src/assets/photos/.
+ */
+import { Picture } from 'astro:assets';
+import type { Photo } from '@/data/pages';
+import { place, placeAlt } from '@/data/images';
+import Section from '@/components/ui/Section.astro';
+
+const rooms: { photo: Photo; name: string }[] = [
+  { photo: 'waiting-hall', name: 'Reception and waiting hall' },
+  { photo: 'consultation-room', name: 'Consultation room' },
+  { photo: 'ward', name: 'Inpatient ward' },
+];
+---
+
+<Section tone="grey" eyebrow="Facilities" title="Inside the hospital" lead="Real photos only. No patients in any photo." gap="normal">
+  <ul class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+    {
+      rooms.map((r) => (
+        <li class="overflow-hidden rounded-card border border-line bg-white">
+          <Picture
+            src={place(r.photo)}
+            alt={placeAlt[r.photo]}
+            formats={['avif']}
+            fallbackFormat="webp"
+            widths={[400, 640, 800, 1280]}
+            sizes="(min-width: 1024px) 384px, (min-width: 600px) 50vw, calc(100vw - 40px)"
+            loading="lazy"
+            class="aspect-[348/197] w-full object-cover lg:aspect-[382/212]"
+          />
+          <h3 class="type-card-large px-[22px] py-[18px]">{r.name}</h3>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

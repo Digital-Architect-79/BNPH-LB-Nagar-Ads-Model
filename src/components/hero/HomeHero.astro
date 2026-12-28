@@ -1,0 +1,38 @@
+---
+/** Hero of the home page, with the chief psychiatrist's card. */
+import { leadDoctor, profilePath, yearsOnCard } from '@/config/doctors';
+import Portrait from '@/components/ui/Portrait.astro';
+import Button from '@/components/ui/Button.astro';
+import CallButton from '@/components/ui/CallButton.astro';
+import CallbackForm from './CallbackForm.astro';
+import Eyebrow from './Eyebrow.astro';
+import HeroFrame from './HeroFrame.astro';
+---
+
+<HeroFrame>
+  <div class="flex flex-col gap-[18px] lg:self-end">
+    <Eyebrow>Karmanghat, LB Nagar · Emergency 24x7</Eyebrow>
+    <h1 id="page-title" class="type-h1">Neuro Psychiatry Hospital in LB Nagar, Hyderabad</h1>
+    <p class="type-sublead">Psychiatrists, hospital stays and 24x7 psychiatric emergency care in Karmanghat.</p>
+    <p class="type-body text-ink-2">
+      Talk to a psychiatrist about what you or your family member is going through. You get a clear plan, and the family is part of it.
+    </p>
+  </div>
+  <CallbackForm />
+  <div class="flex flex-col gap-[18px] lg:self-start">
+    <div class="flex flex-col gap-2.5 sm:flex-row lg:gap-3 lg:pt-2">
+      {/* On phones the form is right above, so this button is for desktop only. */}
+      <Button look="yellow" href="#call-back" class="max-lg:hidden">Request a call back</Button>
+      <CallButton look="dark">Call 24x7</CallButton>
+    </div>
+    <a href={profilePath(leadDoctor)} class="flex items-center gap-4 self-start rounded-card border border-line bg-white py-3 pr-[22px] pl-3 shadow-chip hover:border-line-strong">
+      <Portrait person={leadDoctor} sizes="88px" eager class="h-[94px] w-20 rounded-button" />
+      <span class="flex flex-col gap-px">
+        <span class="type-label">{leadDoctor.name}</span>
+        <span class="type-small text-ink-2">{leadDoctor.role.split(',')[0]}</span>
+        <span class="type-note-strong">{leadDoctor.degrees}</span>
+        <span class="type-note text-ink-2">{yearsOnCard(leadDoctor)}</span>
+      </span>
+    </a>
+  </div>
+</HeroFrame>

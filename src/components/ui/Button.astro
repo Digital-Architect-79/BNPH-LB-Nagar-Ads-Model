@@ -1,0 +1,41 @@
+---
+/** Every button and button-like link. With `href` it is a link, without it a <button>. */
+import type { HTMLAttributes } from 'astro/types';
+import type { IconName } from '@/data/icons';
+import Icon from './Icon.astro';
+
+export type Look = 'dark' | 'yellow' | 'white' | 'outline' | 'outline-soft' | 'outline-light';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
+  look: Look;
+  icon?: IconName;
+  /** Small icon after the text. */
+  iconAfter?: IconName;
+  small?: boolean;
+  type?: 'button' | 'submit';
+}
+const { look, icon, iconAfter, small = false, href, type = 'button', class: className, ...rest } = Astro.props;
+
+const looks: Record<Look, string> = {
+  dark: 'bg-ink text-white hover:bg-raised',
+  yellow: 'bg-yellow text-ink hover:brightness-95',
+  white: 'border border-line bg-white text-ink shadow-button hover:bg-linen',
+  outline: 'border border-ink text-ink hover:bg-ink/5',
+  'outline-soft': 'border border-line-strong text-ink hover:bg-ink/5',
+  'outline-light': 'border border-on-dark text-white hover:bg-white/10',
+};
+const iconColour = look === 'dark' || look === 'outline-light' ? 'text-yellow' : undefined;
+const classes = [
+  'type-button inline-flex shrink-0 items-center justify-center gap-[9px] rounded-button text-center transition',
+  small ? 'min-h-11 px-4' : 'min-h-13 px-[22px]',
+  looks[look],
+  className,
+];
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class:list={classes} {...href ? { href } : { type }} {...rest}>
+  {icon && <Icon name={icon} size={18} class={iconColour} />}
+  <span><slot /></span>
+  {iconAfter && <Icon name={iconAfter} size={16} />}
+</Tag>

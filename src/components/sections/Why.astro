@@ -1,0 +1,28 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+
+const reasons = [
+  'Psychiatrists and psychologists on one campus',
+  'Psychiatric emergency help 24x7',
+  'Family meetings so everyone knows the plan',
+  'Care in English, Telugu and Hindi',
+  'Day care at Banjara Hills as a step down after a stay',
+  'Ask us about insurance',
+];
+---
+
+<Section tone="linen" eyebrow="Why Bharosa" title="Why families choose Bharosa" gap="normal">
+  <ul class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+    {
+      reasons.map((r) => (
+        <li class="flex items-center gap-3 rounded-button border border-line bg-white p-[18px]">
+          <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-yellow">
+            <Icon name="check" size={15} />
+          </span>
+          <span class="type-strong min-w-0">{r}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

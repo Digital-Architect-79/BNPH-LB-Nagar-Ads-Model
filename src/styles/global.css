@@ -1,0 +1,392 @@
+/*
+ * Design tokens and type from Figma page "26 Ads · LB Nagar hospital landing site".
+ * Two layouts: below 1024 px (drawn at 390) and from 1024 px (drawn at 1440). Card grids go to two columns at 600 px.
+ */
+@import 'tailwindcss' source(none);
+@import './fonts.css';
+@source '../**/*.{astro,ts}';
+
+@theme {
+  --color-*: initial;
+  --color-yellow: #ffc933;
+  --color-yellow-soft: #fff3cf;
+  --color-linen: #fffaf0;
+  --color-grey: #f5f3ee;
+  --color-sand: #faf0dc; /* behind drawings */
+  --color-white: #ffffff;
+  --color-ink: #172a3f;
+  --color-ink-2: #5a6577;
+  --color-raised: #1f3650;
+  --color-on-dark: #c4cdd8;
+  --color-line: #e3ded3;
+  --color-line-strong: #c9c2b4;
+  --color-danger: #c0392b;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-heading: 'Poppins', 'Poppins stand-in', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', 'Inter stand-in', ui-sans-serif, system-ui, sans-serif;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 600px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  --radius-*: initial;
+  --radius-check: 6px;
+  --radius-input: 12px;
+  --radius-button: 14px;
+  --radius-row: 16px;
+  --radius-card: 20px;
+  --radius-panel: 24px;
+  --radius-form: 28px;
+  --radius-full: 999px;
+
+  --shadow-*: initial;
+  --shadow-eyebrow: 0 4px 12px rgb(23 42 63 / 0.08);
+  --shadow-pill: 0 6px 16px rgb(23 42 63 / 0.08);
+  --shadow-button: 0 6px 16px rgb(23 42 63 / 0.1);
+  --shadow-chip: 0 8px 22px rgb(23 42 63 / 0.1);
+  --shadow-menu: 0 16px 40px rgb(23 42 63 / 0.12);
+  --shadow-pin: 0 6px 14px rgb(23 42 63 / 0.2);
+  --shadow-map-pill: 0 6px 16px rgb(23 42 63 / 0.12);
+  --shadow-form: 0 18px 44px rgb(23 42 63 / 0.22);
+}
+
+/* ---- Type ---- */
+@utility type-h1 {
+  font: 700 32px/38px var(--font-heading);
+  letter-spacing: -0.025em;
+  @variant lg {
+    font-size: 52px;
+    line-height: 57px;
+    letter-spacing: -0.03em;
+  }
+}
+/* Titles of more than 50 characters. */
+@utility type-h1-long {
+  font: 700 32px/38px var(--font-heading);
+  letter-spacing: -0.025em;
+  @variant lg {
+    font-size: 44px;
+    line-height: 50px;
+    letter-spacing: -0.03em;
+  }
+}
+/* Privacy, terms and 404. */
+@utility type-h1-plain {
+  font: 700 36px/41px var(--font-heading);
+  letter-spacing: -0.025em;
+  @variant lg {
+    font-size: 48px;
+    line-height: 62px;
+  }
+}
+@utility type-h2 {
+  font: 700 28px/35px var(--font-heading);
+  letter-spacing: -0.02em;
+  @variant lg {
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.025em;
+  }
+}
+/* A doctor's name in a profile. */
+@utility type-name {
+  font: 700 32px/38px var(--font-heading);
+  letter-spacing: -0.025em;
+  @variant lg {
+    line-height: 40px;
+    letter-spacing: -0.02em;
+  }
+}
+@utility type-figure {
+  font: 700 23px/30px var(--font-heading);
+  letter-spacing: -0.025em;
+  @variant lg {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+/* Panel and form titles. */
+@utility type-panel {
+  font: 600 21px/29px var(--font-heading);
+  letter-spacing: -0.015em;
+}
+@utility type-h3-large {
+  font: 600 22px/29px var(--font-heading);
+  letter-spacing: -0.01em;
+}
+@utility type-card {
+  font: 600 16px/24px var(--font-heading);
+  letter-spacing: -0.008em;
+  @variant lg {
+    font-size: 18px;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+  }
+}
+/* The same size on phones: cards with a picture on top. */
+@utility type-card-large {
+  font: 600 18px/26px var(--font-heading);
+  letter-spacing: -0.01em;
+}
+/* Second line of the home hero. */
+@utility type-sublead {
+  font: 600 17px/25px var(--font-heading);
+  letter-spacing: -0.01em;
+  @variant lg {
+    font-size: 19px;
+    line-height: 28px;
+  }
+}
+@utility type-label {
+  font: 600 16px/24px var(--font-heading);
+  letter-spacing: -0.008em;
+}
+@utility type-button {
+  font: 600 15px/22px var(--font-heading);
+  letter-spacing: -0.005em;
+}
+@utility type-eyebrow {
+  font: 600 13px/18px var(--font-heading);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility type-eyebrow-small {
+  font: 600 12px/17px var(--font-heading);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility type-tag {
+  font: 600 13px/18px var(--font-heading);
+}
+@utility type-lead {
+  font: 400 16px/26px var(--font-sans);
+  @variant lg {
+    font-size: 18px;
+    line-height: 29px;
+  }
+}
+@utility type-intro {
+  font: 400 16px/26px var(--font-sans);
+  @variant lg {
+    font-size: 17px;
+    line-height: 28px;
+  }
+}
+@utility type-body {
+  font: 400 16px/26px var(--font-sans);
+}
+@utility type-small {
+  font: 400 15px/23px var(--font-sans);
+}
+@utility type-card-text {
+  font: 400 15px/22px var(--font-sans);
+}
+@utility type-strong {
+  font: 600 15px/22px var(--font-sans);
+}
+@utility type-foot {
+  font: 400 14px/22px var(--font-sans);
+}
+@utility type-note {
+  font: 400 13px/20px var(--font-sans);
+}
+@utility type-note-strong {
+  font: 600 13px/20px var(--font-sans);
+}
+
+/*
+ * A link inside running text, underlined like "Privacy notice" in the design.
+ * Its tap area is 44 px tall and at least as wide, although the text around it stays where it is.
+ */
+@utility tap-text {
+  position: relative;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: 44px;
+    translate: -50% -50%;
+  }
+}
+
+/* ---- Layout ---- */
+@utility wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @variant lg {
+    padding-inline: 40px;
+  }
+}
+@utility section-y {
+  padding-block: 64px;
+  @variant lg {
+    padding-block: 96px;
+  }
+}
+
+/*
+ * Hero: text, form, buttons on phones; text and buttons left, form right on desktop.
+ * The text sits on the photo, so a linen wash covers it: even on phones, fading to the right on desktop.
+ */
+@utility hero-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-block: 32px 48px;
+  @variant lg {
+    display: grid;
+    grid-template: auto auto / minmax(0, 640fr) minmax(0, 500fr);
+    column-gap: 60px;
+    padding-block: 92px;
+  }
+}
+@utility hero-wash {
+  background: rgb(255 250 240 / 0.84);
+  @variant lg {
+    background:
+      linear-gradient(90deg, rgb(255 250 240), rgb(255 250 240 / 0.96) 34%, rgb(255 250 240 / 0.62) 58%, rgb(255 250 240 / 0.06)),
+      rgb(255 250 240 / 0.12);
+  }
+}
+@utility hero-wash-strong {
+  background: rgb(255 250 240 / 0.84);
+  @variant lg {
+    background:
+      linear-gradient(90deg, rgb(255 250 240), rgb(255 250 240 / 0.96) 34%, rgb(255 250 240 / 0.8) 58%, rgb(255 250 240 / 0.35)),
+      rgb(255 250 240 / 0.4);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* In-page links stop below the sticky header. */
+    scroll-padding-top: 84px;
+    scroll-behavior: smooth;
+    @variant lg {
+      scroll-padding-top: 108px;
+    }
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font: 400 16px/26px var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: rgb(255 201 51 / 0.35);
+    overflow-wrap: break-word;
+  }
+  a,
+  button,
+  summary,
+  label,
+  input {
+    touch-action: manipulation;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* One clear focus ring everywhere; dark areas switch it to yellow. */
+  :root {
+    --focus: var(--color-ink);
+  }
+  .on-dark {
+    --focus: var(--color-yellow);
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  /* The page behind the open mobile menu stays still. */
+  html:has([data-mobile-menu][open]) {
+    overflow: hidden;
+    @variant lg {
+      overflow: visible;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .icon {
+    display: block;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Text field on dark. Its label sits inside, and moves up and shrinks once the field is in use. */
+  .field {
+    width: 100%;
+    height: 52px;
+    padding: 19px 16px 3px;
+    border: 1px solid var(--color-on-dark);
+    border-radius: var(--radius-input);
+    background: var(--color-raised);
+    color: var(--color-white);
+    font: 400 16px/26px var(--font-sans);
+  }
+  .field[aria-invalid] {
+    border-color: var(--color-yellow);
+  }
+  .field + label {
+    position: absolute;
+    top: 13px;
+    left: 17px;
+    color: var(--color-white);
+    pointer-events: none;
+    transition: all 120ms;
+  }
+  .field:focus + label,
+  .field:not(:placeholder-shown) + label {
+    top: 6px;
+    color: var(--color-on-dark);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  /* A browser that fills the field in would paint it light. On its own: older browsers drop a rule they can't read. */
+  .field:autofill {
+    -webkit-text-fill-color: var(--color-white);
+    caret-color: var(--color-white);
+    box-shadow: inset 0 0 0 52px var(--color-raised);
+  }
+  .field:autofill + label {
+    top: 6px;
+    color: var(--color-on-dark);
+    font-size: 12px;
+    line-height: 16px;
+  }
+}

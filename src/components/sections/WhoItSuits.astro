@@ -1,0 +1,32 @@
+---
+/** /day-care/: who the programme suits, and who needs the emergency team instead. */
+import CallButton from '@/components/ui/CallButton.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const suits = ['Someone coming home after a hospital stay', 'Someone for whom weekly visits are not enough'];
+const card = 'flex flex-col items-start gap-3.5 rounded-form p-6 lg:p-9';
+---
+
+<div class="grid gap-3.5 sm:grid-cols-2 lg:gap-6">
+  <div class={`${card} bg-linen`}>
+    <h3 class="type-h3-large">It suits</h3>
+    <ul class="flex flex-col gap-3.5">
+      {
+        suits.map((s) => (
+          <li class="flex gap-3.5">
+            <Icon name="check" size={20} class="mt-[3px]" />
+            {s}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class={`${card} on-dark bg-ink text-white`}>
+    <h3 class="type-h3-large">It does not suit</h3>
+    <p class="flex gap-3.5">
+      <Icon name="info" size={20} class="mt-[3px] text-yellow" />
+      Anyone at immediate risk. Go to the psychiatric emergency, open 24x7.
+    </p>
+    <CallButton look="yellow">Call 24x7</CallButton>
+  </div>
+</div>

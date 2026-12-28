@@ -1,0 +1,37 @@
+---
+/** The photo behind the whole hero, with the linen wash on top of it. */
+import { placeAlt } from '@/data/images';
+import { pageAt } from '@/data/pages';
+import { heroImage } from '@/lib/hero-image';
+
+interface Props {
+  /** 'strong' on doctor profiles, where more text sits on the photo. */
+  wash?: 'normal' | 'strong';
+  class?: string;
+}
+const { wash = 'normal', class: className } = Astro.props;
+const { photo, path } = pageAt(Astro.url.pathname);
+if (!photo) throw new Error(`${path} has a hero but no photo in src/data/pages.ts`);
+const image = await heroImage(photo);
+---
+
+<section class="relative isolate overflow-hidden bg-linen" aria-labelledby="page-title">
+  <picture>
+    <source type="image/avif" srcset={image.avif} sizes={image.sizes} />
+    <img
+      src={image.fallback}
+      srcset={image.webp}
+      sizes={image.sizes}
+      width={image.width}
+      height={image.height}
+      alt={placeAlt[photo]}
+      fetchpriority="high"
+      decoding="async"
+      class="absolute inset-0 -z-20 size-full object-cover"
+    />
+  </picture>
+  <div class:list={['absolute inset-0 -z-10', wash === 'strong' ? 'hero-wash-strong' : 'hero-wash']}></div>
+  <div class:list={['wrap hero-grid', className]}>
+    <slot />
+  </div>
+</section>

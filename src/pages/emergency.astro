@@ -1,0 +1,57 @@
+---
+import { trust } from '@/data/trust';
+import Page from '@/layouts/Page.astro';
+import EmergencyHero from '@/components/hero/EmergencyHero.astro';
+import Art from '@/components/ui/Art.astro';
+import Note from '@/components/ui/Note.astro';
+import Section from '@/components/ui/Section.astro';
+import Split from '@/components/ui/Split.astro';
+import LeadDoctor from '@/components/sections/LeadDoctor.astro';
+import PanelRows from '@/components/sections/PanelRows.astro';
+import Questions from '@/components/sections/Questions.astro';
+import Steps from '@/components/sections/Steps.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+
+const signs = [
+  'Severe agitation or aggression',
+  'Talk of suicide or self-harm',
+  'Not sleeping for days, with confused or unusual behaviour',
+  'Seeing or hearing things that others do not',
+  'Sudden severe change in behaviour',
+];
+---
+
+<Page>
+  <EmergencyHero />
+  <TrustStrip
+    items={[
+      { ...trust.emergency, label: 'Day and night' },
+      { figure: '112', label: 'If there is danger to life' },
+      { figure: 'LB Nagar', label: 'Opposite TKR College Kaman' },
+      { figure: 'Family', label: 'Told the plan by the team' },
+    ]}
+  />
+  {/* "Severe alcohol withdrawal" belongs in this list for Meta visitors only, so it is on /care/ instead (question 9). */}
+  <Split tone="grey" eyebrow="When to come" title="Come or call if you see any of these">
+    <Art slot="picture" name="arriving" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
+    <PanelRows rows={signs.map((text) => ({ icon: 'activity', text }))} />
+  </Split>
+  <Section tone="linen" eyebrow="What happens" title="What happens when you arrive">
+    <Steps
+      items={[
+        { art: 'acute-care', title: 'The duty team sees the person', text: 'They check safety first.' },
+        {
+          art: 'psychiatry-consultation',
+          title: 'A psychiatrist decides the next step',
+          text: 'That may be treatment, admission or a follow-up visit.',
+        },
+        { art: 'families', title: 'The family is told the plan', text: 'You know what happens next and why.' },
+      ]}
+    />
+    <Note>Admissions follow the Mental Healthcare Act, 2017. The team explains the type of admission and the person’s rights.</Note>
+  </Section>
+  <LeadDoctor />
+  <Questions of="emergency" />
+  <YourVisit />
+</Page>

@@ -1,0 +1,40 @@
+---
+import { hospital, missing } from '@/config/facts';
+import type { IconName } from '@/data/icons';
+import { callHref, phoneFull } from '@/lib/links';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Note from '@/components/ui/Note.astro';
+import Section from '@/components/ui/Section.astro';
+import ItemTiles from '@/components/sections/ItemTiles.astro';
+import Questions from '@/components/sections/Questions.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+
+const plan: { icon: IconName; title: string; text: string; textLink?: Record<string, string> }[] = [
+  { icon: 'map-pin', title: 'Landmark', text: 'Opposite TKR College Kaman, Main Road, Karmanghat.' },
+  {
+    icon: 'phone',
+    title: 'Call',
+    text: `${phoneFull}, open 24x7 for emergencies.`,
+    textLink: { href: callHref, 'data-action': 'call' },
+  },
+  { icon: 'mail', title: 'Email', text: hospital.email, textLink: { href: `mailto:${hospital.email}` } },
+  { icon: 'parking', title: 'Parking', text: missing.parking },
+  { icon: 'users', title: 'Family visiting', text: missing.visitingHours },
+  { icon: 'file-text', title: 'What to bring', text: 'Prescriptions, reports, current medicines and ID proof.' },
+];
+---
+
+<Page>
+  <Hero
+    eyebrow="Your visit"
+    title="Visit Bharosa in LB Nagar"
+    lead="Opposite TKR College Kaman, Main Road, Karmanghat. OPD Monday to Saturday, emergency care 24x7."
+  />
+  <YourVisit />
+  <Section tone="white" eyebrow="Before you come" title="Plan your visit">
+    <ItemTiles items={plan.filter((p) => p.text)} />
+    <Note>Bharosa also runs Bharosa Mind Center on Road No. 14, Banjara Hills, where you can book consultations and day care.</Note>
+  </Section>
+  <Questions of="visit" tone="linen" />
+</Page>

@@ -1,0 +1,75 @@
+---
+import { founder, registrationLine } from '@/config/doctors';
+import { hospital, missing } from '@/config/facts';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Art from '@/components/ui/Art.astro';
+import Portrait from '@/components/ui/Portrait.astro';
+import Section from '@/components/ui/Section.astro';
+import Split from '@/components/ui/Split.astro';
+import ArtCards from '@/components/sections/ArtCards.astro';
+import PanelRows from '@/components/sections/PanelRows.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+
+const registration = [
+  missing.clinicalRegNo && `Clinical Establishment Reg. No. ${missing.clinicalRegNo}.`,
+  missing.gstin && `GSTIN ${missing.gstin}`,
+];
+---
+
+<Page>
+  <Hero
+    eyebrow="About us"
+    title="About Bharosa Neuro Psychiatry Hospital"
+    lead="A psychiatric hospital in Karmanghat, LB Nagar, Hyderabad. In LB Nagar since 2018."
+  />
+  <Split tone="white" eyebrow="The hospital" title="Who runs the hospital">
+    <Art slot="picture" name="about-tree" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
+    <PanelRows
+      rows={[
+        { icon: 'home', label: 'Operated by', value: [hospital.legalName, missing.registeredAddress].filter(Boolean).join(', ') },
+        { icon: 'calendar', label: 'In LB Nagar since', value: '2018' },
+        {
+          icon: 'users',
+          label: 'What we do',
+          value: 'Psychiatry, inpatient care, 24x7 psychiatric emergency, counselling and day care',
+        },
+        { icon: 'shield-check', label: 'Registration', value: registration.filter(Boolean).join(' ') },
+      ]}
+    />
+  </Split>
+  <Split tone="linen" eyebrow="The founder" title={founder.name}>
+    <Portrait
+      slot="picture"
+      person={founder}
+      behind="sand"
+      sizes="(min-width: 1024px) 400px, (min-width: 600px) 560px, calc(100vw - 40px)"
+      class="aspect-[350/300] w-full rounded-panel sm:max-lg:mx-auto sm:max-lg:max-w-[560px] lg:aspect-[400/340]"
+    />
+    <PanelRows
+      rows={[
+        { icon: 'user', label: 'Role', value: founder.role },
+        { icon: 'award', label: 'Degrees', value: 'MBBS, MD (Psychiatry), Osmania Medical College' },
+        { icon: 'shield-check', label: 'Registration', value: registrationLine(founder) },
+        { icon: 'clock', label: 'Experience', value: founder.years && `${founder.years} years` },
+      ]}
+    />
+  </Split>
+  <Section tone="grey" eyebrow="Our centres" title="LB Nagar and Banjara Hills">
+    <ArtCards
+      items={[
+        {
+          art: 'services-hub',
+          title: 'LB Nagar hospital',
+          text: 'Plot No. 114, Mythripuram, Karmanghat. Psychiatry, inpatient care, 24x7 emergency, counselling and day care.',
+        },
+        {
+          art: 'close-to-home',
+          title: 'Bharosa Mind Center, Banjara Hills',
+          text: 'Road No. 14, Banjara Hills. Psychiatric care, consultations and day care.',
+        },
+      ]}
+    />
+  </Section>
+  <YourVisit />
+</Page>

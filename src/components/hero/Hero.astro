@@ -1,0 +1,40 @@
+---
+/** Hero of most pages: text, call-back form, WhatsApp and call buttons. */
+import { phoneFull } from '@/lib/links';
+import CallButton from '@/components/ui/CallButton.astro';
+import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
+import CallbackForm from './CallbackForm.astro';
+import Eyebrow from './Eyebrow.astro';
+import HeroFrame from './HeroFrame.astro';
+import Pills from './Pills.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  /** Adds "A parent or guardian must make the request." to the form. */
+  guardian?: boolean;
+}
+const { eyebrow, title, lead, guardian } = Astro.props;
+---
+
+<HeroFrame>
+  <div class="flex flex-col gap-[18px] lg:self-end">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <h1 id="page-title" class={title.length > 50 ? 'type-h1-long' : 'type-h1'}>{title}</h1>
+    <p class="type-lead text-ink-2">{lead}</p>
+  </div>
+  <CallbackForm {guardian} />
+  <div class="flex flex-col gap-[18px] lg:self-start">
+    <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:gap-3 lg:pt-2">
+      <WhatsAppButton look="dark">Chat on WhatsApp</WhatsAppButton>
+      <CallButton look="white">{phoneFull}</CallButton>
+    </div>
+    <Pills
+      items={[
+        { icon: 'map-pin', text: 'Karmanghat, LB Nagar' },
+        { icon: 'life-buoy', text: 'Emergency 24x7' },
+      ]}
+    />
+  </div>
+</HeroFrame>

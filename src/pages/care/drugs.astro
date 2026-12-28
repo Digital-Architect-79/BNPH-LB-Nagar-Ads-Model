@@ -1,0 +1,39 @@
+---
+import { trust } from '@/data/trust';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Art from '@/components/ui/Art.astro';
+import Split from '@/components/ui/Split.astro';
+import CareIncludes from '@/components/sections/CareIncludes.astro';
+import CarePhases from '@/components/sections/CarePhases.astro';
+import LeadDoctor from '@/components/sections/LeadDoctor.astro';
+import PanelRows from '@/components/sections/PanelRows.astro';
+import Questions from '@/components/sections/Questions.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+---
+
+<Page>
+  <Hero
+    eyebrow="De-addiction care"
+    title="Drug de-addiction care in LB Nagar"
+    lead="Medical care for dependence on cannabis, opioids, other drugs and tobacco, with family support and follow-ups."
+  />
+  <TrustStrip items={[{ figure: 'Supervised', label: 'Withdrawal care in hospital' }, trust.familySessions, trust.followUps, trust.emergency]} />
+  <Split tone="white" eyebrow="What we treat" title="Dependence we treat">
+    <Art slot="picture" name="out-of-the-mist" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
+    <PanelRows
+      rows={[
+        { icon: 'check', title: 'Cannabis', text: 'Assessment, therapy and follow-ups.' },
+        { icon: 'check', title: 'Opioids', text: 'Supervised withdrawal care, therapy and follow-ups.' },
+        { icon: 'check', title: 'Other drugs', text: 'A plan based on the substance and the person’s health.' },
+        { icon: 'check', title: 'Tobacco', text: 'Counselling and medical support to stop.' },
+      ]}
+    />
+  </Split>
+  <CareIncludes />
+  <CarePhases />
+  <LeadDoctor />
+  <Questions of="careDrugs" />
+  <YourVisit />
+</Page>

@@ -1,0 +1,16 @@
+---
+/** "Four steps to your first visit", on /consultation/ and the doctors' profiles. */
+import Section from '@/components/ui/Section.astro';
+import Steps from './Steps.astro';
+---
+
+<Section tone="linen" eyebrow="How it works" title="Four steps to your first visit">
+  <Steps
+    items={[
+      { art: 'step-call', title: 'Ask for a time', text: 'Use the form, call or send a WhatsApp message.' },
+      { art: 'step-card', title: 'We call you back', text: 'The front desk finds a time that suits you.' },
+      { art: 'psychiatry-consultation', title: 'Meet the psychiatrist', text: 'Your family can join the consultation.' },
+      { art: 'step-plan', title: 'Leave with a written plan', text: 'Follow-ups stay with the same doctor.' },
+    ]}
+  />
+</Section>

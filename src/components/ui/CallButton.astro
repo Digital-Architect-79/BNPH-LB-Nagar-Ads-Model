@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from 'astro/types';
+import { callHref } from '@/lib/links';
+import Button from './Button.astro';
+
+type Props = Omit<ComponentProps<typeof Button>, 'href' | 'icon'>;
+const { ...rest } = Astro.props;
+---
+
+<Button href={callHref} icon="phone" data-action="call" {...rest}><slot /></Button>

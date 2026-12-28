@@ -1,0 +1,14 @@
+---
+import { psychologists } from '@/config/doctors';
+import Section from '@/components/ui/Section.astro';
+import PersonCard from './PersonCard.astro';
+---
+
+<Section
+  tone="linen"
+  eyebrow="Our psychologists"
+  title="Meet our psychologists"
+  lead="They offer counselling. They do not prescribe medicines."
+>
+  <ul class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">{psychologists.map((p) => <PersonCard person={p} />)}</ul>
+</Section>

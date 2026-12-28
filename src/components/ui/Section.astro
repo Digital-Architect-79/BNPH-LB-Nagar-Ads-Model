@@ -1,0 +1,28 @@
+---
+/** A page section: background, spacing and heading. */
+import { slug } from '@/lib/slug';
+import SectionHeader from './SectionHeader.astro';
+
+export type Tone = 'white' | 'linen' | 'grey' | 'dark';
+
+interface Props {
+  tone: Tone;
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  align?: 'center' | 'left';
+  /** Space between the heading and the content. */
+  gap?: 'wide' | 'normal' | 'close';
+}
+const { tone, eyebrow, title, lead, align, gap = 'wide' } = Astro.props;
+const id = slug(title);
+const tones: Record<Tone, string> = { white: 'bg-white', linen: 'bg-linen', grey: 'bg-grey', dark: 'on-dark bg-ink' };
+const gaps = { wide: 'gap-8 lg:gap-12', normal: 'gap-7 lg:gap-11', close: 'gap-6 lg:gap-9' };
+---
+
+<section class:list={['section-y', tones[tone]]} aria-labelledby={id}>
+  <div class:list={['wrap flex flex-col', gaps[gap]]}>
+    <SectionHeader {id} {eyebrow} {title} {lead} {align} dark={tone === 'dark'} />
+    <slot />
+  </div>
+</section>

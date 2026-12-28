@@ -1,0 +1,50 @@
+---
+/** Small cards with a yellow icon: three or five in a row on desktop, rows on phones. */
+import type { IconName } from '@/data/icons';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Item {
+  icon: IconName;
+  title: string;
+  text?: string;
+  /** Makes the whole card a link. */
+  href?: string;
+  /** Makes only the text a link: a number or an email address. */
+  textLink?: Record<string, string>;
+}
+interface Props {
+  items: readonly Item[];
+}
+const { items } = Astro.props;
+/** Three in a row on desktop, as in the design, unless there are four or five. */
+const columns: Record<number, string> = { 4: 'lg:grid-cols-2 xl:grid-cols-4', 5: 'lg:grid-cols-5' };
+---
+
+<ul class:list={['grid gap-2.5 sm:grid-cols-2 lg:gap-5', columns[items.length] ?? 'lg:grid-cols-3']}>
+  {
+    items.map((t) => (
+      <li
+        class:list={[
+          'relative flex items-center gap-3.5 rounded-row border border-line bg-white p-4 lg:flex-col lg:items-start lg:gap-4 lg:p-6',
+          t.href && 'transition hover:border-line-strong hover:shadow-pill',
+        ]}
+      >
+        <span class="flex size-[46px] shrink-0 items-center justify-center rounded-input bg-yellow">
+          <Icon name={t.icon} size={22} />
+        </span>
+        <div class="flex min-w-0 flex-col gap-1">
+          <h3 class="type-card">
+            {t.href ? (
+              <a href={t.href} class="outline-none after:absolute after:inset-0 after:rounded-row focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-ink">
+                {t.title}
+              </a>
+            ) : (
+              t.title
+            )}
+          </h3>
+          {t.text && <p class="type-card-text text-ink-2">{t.textLink ? <a {...t.textLink} class="underline-offset-2 after:absolute after:inset-0 hover:underline">{t.text}</a> : t.text}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ul>

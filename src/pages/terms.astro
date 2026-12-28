@@ -1,0 +1,44 @@
+---
+import { hospital, missing } from '@/config/facts';
+import { phoneFull } from '@/lib/links';
+import Page from '@/layouts/Page.astro';
+import LegalText from '@/components/sections/LegalText.astro';
+
+const operator = missing.registeredAddress ? `${hospital.legalName}, ${missing.registeredAddress},` : hospital.legalName;
+
+const sections = [
+  { title: 'Who runs this website', text: [`${operator} runs this website. By using it, you accept these terms.`] },
+  {
+    title: 'Not medical advice',
+    text: [
+      'The pages give general information about our services. They do not diagnose or treat anyone, and they do not replace a consultation with a doctor. Do not stop or change a medicine because of something you read here.',
+    ],
+  },
+  {
+    title: 'Emergencies',
+    text: [`Do not use the form or WhatsApp in an emergency. Call ${phoneFull}, open 24x7, or 112 if there is immediate danger to life.`],
+  },
+  {
+    title: 'Call-back requests',
+    text: [
+      'Sending a request does not confirm an appointment. Your appointment is confirmed when our front desk tells you the date and time.',
+    ],
+  },
+  {
+    title: 'Requests for someone else',
+    text: ['You can make a request for a family member. For anyone under 18, a parent or guardian must make it.'],
+  },
+  {
+    title: 'Payments and refunds',
+    text: ['This website does not take payments. Fees are paid at the hospital, and the front desk explains the refund policy.'],
+  },
+  { title: 'Using our content', text: ['The text, logo and photos belong to Bharosa. Please ask before you copy them.'] },
+  { title: 'Links', text: ['Links to WhatsApp and Google Maps open services that have their own terms.'] },
+  { title: 'Law', text: ['Indian law applies, and courts in Hyderabad have jurisdiction.'] },
+  { title: 'Contact', text: [`${hospital.email} or ${phoneFull}.`] },
+];
+---
+
+<Page>
+  <LegalText title="Terms of use" art="terms" {sections} />
+</Page>

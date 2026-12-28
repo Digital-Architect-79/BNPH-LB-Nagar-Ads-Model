@@ -1,0 +1,23 @@
+---
+/** Short statements with an icon, three in a row on desktop. */
+import type { IconName } from '@/data/icons';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  items: readonly { icon: IconName; text: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+  {
+    items.map((s) => (
+      <li class="flex items-center gap-3.5 rounded-row border border-line bg-white p-[18px]">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-input bg-yellow">
+          <Icon name={s.icon} size={20} />
+        </span>
+        <span class="type-strong min-w-0">{s.text}</span>
+      </li>
+    ))
+  }
+</ul>

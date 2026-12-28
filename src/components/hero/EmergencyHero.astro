@@ -1,0 +1,64 @@
+---
+/** Hero of /emergency/: no form, only what to do now. */
+import type { IconName } from '@/data/icons';
+import { callHref, mapsHref, phoneFull, phoneShort } from '@/lib/links';
+import Button from '@/components/ui/Button.astro';
+import CallButton from '@/components/ui/CallButton.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Linked from '@/components/ui/Linked.astro';
+import Eyebrow from './Eyebrow.astro';
+import HeroFrame from './HeroFrame.astro';
+import Pills from './Pills.astro';
+
+interface Step {
+  icon: IconName;
+  title: string;
+  text: string;
+  link: Record<string, string>;
+}
+const steps: Step[] = [
+  { icon: 'phone', title: `Call ${phoneFull}`, text: 'Any time, day or night', link: { href: callHref, 'data-action': 'call' } },
+  { icon: 'life-buoy', title: 'Immediate danger to life', text: 'Call 112 first', link: { href: 'tel:112' } },
+  {
+    icon: 'map-pin',
+    title: 'Come to the hospital',
+    text: 'Opposite TKR College Kaman, Main Road, Karmanghat',
+    link: { href: mapsHref, target: '_blank', rel: 'noopener' },
+  },
+];
+---
+
+<HeroFrame>
+  <div class="flex flex-col gap-[18px] lg:self-end">
+    <Eyebrow>Emergency · Open 24x7</Eyebrow>
+    <h1 id="page-title" class="type-h1">Psychiatric emergency care in LB Nagar, open 24x7</h1>
+    <p class="type-lead text-ink-2">
+      <Linked text={`If someone is in a mental health crisis, call ${phoneFull} any time, day or night. If there is immediate danger to life, call 112.`} />
+    </p>
+    <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:gap-3 lg:pt-2">
+      <CallButton look="yellow">Call 24x7: {phoneShort}</CallButton>
+      <Button look="white" icon="navigation" href={mapsHref} target="_blank" rel="noopener">Get directions</Button>
+    </div>
+  </div>
+  <div class="on-dark w-full rounded-form bg-ink px-[22px] py-5 text-white shadow-form sm:max-w-[560px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-center lg:px-[30px] lg:py-[26px]">
+    <h2 class="type-panel">In a crisis</h2>
+    <ul>
+      {
+        steps.map((s) => (
+          <li class="border-b border-on-dark last:border-0">
+            <a {...s.link} class="group flex items-center gap-4 py-4">
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-input bg-yellow text-ink">
+                <Icon name={s.icon} size={21} />
+              </span>
+              <span class="flex min-w-0 flex-col gap-0.5">
+                <span class="type-label group-hover:underline">{s.title}</span>
+                <span class="type-small text-on-dark">{s.text}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="lg:self-start"><Pills items={[{ icon: 'life-buoy', text: 'Open 24x7' }]} /></div>
+</HeroFrame>

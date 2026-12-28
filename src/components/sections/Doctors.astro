@@ -1,0 +1,31 @@
+---
+import { listedDoctors, psychologists } from '@/config/doctors';
+import { pageAt, pages } from '@/data/pages';
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+import PersonCard from './PersonCard.astro';
+
+/** The line about the psychologists, with a link to the doctors page. Not needed on that page itself. */
+const foot = pageAt(Astro.url.pathname) !== pages.doctors;
+const withPhoto = listedDoctors.filter((d) => d.photo);
+const withoutPhoto = listedDoctors.filter((d) => !d.photo);
+const names = new Intl.ListFormat('en-GB').format(psychologists.map((p) => p.name));
+---
+
+<Section tone="grey" eyebrow="Our doctors" title="Meet our doctors" gap="normal">
+  <div class="flex flex-col gap-3.5 lg:gap-6">
+    <ul class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">{withPhoto.map((d) => <PersonCard person={d} />)}</ul>
+    {withoutPhoto.length > 0 && <ul class="grid gap-3.5 sm:grid-cols-2 lg:gap-6">{withoutPhoto.map((d) => <PersonCard person={d} />)}</ul>}
+  </div>
+  {
+    foot && (
+      <div class="flex flex-col items-center gap-3 text-center lg:gap-3.5">
+        <p class="type-small text-ink-2 lg:type-body">Our psychologists {names} offer counselling.</p>
+        <a href={pages.doctors.path} class="group type-strong -my-[11px] flex items-center gap-2 py-[11px]">
+          <span class="underline underline-offset-2">Meet the full team</span>
+          <Icon name="arrow-right" size={17} class="transition group-hover:translate-x-0.5" />
+        </a>
+      </div>
+    )
+  }
+</Section>

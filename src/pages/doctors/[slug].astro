@@ -1,0 +1,40 @@
+---
+/** One profile per psychiatrist in src/config/doctors.ts. Facts that are still missing leave their row out. */
+import { psychiatrists, registrationLine, yearsOnProfile, type Doctor } from '@/config/doctors';
+import Page from '@/layouts/Page.astro';
+import ProfileHero from '@/components/hero/ProfileHero.astro';
+import Art from '@/components/ui/Art.astro';
+import Split from '@/components/ui/Split.astro';
+import FirstVisitSteps from '@/components/sections/FirstVisitSteps.astro';
+import PanelRows from '@/components/sections/PanelRows.astro';
+import Questions from '@/components/sections/Questions.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+
+export function getStaticPaths() {
+  return psychiatrists.map((doctor) => ({ params: { slug: doctor.slug }, props: { doctor } }));
+}
+interface Props {
+  doctor: Doctor;
+}
+const { doctor } = Astro.props;
+---
+
+<Page>
+  <ProfileHero {doctor} />
+  <Split tone="white" eyebrow="Profile" title="Training and registration">
+    <Art slot="picture" name="psychiatry-consultation" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
+    <PanelRows
+      rows={[
+        { icon: 'award', label: 'Degrees', value: doctor.degrees },
+        { icon: 'home', label: 'Colleges', value: doctor.colleges },
+        { icon: 'shield-check', label: 'Registration', value: registrationLine(doctor) },
+        { icon: 'clock', label: 'Experience', value: yearsOnProfile(doctor) },
+        { icon: 'globe', label: 'Languages', value: doctor.languages },
+        { icon: 'calendar', label: 'OPD days', value: doctor.opdDays },
+      ]}
+    />
+  </Split>
+  <FirstVisitSteps />
+  <Questions of="profile" />
+  <YourVisit />
+</Page>

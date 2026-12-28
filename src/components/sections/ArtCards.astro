@@ -1,0 +1,55 @@
+---
+/**
+ * Cards with a drawing. Desktop: drawing on top, 2 to 4 in a row (five cards as 3 + 2, seven as 4 + 3).
+ * Phones: a small drawing beside the text.
+ */
+import type { ArtName } from '@/data/art';
+import Art from '@/components/ui/Art.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  items: readonly { art: ArtName; title: string; text: string; href?: string }[];
+}
+const { items } = Astro.props;
+
+/** Cards per row, row by row. */
+const rows: Record<number, number[]> = { 2: [2], 3: [3], 4: [4], 5: [3, 2], 6: [3, 3], 7: [4, 3] };
+const perRow = (rows[items.length] ?? [3]).flatMap((n) => Array<number>(n).fill(n));
+const shapes: Record<number, { card: string; art: string }> = {
+  2: { card: 'lg:col-span-6', art: 'lg:aspect-[586/210]' },
+  3: { card: 'lg:col-span-4', art: 'lg:aspect-[382/196]' },
+  4: { card: 'lg:col-span-3', art: 'lg:aspect-[280/147]' },
+};
+---
+
+<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:gap-6">
+  {
+    items.map((c, i) => {
+      const shape = shapes[perRow[i] ?? 3];
+      return (
+        <li
+          class:list={[
+            'relative flex items-center gap-3.5 rounded-row border border-line bg-white p-2.5 lg:flex-col lg:items-stretch lg:gap-4 lg:overflow-hidden lg:rounded-card lg:p-0 lg:pb-6',
+            shape?.card,
+            c.href && 'transition hover:border-line-strong hover:shadow-pill',
+          ]}
+        >
+          <Art name={c.art} class={`size-[92px] shrink-0 rounded-button lg:h-auto lg:w-full lg:rounded-none ${shape?.art}`} />
+          <div class="flex min-w-0 grow flex-col gap-[3px] lg:gap-1.5 lg:px-[22px]">
+            <h3 class="type-card">
+              {c.href ? (
+                <a href={c.href} class="outline-none after:absolute after:inset-0 after:rounded-row focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-ink lg:after:rounded-card">
+                  {c.title}
+                </a>
+              ) : (
+                c.title
+              )}
+            </h3>
+            <p class="type-card-text text-ink-2">{c.text}</p>
+          </div>
+          {c.href && <Icon name="chevron-right" class="text-ink-2 lg:hidden" />}
+        </li>
+      );
+    })
+  }
+</ul>

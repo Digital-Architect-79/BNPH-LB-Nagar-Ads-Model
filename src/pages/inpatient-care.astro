@@ -1,0 +1,63 @@
+---
+import { trust } from '@/data/trust';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Section from '@/components/ui/Section.astro';
+import ItemTiles from '@/components/sections/ItemTiles.astro';
+import LeadDoctor from '@/components/sections/LeadDoctor.astro';
+import Questions from '@/components/sections/Questions.astro';
+import Steps from '@/components/sections/Steps.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+---
+
+<Page>
+  <Hero
+    eyebrow="Inpatient care"
+    title="Inpatient psychiatric care in Hyderabad, with nursing round the clock"
+    lead="When care at home is not enough, our team admits and looks after your family member day and night."
+  />
+  <TrustStrip
+    items={[
+      { figure: 'Daily', label: 'Psychiatrist review' },
+      { figure: '24 hours', label: 'Nursing care' },
+      { figure: 'Family', label: 'Meetings during the stay' },
+      trust.emergency,
+    ]}
+  />
+  {/* A line about ECT stays off this page until the hospital decides (question 10). */}
+  <Section tone="white" eyebrow="During the stay" title="Care during a stay">
+    <ItemTiles
+      items={[
+        { icon: 'user', title: 'Daily psychiatrist review' },
+        { icon: 'chat', title: 'Therapy sessions' },
+        { icon: 'moon', title: 'Nursing round the clock' },
+        { icon: 'users', title: 'Family meetings' },
+        { icon: 'file-text', title: 'Discharge planning' },
+      ]}
+    />
+  </Section>
+  <Section tone="linen" eyebrow="The path home" title="From admission to home">
+    <Steps
+      items={[
+        { art: 'admission', title: 'Settle and make safe', text: 'The first days focus on safety, sleep and rest.' },
+        { art: 'step-plan', title: 'Treat and build skills', text: 'Medical care and therapy together, reviewed every day.' },
+        { art: 'home-care', title: 'Plan the return home', text: 'Follow-ups, with day care at Banjara Hills as a step down.' },
+      ]}
+    />
+  </Section>
+  <Section tone="white" eyebrow="Before admission" title="What to bring">
+    <ItemTiles
+      items={[
+        { icon: 'home', title: 'Clothes' },
+        { icon: 'leaf', title: 'Toiletries' },
+        { icon: 'file-text', title: 'Medical history' },
+        { icon: 'credit-card', title: 'ID proof' },
+        { icon: 'calendar', title: 'Current medicines' },
+      ]}
+    />
+  </Section>
+  <LeadDoctor />
+  <Questions of="inpatient" />
+  <YourVisit />
+</Page>

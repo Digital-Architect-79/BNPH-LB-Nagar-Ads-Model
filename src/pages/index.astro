@@ -1,0 +1,76 @@
+---
+import { pages } from '@/data/pages';
+import Page from '@/layouts/Page.astro';
+import HomeHero from '@/components/hero/HomeHero.astro';
+import Section from '@/components/ui/Section.astro';
+import ArtCards from '@/components/sections/ArtCards.astro';
+import CarePhases from '@/components/sections/CarePhases.astro';
+import Conditions from '@/components/sections/Conditions.astro';
+import Doctors from '@/components/sections/Doctors.astro';
+import EmergencyBand from '@/components/sections/EmergencyBand.astro';
+import Facilities from '@/components/sections/Facilities.astro';
+import InsuranceRecognition from '@/components/sections/InsuranceRecognition.astro';
+import Questions from '@/components/sections/Questions.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
+import Why from '@/components/sections/Why.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+---
+
+<Page>
+  <HomeHero />
+  <TrustStrip
+    items={[
+      { figure: '24x7', label: 'Psychiatric emergency' },
+      { figure: 'Since 2018', label: 'In LB Nagar' },
+      { figure: 'NABH', label: 'Entry Level Pre-Accredited' },
+      { figure: 'Mon to Sat', label: 'OPD, 9 AM to 9 PM' },
+    ]}
+  />
+  <Section tone="grey" eyebrow="Our services" title="Care at Bharosa LB Nagar">
+    <ArtCards
+      items={[
+        {
+          art: 'psychiatry-consultation',
+          title: 'Psychiatry consultation',
+          text: 'Meet a psychiatrist and leave with a written plan.',
+          href: pages.consultation.path,
+        },
+        {
+          art: 'emergency-psychiatry',
+          title: '24x7 psychiatric emergency',
+          text: 'A team on site day and night for a mental health crisis.',
+          href: pages.emergency.path,
+        },
+        {
+          art: 'admission',
+          title: 'Inpatient care',
+          text: 'A safe hospital stay when care at home is not enough.',
+          href: pages.inpatient.path,
+        },
+        {
+          art: 'counselling-and-therapy',
+          title: 'Counselling and therapy',
+          text: 'Sessions with psychologists, one to one or with family.',
+          href: pages.counselling.path,
+        },
+        { art: 'day-care', title: 'Day care', text: 'A structured day programme, home by evening.', href: pages.dayCare.path },
+        {
+          art: 'money-jar',
+          title: 'Betting app and gaming addiction',
+          text: 'Help when betting or gaming has taken over.',
+          href: pages.betting.path,
+        },
+      ]}
+    />
+  </Section>
+  <Conditions />
+  <Why />
+  <Facilities />
+  <CarePhases />
+  <EmergencyBand />
+  <Doctors />
+  {/* The design has a video of the building here. Add it once a real one exists (question 13). */}
+  <InsuranceRecognition />
+  <Questions of="home" />
+  <YourVisit />
+</Page>

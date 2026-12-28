@@ -1,0 +1,47 @@
+---
+import { childAges, trust } from '@/data/trust';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Section from '@/components/ui/Section.astro';
+import ArtCards from '@/components/sections/ArtCards.astro';
+import LeadDoctor from '@/components/sections/LeadDoctor.astro';
+import Questions from '@/components/sections/Questions.astro';
+import SignCards from '@/components/sections/SignCards.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+---
+
+<Page>
+  <Hero
+    eyebrow="Children and teenagers"
+    title="Mental health care for children and teenagers in LB Nagar"
+    lead="Help for school stress, attention, behaviour, mood and development, with parents part of every step."
+    guardian
+  />
+  <TrustStrip items={[{ figure: 'Parents', label: 'Part of every step' }, ...childAges, trust.opd, trust.languages]} />
+  <Section tone="grey" eyebrow="For parents" title="What parents ask us about">
+    <SignCards
+      items={[
+        { icon: 'file-text', text: 'School stress, or not wanting to go to school' },
+        { icon: 'search', text: 'Trouble paying attention or sitting still' },
+        { icon: 'bell', text: 'Behaviour that worries you at home or school' },
+        { icon: 'cloud-rain', text: 'Low mood, fear or constant worry' },
+        { icon: 'smile', text: 'Slow speech or development' },
+        { icon: 'users', text: 'Trouble mixing with other children' },
+      ]}
+    />
+  </Section>
+  <Section tone="linen" eyebrow="Therapies" title="Therapies for children">
+    <ArtCards
+      items={[
+        { art: 'care-play', title: 'Play therapy', text: 'Children show and work through feelings in play.' },
+        { art: 'assess-child', title: 'Behavioural therapy', text: 'Clear routines that build helpful habits.' },
+        { art: 'therapy-cbt', title: 'CBT for children', text: 'Simple tools for worry, low mood and anger.' },
+        { art: 'care-school', title: 'Social skills training', text: 'For autism and ADHD: taking turns and making friends.' },
+      ]}
+    />
+  </Section>
+  <LeadDoctor />
+  <Questions of="child" />
+  <YourVisit />
+</Page>

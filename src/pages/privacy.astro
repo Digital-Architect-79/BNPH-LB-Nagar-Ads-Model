@@ -1,0 +1,133 @@
+---
+/**
+ * The privacy notice. It has to describe exactly what runs, so sections 3 to 6 follow src/config/settings.ts:
+ * a tag that is not set up on the live site has no section, and a preview says that nothing runs on it.
+ * If you change src/scripts/tracking.ts, change these sections too.
+ */
+import { hospital, missing } from '@/config/facts';
+import { settings } from '@/config/settings';
+import { phoneFull } from '@/lib/links';
+import Page from '@/layouts/Page.astro';
+import Note from '@/components/ui/Note.astro';
+import LegalText from '@/components/sections/LegalText.astro';
+
+const operator = missing.registeredAddress ? `${hospital.legalName}, ${missing.registeredAddress},` : hospital.legalName;
+const officer = [missing.grievanceOfficerName, missing.grievanceOfficerEmail, phoneFull, hospital.addressShort].filter(Boolean).join(', ');
+const deletion =
+  missing.callbackRetentionDays && `Call-back requests are deleted ${missing.callbackRetentionDays} days after they are closed, unless you book.`;
+
+/** On a preview every section shows, so it can be read and approved. */
+const inUse = (id: string) => !__TRACKING__ || Boolean(id);
+const somePages = 'Some pages do not use this tag.';
+
+const sections = [
+  {
+    title: 'Who we are',
+    text: [
+      `${operator} runs this website and all its pages. Under the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, the hospital is the Data Fiduciary for the details you give here.`,
+    ],
+  },
+  {
+    title: 'What we collect',
+    text: [
+      'Call-back form: your name, your mobile number and your consent.',
+      'WhatsApp and calls: what you write or tell us.',
+      'Hospital records: booking and treatment records, if you become a patient. These are kept by the hospital, not on this website.',
+      'Security logs: IP address, browser and time of visit.',
+      'Please do not put health details in the form.',
+    ],
+  },
+  inUse(settings.googleAds.id) && {
+    title: 'Google Ads conversion tag',
+    text: [
+      `When you tap WhatsApp, tap Call or send the form, a Google Ads tag records that it happened. It collects your IP address, your browser and the page you are on, and keeps a cookie that remembers the ad you came from. Your name, phone number and form text do not go to Google. We do not use Google remarketing or enhanced conversions. ${somePages}`,
+    ],
+  },
+  inUse(settings.ga4Id) && {
+    title: 'Google Analytics 4',
+    text: [
+      `Google Analytics counts page visits and taps, in aggregate, so we can see which pages are useful. It uses cookies to tell one visit from another. Your name and phone number are not sent. ${somePages}`,
+    ],
+  },
+  inUse(settings.metaPixelId) && {
+    title: 'Meta pixel',
+    text: [
+      `A Meta pixel records two standard events: Lead (form sent) and Contact (Call or WhatsApp tapped). It collects your IP address, your browser and cookie IDs. We do not add a condition, a page name or anything you typed. ${somePages}`,
+    ],
+  },
+  {
+    title: 'Remarketing',
+    text: [
+      settings.metaRetargeting
+        ? 'If you visit this website, Meta may show you Bharosa ads on Facebook and Instagram later. You can turn this off in your Meta ad settings.'
+        : 'We do not use visits to this website to show you ads later.',
+      'We never use Google remarketing.',
+    ],
+  },
+  {
+    title: 'WhatsApp and Wanexa',
+    text: [
+      'The form opens WhatsApp with your request already typed. Nothing is sent until you tap Send. WhatsApp carries the message, and Wanexa, our messaging provider, shows it to our front desk.',
+    ],
+  },
+  {
+    title: 'Why we use your details',
+    text: [
+      'To call you back, arrange an appointment, provide care, keep the records the law asks for, measure our ads and keep the website secure. We do not sell your details.',
+    ],
+  },
+  {
+    title: 'Your consent, and withdrawing it',
+    text: [
+      'You give consent by ticking the box on the form. You can withdraw it at any time through the front desk or the Grievance Officer. The law allows some use without consent, such as in a medical emergency.',
+    ],
+  },
+  {
+    title: 'Who can see it',
+    text: [
+      'Front desk and care staff see only what their work needs. We share details with companies that host this website and carry our messages, with another Bharosa centre if you agree to a referral, and with authorities when the law requires it. The confidentiality rules of the Mental Healthcare Act, 2017 apply to your care.',
+    ],
+  },
+  {
+    title: 'How long we keep it',
+    text: [
+      [
+        deletion,
+        'Security logs are kept for at least one year. Medical and payment records are kept for the periods the law sets.',
+      ]
+        .filter(Boolean)
+        .join(' '),
+    ],
+  },
+  {
+    title: 'Your rights',
+    text: [
+      'You can ask to see your details, correct them, have them erased where the law allows, withdraw consent, raise a complaint and name someone to act for you. We check your identity first and reply within 90 days.',
+    ],
+  },
+  {
+    title: 'Children',
+    text: ['This website is meant for adults. For anyone under 18, a parent or guardian must make the request and give consent.'],
+  },
+  {
+    title: 'How we protect it',
+    text: [
+      'We use encryption, access limits by role, audit logs and backups. If a breach affects you, we tell you and the Data Protection Board of India.',
+    ],
+  },
+  {
+    title: 'Grievance Officer',
+    text: [`${officer}.`, 'If we do not settle your complaint, you can go to the Data Protection Board of India.'],
+  },
+  {
+    title: 'Changes to this notice',
+    text: ['We update this notice when our services, our ads or the law change. The date at the top shows the last change.'],
+  },
+].filter((s) => s !== false);
+---
+
+<Page>
+  <LegalText title="Privacy notice" art="privacy" {sections}>
+    {!__TRACKING__ && <Note>This is a preview: no tag or pixel runs on it. Sections 3 to 6 describe the live website.</Note>}
+  </LegalText>
+</Page>

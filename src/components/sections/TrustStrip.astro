@@ -1,0 +1,20 @@
+---
+/** Three or four facts in a row under the hero. */
+interface Props {
+  items: readonly { figure: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="bg-white py-10 lg:py-[60px]">
+  <dl class:list={['wrap grid grid-cols-2 gap-x-3.5 gap-y-5 lg:gap-6', items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4']}>
+    {
+      items.map((t) => (
+        <div class="flex flex-col-reverse justify-end gap-1 border-t-3 border-yellow pt-5">
+          <dt class="type-foot text-ink-2">{t.label}</dt>
+          <dd class="type-figure">{t.figure}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>

@@ -1,0 +1,34 @@
+---
+import type { IconName } from '@/data/icons';
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+
+const conditions: { icon: IconName; name: string }[] = [
+  { icon: 'cloud-rain', name: 'Depression' },
+  { icon: 'activity', name: 'Anxiety' },
+  { icon: 'sun', name: 'Bipolar disorder' },
+  { icon: 'sparkle', name: 'Schizophrenia and psychosis' },
+  { icon: 'repeat', name: 'OCD' },
+  { icon: 'shield-check', name: 'PTSD' },
+  { icon: 'user', name: 'Personality disorders' },
+  { icon: 'moon', name: 'Sleep problems' },
+  { icon: 'lightbulb', name: 'Dementia and memory problems' },
+  { icon: 'smile', name: 'Child and teen mental health' },
+];
+---
+
+<Section tone="white" eyebrow="What we treat" title="Conditions we treat" gap="normal">
+  <ul class="grid grid-cols-2 gap-3 lg:grid-cols-5 lg:gap-4">
+    {
+      conditions.map((c) => (
+        <li class="flex flex-col items-center gap-3.5 rounded-row border border-line bg-white px-3.5 py-4 text-center lg:min-h-[150px] lg:px-[18px] lg:py-[22px]">
+          <span class="flex size-[46px] items-center justify-center rounded-full bg-yellow">
+            <Icon name={c.icon} size={21} />
+          </span>
+          <span class="type-note-strong lg:type-strong">{c.name}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="type-small text-center text-ink-2 lg:type-body">A psychiatrist assesses each person and explains the treatment options.</p>
+</Section>

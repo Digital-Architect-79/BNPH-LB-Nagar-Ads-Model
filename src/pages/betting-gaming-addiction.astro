@@ -1,0 +1,60 @@
+---
+import { trust } from '@/data/trust';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Art from '@/components/ui/Art.astro';
+import Section from '@/components/ui/Section.astro';
+import Split from '@/components/ui/Split.astro';
+import ArtCards from '@/components/sections/ArtCards.astro';
+import LeadDoctor from '@/components/sections/LeadDoctor.astro';
+import PanelRows from '@/components/sections/PanelRows.astro';
+import Questions from '@/components/sections/Questions.astro';
+import SignCards from '@/components/sections/SignCards.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+
+const support = [
+  'Talk about money without blame, with a counsellor in the room',
+  'Agree who handles cash, cards and phones during treatment',
+  'Plan how the family responds to a setback',
+  'Get help for your own stress and sleep',
+];
+---
+
+<Page>
+  <Hero
+    eyebrow="Betting app and gaming addiction"
+    title="Help for betting app and gaming addiction in LB Nagar"
+    lead="When betting apps or games take over money, sleep or family life, talk to a psychiatrist and a counsellor."
+  />
+  <TrustStrip items={[{ figure: 'Psychiatrist', label: 'And counsellor, working together' }, trust.familySessions, trust.followUps, trust.opd]} />
+  <Section tone="grey" eyebrow="What to look for" title="Signs to look for">
+    <SignCards
+      items={[
+        { icon: 'clock', text: 'Playing or betting for longer than planned' },
+        { icon: 'credit-card', text: 'Borrowing money or hiding losses' },
+        { icon: 'moon', text: 'Losing sleep to keep playing' },
+        { icon: 'home', text: 'Missing work, studies or family time' },
+        { icon: 'activity', text: 'Restless or irritable when not playing' },
+        { icon: 'repeat', text: 'Trying to stop, and going back to it' },
+      ]}
+    />
+  </Section>
+  <Section tone="white" eyebrow="Treatment" title="How we help">
+    <ArtCards
+      items={[
+        { art: 'care-assessment', title: 'Assessment', text: 'A psychiatrist looks at the habit, mood, sleep and stress.' },
+        { art: 'counselling-and-therapy', title: 'Counselling', text: 'Sessions on urges, triggers and daily routine.' },
+        { art: 'care-family', title: 'Family sessions', text: 'The family agrees a plan for money and support.' },
+        { art: 'care-review', title: 'Follow-ups', text: 'Regular reviews with the same team.' },
+      ]}
+    />
+  </Section>
+  <Split tone="dark" eyebrow="For families" title="Support with debts and stress">
+    <Art slot="picture" name="home-care" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
+    <PanelRows dark rows={support.map((text) => ({ icon: 'check', text }))} />
+  </Split>
+  <LeadDoctor />
+  <Questions of="betting" />
+  <YourVisit />
+</Page>

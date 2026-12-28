@@ -1,0 +1,51 @@
+---
+import { leadDoctor, profilePath, registrationLine, yearsOnCard } from '@/config/doctors';
+import type { IconName } from '@/data/icons';
+import { pageAt, pages } from '@/data/pages';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Portrait from '@/components/ui/Portrait.astro';
+import Section from '@/components/ui/Section.astro';
+
+/** /emergency/ has no form, so its button leads to the one on the consultation page. */
+const form = pageAt(Astro.url.pathname) === pages.emergency ? `${pages.consultation.path}#call-back` : '#call-back';
+const shortName = `Dr. ${leadDoctor.name.split(' ').at(-1)}`;
+const years = yearsOnCard(leadDoctor);
+const facts: { icon: IconName; text: string; class: string }[] = [
+  { icon: 'award', text: leadDoctor.cardDegrees, class: 'type-strong' },
+  { icon: 'shield-check', text: registrationLine(leadDoctor), class: 'type-small text-ink-2' },
+  { icon: 'globe', text: leadDoctor.languages, class: 'type-small text-ink-2' },
+];
+---
+
+<Section tone="grey" eyebrow="Your psychiatrist" title="Meet the lead psychiatrist" gap="normal">
+  <div class="mx-auto w-full overflow-hidden rounded-card border border-line bg-white sm:max-w-[560px] lg:flex lg:max-w-none lg:rounded-panel">
+    <Portrait
+      person={leadDoctor}
+      sizes="(min-width: 600px) 560px, calc(100vw - 42px)"
+      class="aspect-[348/300] w-full lg:aspect-auto lg:min-h-[380px] lg:w-[440px]"
+    >
+      {years && <span class="type-note-strong absolute top-3.5 right-3.5 rounded-full bg-yellow px-3 py-[5px]">{years}</span>}
+    </Portrait>
+    <div class="flex min-w-0 grow flex-col gap-2 px-[18px] pt-[18px] pb-5 lg:justify-center lg:gap-2.5 lg:px-12 lg:py-8">
+      <h3 class="type-panel lg:type-name">{leadDoctor.name}</h3>
+      <p class="type-small text-ink-2 lg:type-body">{leadDoctor.role}</p>
+      {
+        facts
+          .filter((f) => f.text)
+          .map((f) => (
+            <p class={`flex gap-2.5 ${f.class}`}>
+              <Icon name={f.icon} size={19} class="mt-px text-ink" />
+              {f.text}
+            </p>
+          ))
+      }
+      <div class="flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center lg:gap-3 lg:pt-4">
+        <Button look="dark" icon="calendar" href={form}>Book with {shortName}</Button>
+        <Button look="outline-soft" small iconAfter="arrow-right" href={profilePath(leadDoctor)}>
+          Profile<span class="sr-only"> of {leadDoctor.name}</span>
+        </Button>
+      </div>
+    </div>
+  </div>
+</Section>

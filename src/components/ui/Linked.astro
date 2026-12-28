@@ -1,0 +1,18 @@
+---
+/** A line of text in which our phone number, 112 and our email address are links. */
+import { hospital } from '@/config/facts';
+import { callHref, phoneFull } from '@/lib/links';
+
+interface Props {
+  text: string;
+}
+const links: Record<string, Record<string, string>> = {
+  [phoneFull]: { href: callHref, 'data-action': 'call' },
+  '112': { href: 'tel:112' },
+  [hospital.email]: { href: `mailto:${hospital.email}` },
+};
+const found = Object.keys(links).map((k) => k.replace(/[+.]/g, '\\$&'));
+const parts = Astro.props.text.split(new RegExp(`(${found.join('|')})`));
+---
+
+{parts.map((part) => (links[part] ? <a {...links[part]} class="tap-text">{part}</a> : part))}

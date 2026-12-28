@@ -1,0 +1,59 @@
+---
+import { pages } from '@/data/pages';
+import { trust } from '@/data/trust';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Section from '@/components/ui/Section.astro';
+import ArtCards from '@/components/sections/ArtCards.astro';
+import Conditions from '@/components/sections/Conditions.astro';
+import Doctors from '@/components/sections/Doctors.astro';
+import Questions from '@/components/sections/Questions.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
+import Why from '@/components/sections/Why.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+---
+
+<Page>
+  <Hero
+    eyebrow="Psychiatry services"
+    title="Psychiatry and mental health care in LB Nagar, Hyderabad"
+    lead="Talk to a psychiatrist about mood, worry, sleep, behaviour or memory changes. Family members are welcome."
+  />
+  <TrustStrip items={[trust.emergency, trust.opd, trust.campus, trust.languages]} />
+  <Section tone="grey" eyebrow="Our services" title="What we offer">
+    <ArtCards
+      items={[
+        {
+          art: 'psychiatry-consultation',
+          title: 'Consultation',
+          text: 'Meet a psychiatrist and leave with a written plan.',
+          href: pages.consultation.path,
+        },
+        {
+          art: 'emergency-psychiatry',
+          title: 'Emergency',
+          text: 'A team on site day and night for a mental health crisis.',
+          href: pages.emergency.path,
+        },
+        {
+          art: 'admission',
+          title: 'Inpatient care',
+          text: 'A safe hospital stay when care at home is not enough.',
+          href: pages.inpatient.path,
+        },
+        {
+          art: 'counselling-and-therapy',
+          title: 'Therapy',
+          text: 'Sessions with psychologists, one to one or with family.',
+          href: pages.counselling.path,
+        },
+        { art: 'day-care', title: 'Day care', text: 'A structured day programme, home by evening.', href: pages.dayCare.path },
+      ]}
+    />
+  </Section>
+  <Conditions />
+  <Why />
+  <Doctors />
+  <Questions of="psychiatry" />
+  <YourVisit />
+</Page>

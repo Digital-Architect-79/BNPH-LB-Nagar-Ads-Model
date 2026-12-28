@@ -1,0 +1,55 @@
+---
+/** Hero of a doctor's profile: portrait, name, degrees and the call-back form. */
+import { registrationLine, type Doctor } from '@/config/doctors';
+import type { IconName } from '@/data/icons';
+import { phoneFull } from '@/lib/links';
+import Button from '@/components/ui/Button.astro';
+import CallButton from '@/components/ui/CallButton.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Portrait from '@/components/ui/Portrait.astro';
+import CallbackForm from './CallbackForm.astro';
+import Eyebrow from './Eyebrow.astro';
+import HeroFrame from './HeroFrame.astro';
+
+interface Props {
+  doctor: Doctor;
+}
+const { doctor } = Astro.props;
+const facts: { icon: IconName; text: string }[] = [
+  { icon: 'award', text: doctor.degrees },
+  { icon: 'shield-check', text: registrationLine(doctor) },
+];
+---
+
+<HeroFrame
+  wash="strong"
+  class="max-lg:pt-6 lg:grid-cols-[minmax(0,260fr)_minmax(0,348fr)_minmax(0,528fr)] lg:gap-x-8 lg:gap-y-3.5 lg:py-[88px]"
+>
+  <Portrait
+    person={doctor}
+    behind={doctor.photo ? 'grey' : 'white'}
+    sizes="(min-width: 1024px) 326px, 350px"
+    eager
+    class="aspect-[350/330] w-full rounded-card border border-line sm:max-w-[350px] lg:row-span-2 lg:aspect-[260/350] lg:self-center"
+  />
+  <div class="flex flex-col gap-[18px] lg:gap-3.5 lg:self-end">
+    <Eyebrow>Bharosa LB Nagar</Eyebrow>
+    <h1 id="page-title" class="type-name">{doctor.name}</h1>
+    <p class="type-body text-ink-2">{doctor.role}</p>
+    {
+      facts
+        .filter((f) => f.text)
+        .map((f) => (
+          <p class="type-small flex items-center gap-2.5 text-ink-2">
+            <Icon name={f.icon} class="text-ink" />
+            {f.text}
+          </p>
+        ))
+    }
+  </div>
+  <CallbackForm class="lg:col-start-3 lg:ml-7 lg:w-auto" />
+  <div class="flex flex-col gap-2.5 sm:flex-row lg:col-start-2 lg:flex-col lg:items-start lg:self-start lg:pt-1.5">
+    <Button look="dark" icon="calendar" href="#call-back">Book a consultation</Button>
+    <CallButton look="white">{phoneFull}</CallButton>
+  </div>
+</HeroFrame>

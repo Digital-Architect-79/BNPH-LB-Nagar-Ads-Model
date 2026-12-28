@@ -1,0 +1,44 @@
+---
+/**
+ * The panel on the right of a Split section. A row is one line of text, a title with a text under it,
+ * or a label with its value. A label without a value is left out: that fact is still missing.
+ */
+import type { IconName } from '@/data/icons';
+import Icon from '@/components/ui/Icon.astro';
+
+export type PanelRow = { icon: IconName } & ({ text: string } | { title: string; text: string } | { label: string; value: string });
+
+interface Props {
+  rows: readonly PanelRow[];
+  dark?: boolean;
+}
+const { dark = false } = Astro.props;
+const rows = Astro.props.rows.filter((r) => !('value' in r) || r.value);
+const Tag = rows.some((r) => 'label' in r) ? 'dl' : 'ul';
+const Row = Tag === 'dl' ? 'div' : 'li';
+const icon = `absolute top-3.5 left-0 lg:top-[17px] ${dark ? 'text-yellow' : 'text-ink'}`;
+---
+
+<Tag class:list={['rounded-card px-5 py-2 lg:px-9 lg:py-3.5', dark ? 'bg-raised text-white' : 'border border-line bg-white']}>
+  {
+    rows.map((r) => (
+      <Row class:list={['relative flex flex-col gap-0.5 border-b py-3.5 pl-9 last:border-0 lg:py-[17px]', dark ? 'border-on-dark' : 'border-line']}>
+        {'label' in r ? (
+          <>
+            <dt class="type-card-text text-ink-2">
+              <Icon name={r.icon} size={20} class={icon} />
+              {r.label}
+            </dt>
+            <dd class="type-label">{r.value}</dd>
+          </>
+        ) : (
+          <>
+            <Icon name={r.icon} size={20} class={icon} />
+            {'title' in r && <h3 class="type-label">{r.title}</h3>}
+            <p class:list={'title' in r ? 'type-card-text text-ink-2' : 'type-body'}>{r.text}</p>
+          </>
+        )}
+      </Row>
+    ))
+  }
+</Tag>

@@ -1,0 +1,63 @@
+---
+/**
+ * Card of a doctor or a psychologist. Desktop: portrait on top. Phones: a small portrait beside the name.
+ * Doctors also get their registration number, a WhatsApp button and a link to their profile.
+ */
+import { profilePath, registrationLine, yearsOnCard, type Doctor, type Psychologist } from '@/config/doctors';
+import Button from '@/components/ui/Button.astro';
+import Portrait from '@/components/ui/Portrait.astro';
+import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
+
+interface Props {
+  person: Doctor | Psychologist;
+}
+const { person } = Astro.props;
+const doctor = 'slug' in person ? person : undefined;
+const role = doctor?.cardRole ?? person.role;
+const degrees = doctor?.cardDegrees ?? person.degrees;
+const years = doctor && yearsOnCard(doctor);
+const registration = doctor && registrationLine(doctor);
+/** Without a photo the card lies on its side on desktop, two in a row. */
+const wide = !person.photo;
+---
+
+<li
+  class:list={[
+    'grid grid-cols-[96px_minmax(0,1fr)] content-start gap-x-3.5 gap-y-3 rounded-card border border-line bg-white p-3.5 lg:overflow-hidden lg:p-0',
+    wide ? 'lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-0' : 'lg:flex lg:flex-col lg:gap-0',
+  ]}
+>
+  <Portrait
+    {person}
+    sizes="(min-width: 1024px) 384px, 105px"
+    class={`h-28 w-24 rounded-button lg:w-full lg:rounded-none ${wide ? 'lg:row-span-3 lg:h-full' : 'lg:h-[330px]'}`}
+  >
+    {years && <span class="type-note-strong absolute top-3.5 right-3.5 rounded-full bg-yellow px-3 py-[5px] max-lg:hidden">{years}</span>}
+  </Portrait>
+  <div class="flex flex-col gap-0.5 self-center max-lg:-mr-2 lg:gap-1 lg:self-auto lg:px-[22px] lg:pt-5">
+    <h3 class="type-label lg:type-panel">{person.name}</h3>
+    <p class="type-note text-ink-2 lg:type-small">{role}</p>
+    {degrees && <p class="type-note-strong">{degrees}</p>}
+  </div>
+  {
+    (registration || years) && (
+      <div class="type-note col-span-2 flex flex-col gap-0.5 text-ink-2 lg:col-span-1 lg:px-[22px] lg:pt-1">
+        {registration && <p>{registration}</p>}
+        {years && <p class="lg:hidden">{years}</p>}
+      </div>
+    )
+  }
+  {
+    doctor && (
+      <div class="col-span-2 flex gap-2.5 pt-2.5 max-lg:*:flex-1 lg:col-span-1 lg:mt-auto lg:px-[22px] lg:pt-3.5">
+        <WhatsAppButton look="dark" small>
+          Book<span class="sr-only"> with {doctor.name} on WhatsApp</span>
+        </WhatsAppButton>
+        <Button look="outline-soft" small iconAfter="arrow-right" href={profilePath(doctor)}>
+          Profile<span class="sr-only"> of {doctor.name}</span>
+        </Button>
+      </div>
+    )
+  }
+  <div class="hidden lg:block lg:h-6"></div>
+</li>

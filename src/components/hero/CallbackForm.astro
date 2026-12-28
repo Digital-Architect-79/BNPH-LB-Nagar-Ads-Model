@@ -1,0 +1,119 @@
+---
+/**
+ * The call-back form. src/scripts/callback-form.ts checks it and opens WhatsApp with the request typed.
+ * Nothing is sent to or stored on this site. The fields have no `name`, so their content can never end up in an address.
+ */
+import { pages, pageAt } from '@/data/pages';
+import { settings } from '@/config/settings';
+import { phoneFull } from '@/lib/links';
+import { DEFAULT_SOURCE, enquiryMessage } from '@/lib/lead';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Linked from '@/components/ui/Linked.astro';
+
+interface Props {
+  guardian?: boolean;
+  class?: string;
+}
+const { guardian = false, class: className = 'lg:col-start-2' } = Astro.props;
+const page = pageAt(Astro.url.pathname);
+
+const fields = [
+  { id: 'callback-name', label: 'Your name', type: 'text', inputmode: undefined, autocomplete: 'name' },
+  { id: 'callback-mobile', label: 'Mobile number', type: 'tel', inputmode: 'tel', autocomplete: 'tel' },
+] as const;
+
+const error = 'type-note mt-1.5 text-yellow';
+---
+
+<section
+  id="call-back"
+  class:list={[
+    'on-dark w-full rounded-form bg-ink p-[22px] text-white shadow-form sm:max-w-[560px] lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-center lg:p-[30px]',
+    className,
+  ]}
+  aria-labelledby="callback-title"
+>
+  {/* Without JavaScript the button still opens WhatsApp, with the page's code but without the details. */}
+  <form class="flex flex-col gap-[18px]" action={`https://wa.me/${settings.whatsapp}`} target="_blank" data-callback-form>
+    <input type="hidden" name="text" value={enquiryMessage({ source: page.source ?? DEFAULT_SOURCE, ref: page.code })} />
+    <div class="flex flex-col gap-1.5">
+      <h2 id="callback-title" class="type-panel">Request a call back</h2>
+      <p class="type-small text-on-dark">Your request opens in WhatsApp. Tap Send there and the front desk will call you back.</p>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-2 sm:gap-3.5">
+      {
+        fields.map((f) => (
+          <div>
+            <div class="relative">
+              <input
+                id={f.id}
+                type={f.type}
+                inputmode={f.inputmode}
+                autocomplete={f.autocomplete}
+                required
+                placeholder=" "
+                aria-describedby={`${f.id}-error`}
+                class="field"
+              />
+              <label for={f.id}>{f.label}</label>
+            </div>
+            <p id={`${f.id}-error`} class={error} hidden />
+          </div>
+        ))
+      }
+    </div>
+
+    {
+      guardian && (
+        <p class="flex items-center gap-2.5 rounded-input bg-raised px-3.5 py-3">
+          <Icon name="info" class="text-yellow" />
+          <span class="type-strong">A parent or guardian must make the request.</span>
+        </p>
+      )
+    }
+
+    <div>
+      <div class="flex items-start gap-3">
+        <span class="relative size-[22px] shrink-0">
+          {/* The real checkbox is larger than the box it draws, so it is easy to tap. */}
+          <input
+            id="callback-consent"
+            type="checkbox"
+            required
+            aria-describedby="callback-consent-error"
+            class="peer absolute -inset-[11px] z-10 size-11 cursor-pointer opacity-0"
+          />
+          <span class="block size-full rounded-check border border-line-strong bg-white peer-checked:border-yellow peer-checked:bg-yellow peer-aria-invalid:border-2 peer-aria-invalid:border-yellow peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-yellow"></span>
+          <Icon name="check" size={16} class="absolute inset-[3px] hidden stroke-[3] text-ink peer-checked:block" />
+        </span>
+        <label for="callback-consent" class="type-note text-on-dark">
+          I agree to Bharosa Neuro Psychiatry Hospital contacting me about my request on call or WhatsApp, as set out in the <a
+            href={pages.privacy.path}
+            target="_blank"
+            class="tap-text font-semibold text-white">Privacy notice<span class="sr-only"> (opens in a new tab)</span></a
+          >. Please don’t include health details here.
+        </label>
+      </div>
+      <p id="callback-consent-error" class={error} hidden></p>
+    </div>
+
+    {/* Spam trap: people never see it, so anything typed here comes from a program. */}
+    <div class="sr-only" aria-hidden="true">
+      <label for="callback-extra">Leave this empty</label>
+      <input id="callback-extra" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <Button look="yellow" type="submit" class="w-full">Request a call back</Button>
+  </form>
+
+  <div class="flex flex-col gap-[18px]" data-callback-sent hidden>
+    <h2 class="type-panel outline-none" tabindex="-1">Almost done: tap Send in WhatsApp</h2>
+    <p class="type-small text-on-dark">
+      WhatsApp has opened with your request already typed. Once you send it, the front desk calls you back, usually within 2 hours.
+    </p>
+    <Button look="yellow" icon="chat" class="w-full" data-callback-reopen>Open WhatsApp again</Button>
+    <p class="type-note text-on-dark">Did not open? Call <Linked text={`${phoneFull}.`} /></p>
+  </div>
+</section>

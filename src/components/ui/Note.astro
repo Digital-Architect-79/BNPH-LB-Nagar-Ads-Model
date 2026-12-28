@@ -1,0 +1,16 @@
+---
+/** One-line note under a section. `alert`: something that needs a doctor now. */
+import Icon from './Icon.astro';
+
+interface Props {
+  /** 'soft' yellow on white and linen sections, 'white' on grey ones, 'alert' with a red edge. */
+  look?: 'soft' | 'white' | 'alert';
+}
+const { look = 'soft' } = Astro.props;
+const looks = { soft: 'bg-yellow-soft', white: 'bg-white', alert: 'border-l-4 border-danger bg-white' };
+---
+
+<div class:list={['flex items-center gap-3.5 rounded-button px-[22px] py-[18px]', looks[look]]}>
+  <Icon name="info" size={22} class={look === 'alert' ? 'text-danger' : undefined} />
+  <p class="type-strong"><slot /></p>
+</div>

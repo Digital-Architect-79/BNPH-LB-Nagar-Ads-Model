@@ -1,0 +1,23 @@
+---
+import { trust } from '@/data/trust';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Doctors from '@/components/sections/Doctors.astro';
+import Psychologists from '@/components/sections/Psychologists.astro';
+import Questions from '@/components/sections/Questions.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+---
+
+<Page>
+  <Hero
+    eyebrow="Our doctors"
+    title="Psychiatrists and psychologists at Bharosa LB Nagar"
+    lead="Each profile lists degrees, registration number and OPD days, so you know who you are meeting."
+  />
+  <TrustStrip items={[trust.campus, trust.opd, trust.emergency, trust.languages]} />
+  <Doctors />
+  <Psychologists />
+  <Questions of="doctors" />
+  <YourVisit />
+</Page>

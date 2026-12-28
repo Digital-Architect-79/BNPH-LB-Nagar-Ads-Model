@@ -1,0 +1,45 @@
+---
+import { trust } from '@/data/trust';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Section from '@/components/ui/Section.astro';
+import LeadDoctor from '@/components/sections/LeadDoctor.astro';
+import Questions from '@/components/sections/Questions.astro';
+import Steps from '@/components/sections/Steps.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
+import WhoItSuits from '@/components/sections/WhoItSuits.astro';
+import YourVisit from '@/components/sections/YourVisit.astro';
+---
+
+<Page>
+  <Hero
+    eyebrow="Day care"
+    title="Day care programme in LB Nagar, home by evening"
+    lead="A structured day of therapy and activities, Monday to Saturday, 10 AM to 4 PM."
+  />
+  <TrustStrip
+    items={[
+      { figure: 'Mon to Sat', label: '10 AM to 4 PM' },
+      { figure: 'Home', label: 'By evening, every day' },
+      trust.campus,
+      trust.emergency,
+    ]}
+  />
+  <Section tone="white" eyebrow="Is it right for us?" title="Who day care is for">
+    <WhoItSuits />
+  </Section>
+  {/* The design has a note here for the hour-by-hour schedule. Add it when the hospital sends one. */}
+  <Section tone="linen" eyebrow="Monday to Saturday" title="A typical day">
+    <Steps
+      items={[
+        { art: 'arriving', title: '10 AM: the day starts', text: 'Arrive and settle in with the team.' },
+        { art: 'care-group', title: 'Therapy', text: 'Sessions with the psychologists.' },
+        { art: 'routine', title: 'Activities', text: 'Structured activities through the day.' },
+        { art: 'day-care', title: '4 PM: home', text: 'Back with the family by evening.' },
+      ]}
+    />
+  </Section>
+  <LeadDoctor />
+  <Questions of="dayCare" />
+  <YourVisit />
+</Page>

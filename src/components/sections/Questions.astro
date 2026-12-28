@@ -1,0 +1,35 @@
+---
+/** Questions and answers. The first one starts open. */
+import { faqs } from '@/data/faqs';
+import type { Tone } from '@/components/ui/Section.astro';
+import Art from '@/components/ui/Art.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Linked from '@/components/ui/Linked.astro';
+import Split from '@/components/ui/Split.astro';
+
+interface Props {
+  of: keyof typeof faqs;
+  tone?: Tone;
+}
+const { of, tone = 'white' } = Astro.props;
+---
+
+<Split {tone} eyebrow="Questions" title="Questions families ask" lead="Still unsure? Call or WhatsApp us.">
+  <Art slot="picture" name="faqs" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
+  <div>
+    {
+      faqs[of].map((f, i) => (
+        <details class="group border-b border-line-strong" open={i === 0}>
+          <summary class="flex items-center justify-between gap-3 rounded-check px-1 py-5">
+            <h3 class="type-card">{f.q}</h3>
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-yellow">
+              <Icon name="plus" size={16} class="group-open:hidden" />
+              <Icon name="x" size={16} class="hidden group-open:block" />
+            </span>
+          </summary>
+          <p class="type-small -mt-2 px-1 pb-5 text-ink-2 lg:type-body"><Linked text={f.a} /></p>
+        </details>
+      ))
+    }
+  </div>
+</Split>
