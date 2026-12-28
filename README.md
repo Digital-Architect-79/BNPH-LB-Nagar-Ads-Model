@@ -39,7 +39,7 @@ Needs Node 22.18 or newer (not 23 or 24.0 and 24.1) and pnpm.
 ## Rules the code enforces
 
 - **Wording.** `scripts/check-wording.mjs` reads every built file: text, alt text, titles, hidden data, scripts and file names. The same strict rules hold on every page, because every page is a landing page for Google Ads.
-- **Subjects that stay off the site:** alcohol, drugs, addiction, rehab, betting and gaming, and everything that belonged to the Meta campaign. The old Meta pages are in git, in commit `73ca50c`.
+- **Subjects that stay off the site:** alcohol, drugs, addiction, rehab, betting and gaming, and everything that belonged to the Meta campaign. The old Meta pages are in git, in commit `6528013`.
 - **No accidental launch.** Every build on Vercel that is not a preview runs the launch check first, and `vercel.json` switches off deployments of `main`.
 - **Names and numbers** from the form go to WhatsApp only. The fields have no `name`, so they can't end up in an address.
 

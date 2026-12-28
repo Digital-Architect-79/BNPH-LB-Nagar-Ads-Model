@@ -202,7 +202,7 @@ The brief gave questions without answers, and section names without text. These 
 
 ## 7. Differences from the brief
 
-- **Google Ads only, Arjun, 28 Dec 2026:** no `/care/alcohol/`, `/care/drugs/` and `/care/100-day-programme/`, no Meta pixel, no Meta lead codes. The build fails if they come back. The three pages are still in git, in commit `73ca50c`.
+- **Google Ads only, Arjun, 28 Dec 2026:** no `/care/alcohol/`, `/care/drugs/` and `/care/100-day-programme/`, no Meta pixel, no Meta lead codes. The build fails if they come back. The three pages are still in git, in commit `6528013`.
 - **Doctors' profiles follow the doctors' own websites, Arjun, 28 Dec 2026:** what they treat, services, training and research, in the hospital's look. They go beyond the Figma frames. Left out: addiction topics, awards, and links to the doctors' sites, because those sites have de-addiction content (rule 2).
 - **Removed by Arjun, 28 Dec 2026:** the betting app and gaming addiction page (`/betting-gaming-addiction/`, code BET, frames `438:18597` / `438:19434`) and everything that mentions the topic. The build fails if it comes back.
 - The title for Older adults is shortened to fit 60 characters.
