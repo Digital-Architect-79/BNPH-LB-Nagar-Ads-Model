@@ -49,7 +49,7 @@ Needs Node 22.18 or newer (not 23 or 24.0 and 24.1) and pnpm.
 
 ## Tracking
 
-Set up as in "bharosa-lb-nagar-tracking-setup.pdf" of 28 Dec 2026. The Google tag runs on `www.bharosahospitals.info` only: not on a preview, not on this computer, and not on the address without www. The browser tests send nothing to Google.
+Set up as in "bharosa-lb-nagar-tracking-setup.pdf" of 28 Dec 2026. The Google tag runs on `www.bharosahospitals.info` only: not on a preview and not on this computer. The address without www sends visitors to the www address (`public/.htaccess`). The browser tests send nothing to Google.
 
 - **IDs and labels** are in `src/config/settings.ts`. Each phone number has its own call label, by its last five digits. 95050 58887 is ready, but not on the site.
 - **Counted once each:** a WhatsApp tap, a tap on our phone number and a valid form. Each sends one Google Ads conversion and one Analytics event (`whatsapp_click`, `call_click_58886`, `callback_form`). 112, the map, the menu and "Open WhatsApp again" count nothing.

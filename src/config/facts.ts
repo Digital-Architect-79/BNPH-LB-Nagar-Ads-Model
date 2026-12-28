@@ -118,7 +118,7 @@ export const questions: readonly Question[] = [
   { id: 11, question: 'Dr. B. Nikitha Reddy: years of experience, college, and is the portrait a real photo?', now: "The brief's facts and the current portrait", answered: false },
   { id: 12, question: 'NABH: "Entry Level Pre-Accredited" or "accredited"? Certificate number?', now: "The brief's wording, no number", answered: false },
   { id: 13, question: 'Is there a real video of the building?', now: 'Section hidden', answered: false },
-  { id: 14, question: 'Plot No. 114, as on this site, or 144, as on the hospital’s Google listing and GST certificate?', now: 'Plot No. 114', answered: false },
+  { id: 14, question: 'Plot No. 114, as in the design, or 144, as on the hospital’s Google listing and GST certificate?', now: 'Plot No. 144, from the PDF of 28 Dec 2026', answered: true },
   {
     id: 15,
     question:
@@ -149,6 +149,6 @@ export const hospital = {
   name: 'Bharosa Neuro Psychiatry Hospital',
   legalName: 'BHAROSA NEURO PSYCHIATRY HOSPITAL',
   email: 'contact@bharosahospitals.com',
-  address: 'Plot No. 114, Mythripuram, Karmanghat, opposite TKR College Kaman, Main Road, LB Nagar, Hyderabad 500079, Telangana',
-  addressShort: 'Plot No. 114, Mythripuram, Karmanghat, LB Nagar, Hyderabad 500079',
+  address: 'Plot No. 144, Mythripuram, Karmanghat, opposite TKR College Kaman, Main Road, LB Nagar, Hyderabad 500079, Telangana',
+  addressShort: 'Plot No. 144, Mythripuram, Karmanghat, LB Nagar, Hyderabad 500079',
 } as const;

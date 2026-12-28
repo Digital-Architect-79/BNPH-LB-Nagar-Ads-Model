@@ -36,7 +36,7 @@ export const faqs = {
     afterDischarge,
     {
       q: 'Where is the hospital?',
-      a: 'Plot No. 114, Mythripuram, Karmanghat, opposite TKR College Kaman, Main Road, LB Nagar.',
+      a: 'Plot No. 144, Mythripuram, Karmanghat, opposite TKR College Kaman, Main Road, LB Nagar.',
     },
   ],
   psychiatry: [

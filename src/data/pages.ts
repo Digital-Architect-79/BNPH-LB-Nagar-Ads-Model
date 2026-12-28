@@ -116,7 +116,7 @@ export const pages = {
     photo: 'waiting-hall',
     title: 'Address, Hours and Map | Bharosa Hospital, LB Nagar',
     description:
-      'Plot No. 114, Mythripuram, Karmanghat, opposite TKR College Kaman, LB Nagar. OPD Monday to Saturday, 9 AM to 9 PM. Emergency 24x7.',
+      'Plot No. 144, Mythripuram, Karmanghat, opposite TKR College Kaman, LB Nagar. OPD Monday to Saturday, 9 AM to 9 PM. Emergency 24x7.',
   }),
   about: page({
     path: '/about/',

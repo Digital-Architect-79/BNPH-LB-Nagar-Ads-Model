@@ -68,7 +68,7 @@ test('ordinary sentences pass', () => {
     'The date at the top of the page',
     'We keep the website secure',
     'What we offer',
-    'Plot No. 114, Mythripuram, Road No. 14, TSMC Reg. No. 12065',
+    'Plot No. 144, Mythripuram, Road No. 14, TSMC Reg. No. 12065',
     'Call +91 95050 58886 or 112',
     'Your consent, and withdrawing it',
     'Follow-ups, day care and inpatient care',

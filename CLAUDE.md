@@ -171,7 +171,7 @@ From "bharosa-lb-nagar-ads-and-whatsapp-codes.pdf" (28 Dec 2026). They live in `
 ## 5. Tracking
 
 - **Google Ads tag and GA4** on every page, set up as in "bharosa-lb-nagar-tracking-setup.pdf" (28 Dec 2026): `AW-18624322144` and `G-WHCMJQLGF2`. The labels are in `src/config/settings.ts`. Don't use Mind Center labels, another Google tag or Google Tag Manager.
-- **The tag runs only on `www.bharosahospitals.info`.** Conversions: WhatsApp tap, call tap (one label for each number), valid form. 112, the map, menu links, the spam trap and "Open WhatsApp again" count nothing.
+- **The tag runs only on `www.bharosahospitals.info`.** `public/.htaccess` sends the address without www there. Conversions: WhatsApp tap, call tap (one label for each number), valid form. 112, the map, menu links, the spam trap and "Open WhatsApp again" count nothing.
 - Google gets no name, number or form text. No remarketing, no ad personalisation, no enhanced conversions. Keep the page-wide `gtag('set', …)` in `src/scripts/tracking.ts`, before every other call: the PDF doesn't have it, but without it Google still gets a remarketing request.
 - **No other tracker.** No Meta pixel, not even in a live build.
 - Add an "all tracking off" build option (`pnpm build:preview`) and use it for every preview.
@@ -191,7 +191,7 @@ Build with the default. Don't launch until each has an answer. Questions 5 to 9 
 | 11 | Dr. B. Nikitha Reddy: 6+ years (brief) or 5 (her own site design)? MD from IMH Visakhapatnam or Andhra Medical College? Is there a real portrait? The site notes say the current one looks AI-made | Brief's facts |
 | 12 | NABH: "Entry Level Pre-Accredited" (brief) or "NABH-accredited" (live site)? Certificate number? | Brief's wording |
 | 13 | Is there a real video of the building? | Section hidden |
-| 14 | Plot No. 114 (this site) or 144 (the hospital's Google listing and GST certificate)? | 114 |
+| 14 | Plot No. 114 (the design) or 144 (the hospital's Google listing and GST certificate)? **Answered**, 28 Dec 2026 | 144 |
 | 15 | Dr. Rahul Patley: does he confirm Kannada, 41 articles, 35 chapters, 2 books, the NIMHANS fellowship and post, Monash Health and the RANZCP course? | Hidden; his profile shows his degrees only (`settings.showPatleyHistory`) |
 | 16 | Dr. A. Uday Kiran is Chief Psychiatrist now. Does Dr. B. Nikitha Reddy stay "Chief Psychiatrist, LB Nagar"? **Answered**, 28 Dec 2026: yes | Both keep their titles |
 
@@ -218,6 +218,7 @@ The brief gave questions without answers, and section names without text. These 
 - **Doctors' profiles follow the doctors' own websites, Arjun, 28 Dec 2026:** what they treat, services, training and research, in the hospital's look. They go beyond the Figma frames. Left out: addiction topics, awards, and links to the doctors' sites, because those sites have de-addiction content (rule 2).
 - **Doctors, Dr. A. Uday Kiran's request through Sanjay, 28 Dec 2026:** Dr. A. Uday Kiran is "Founder and Chief Psychiatrist", Dr. Rajkumar Garkipati is listed, and the home hero shows a small card for each listed psychiatrist instead of only one.
 - **WhatsApp codes, 28 Dec 2026:** one code for each page instead of one for each ad click, and the messages of the PDF instead of "Enquiry from the website" and `Ref:`.
+- **Plot No. 144, Arjun, 28 Dec 2026:** the brief and the design say 114. The ads PDF says the Google listing and the GST certificate have 144, and Arjun said to follow the PDF.
 - **Photos, Arjun, 28 Dec 2026:** the hospital photos stay as they are.
 - **Review of 28 Dec 2026:** the line "Real photos only. No patients in any photo." is off the site, because it was a note for the builders. The time "usually within 2 hours" stays off until the front desk confirms it (`missing.callbackTime`).
 - **Removed by Arjun, 28 Dec 2026:** the betting app and gaming addiction page (`/betting-gaming-addiction/`, code BET, frames `438:18597` / `438:19434`) and everything that mentions the topic. The build fails if it comes back.
@@ -256,7 +257,7 @@ The brief gave questions without answers, and section names without text. These 
 | `/older-adults/` | Help for memory problems, low mood, sleep and confusion in older family members. OPD Monday to Saturday in Karmanghat, LB Nagar. |
 | `/doctors/` | Meet the psychiatrists and psychologists at Bharosa Neuro Psychiatry Hospital, LB Nagar: degrees, registration numbers and OPD days. |
 | Doctor profiles | [Name], [role]: degrees, registration, languages and OPD days at Bharosa Neuro Psychiatry Hospital, Karmanghat. |
-| `/visit/` | Plot No. 114, Mythripuram, Karmanghat, opposite TKR College Kaman, LB Nagar. OPD Monday to Saturday, 9 AM to 9 PM. Emergency 24x7. |
+| `/visit/` | Plot No. 144, Mythripuram, Karmanghat, opposite TKR College Kaman, LB Nagar. OPD Monday to Saturday, 9 AM to 9 PM. Emergency 24x7. |
 | `/about/` | Who runs Bharosa Neuro Psychiatry Hospital in Karmanghat, LB Nagar, since when, and who founded it. |
 | `/privacy/` | What this website collects, why, who sees it and how to withdraw consent. Bharosa Neuro Psychiatry Hospital, LB Nagar. |
 | `/terms/` | How you may use this website, what a call-back request means, and what to do in an emergency. |
