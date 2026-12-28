@@ -32,21 +32,6 @@ export interface Doctor {
 
 export const psychiatrists = [
   {
-    slug: 'dr-b-nikitha-reddy',
-    name: 'Dr. B. Nikitha Reddy',
-    shortName: 'Dr. Reddy',
-    initials: 'NR',
-    role: 'Chief Psychiatrist, LB Nagar',
-    cardDegrees: 'MBBS, MD (Psychiatry), IMH Visakhapatnam',
-    degrees: 'MBBS, MD (Psychiatry)',
-    registration: '12065',
-    years: '6+',
-    languages: 'English, Telugu and Hindi',
-    opdDays: '',
-    photo: 'dr-b-nikitha-reddy',
-    listed: true,
-  },
-  {
     slug: 'dr-a-uday-kiran',
     name: 'Dr. A. Uday Kiran',
     shortName: 'Dr. Uday Kiran',
@@ -59,6 +44,21 @@ export const psychiatrists = [
     languages: 'English, Telugu and Hindi',
     opdDays: '',
     photo: 'dr-a-uday-kiran',
+    listed: true,
+  },
+  {
+    slug: 'dr-b-nikitha-reddy',
+    name: 'Dr. B. Nikitha Reddy',
+    shortName: 'Dr. Reddy',
+    initials: 'NR',
+    role: 'Chief Psychiatrist, LB Nagar',
+    cardDegrees: 'MBBS, MD (Psychiatry), IMH Visakhapatnam',
+    degrees: 'MBBS, MD (Psychiatry)',
+    registration: '12065',
+    years: '6+',
+    languages: 'English, Telugu and Hindi',
+    opdDays: '',
+    photo: 'dr-b-nikitha-reddy',
     listed: true,
   },
   {
@@ -125,8 +125,8 @@ export const psychiatrists = [
 ] as const satisfies readonly Doctor[];
 
 /** The psychiatrist in "Meet the lead psychiatrist". */
-export const leadDoctor: Doctor = psychiatrists[0];
-export const founder: Doctor = psychiatrists[1];
+export const leadDoctor: Doctor = psychiatrists[1];
+export const founder: Doctor = psychiatrists[0];
 export const listedDoctors: readonly Doctor[] = psychiatrists.filter((d) => d.listed);
 
 export interface Psychologist {
