@@ -5,8 +5,9 @@ import { contentPolicy, hasGoogleTag } from '../../src/lib/security.ts';
 
 const settings = {
   siteUrl: 'https://lbnagar.example.com',
+  phone: '+919505058886',
   whatsapp: '919505058886',
-  googleAds: { id: 'AW-123456789', labels: { whatsapp: 'a', call: 'b', form: 'c' } },
+  googleAds: { id: 'AW-123456789', labels: { whatsapp: 'a', form: 'b', call_58886: 'c' } },
   ga4Id: 'G-AB12CD34EF',
 };
 const facts = { missing: { gstin: '36ABCDE1234F1Z5', grievanceOfficerEmail: 'officer@example.com', parking: '' }, optional: ['parking'], questions: [], unconfirmed: [], approvals: [], chores: [] };
@@ -47,7 +48,8 @@ test('open questions, facts, claims, approvals, chores and missing registration 
 test('IDs, labels and numbers in the wrong form block the launch', () => {
   const blocked = [
     { settings: { ...settings, googleAds: { ...settings.googleAds, id: '123456789' } } },
-    { settings: { ...settings, googleAds: { ...settings.googleAds, labels: { whatsapp: 'a', call: 'a', form: 'c' } } } },
+    { settings: { ...settings, googleAds: { ...settings.googleAds, labels: { whatsapp: 'a', form: 'a', call_58886: 'c' } } } },
+    { settings: { ...settings, googleAds: { ...settings.googleAds, labels: { whatsapp: 'a', form: 'b', call_58887: 'c' } } } },
     { settings: { ...settings, ga4Id: 'UA-1234' } },
     { facts: { ...facts, missing: { ...facts.missing, gstin: '12345' } } },
     { facts: { ...facts, missing: { ...facts.missing, grievanceOfficerEmail: 'officer' } } },
@@ -66,5 +68,6 @@ test('the security policy opens only what a page needs', () => {
   assert.match(contentPolicy({ googleTag: false, googleMap: true }), /frame-src https:\/\/www\.google\.com(;|$)/);
   const open = contentPolicy({ googleTag: true, googleMap: true });
   assert.match(open, /script-src 'self' https:\/\/www\.googletagmanager\.com/);
+  assert.match(open, /frame-src https:\/\/www\.googletagmanager\.com https:\/\/www\.google\.com(;|$)/);
   assert.doesNotMatch(open, /unsafe|facebook/);
 });

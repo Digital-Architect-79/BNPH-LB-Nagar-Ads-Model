@@ -161,10 +161,11 @@ Keep the code in `sessionStorage` so it survives a move between pages. Wrap stor
 
 ## 5. Tracking
 
-- **Google Ads tag and GA4** on every page. Conversions: WhatsApp tap, call tap, valid form. The account and labels are not decided.
-- Google gets no name, number or form text. No remarketing, no ad personalisation, no enhanced conversions.
+- **Google Ads tag and GA4** on every page, set up as in "bharosa-lb-nagar-tracking-setup.pdf" (28 Dec 2026): `AW-18624322144` and `G-WHCMJQLGF2`. The labels are in `src/config/settings.ts`. Don't use Mind Center labels, another Google tag or Google Tag Manager.
+- **The tag runs only on `www.bharosahospitals.info`.** Conversions: WhatsApp tap, call tap (one label for each number), valid form. 112, the map, menu links, the spam trap and "Open WhatsApp again" count nothing.
+- Google gets no name, number or form text. No remarketing, no ad personalisation, no enhanced conversions. Keep the page-wide `gtag('set', …)` in `src/scripts/tracking.ts`, before every other call: the PDF doesn't have it, but without it Google still gets a remarketing request.
 - **No other tracker.** No Meta pixel, not even in a live build.
-- Add an "all tracking off" build option and use it for every preview.
+- Add an "all tracking off" build option (`pnpm build:preview`) and use it for every preview.
 - The privacy notice must describe exactly what runs.
 
 ## 6. Questions before launch
@@ -176,13 +177,14 @@ Build with the default. Don't launch until each has an answer. Questions 5 to 9 
 | 1 | WhatsApp number? | Empty; WhatsApp buttons hidden; launch blocked |
 | 2 | Domain? **Answered** by the review of 28 Dec 2026 | `https://www.bharosahospitals.info` |
 | 3 | Registered address, Clinical Establishment Reg. No. and GSTIN, exactly as in the Google verification? | Launch blocked |
-| 4 | Dr. Priyanka and Dr. Madhu Vamsi Ganduri: the brief includes them, but the Mind Center site notes say the owner removed them on 14 Dec 2026. Dr. Rajkumar Garkipati is the reverse | All three pages built, not linked |
+| 4 | Dr. Priyanka and Dr. Madhu Vamsi Ganduri: the brief includes them, but the Mind Center site notes say the owner removed them on 14 Dec 2026. Dr. Rajkumar Garkipati is the reverse. **Answered for him**, 28 Dec 2026: he is on the site | The other two pages built, not linked |
 | 10 | ECT line on `/inpatient-care/`? | Hidden |
 | 11 | Dr. B. Nikitha Reddy: 6+ years (brief) or 5 (her own site design)? MD from IMH Visakhapatnam or Andhra Medical College? Is there a real portrait? The site notes say the current one looks AI-made | Brief's facts |
 | 12 | NABH: "Entry Level Pre-Accredited" (brief) or "NABH-accredited" (live site)? Certificate number? | Brief's wording |
 | 13 | Is there a real video of the building? | Section hidden |
 | 14 | Plot No. 114 (this site) or 144 (the hospital's Google listing)? | 114 |
 | 15 | Dr. Rahul Patley: does he confirm Kannada, 41 articles, 35 chapters, 2 books, the NIMHANS fellowship and post, Monash Health and the RANZCP course? | Hidden; his profile shows his degrees only (`settings.showPatleyHistory`) |
+| 16 | Dr. A. Uday Kiran is Chief Psychiatrist now. Does Dr. B. Nikitha Reddy stay "Chief Psychiatrist, LB Nagar"? | Both show the title |
 
 ### Shown without brackets, but still unconfirmed
 The "[" check won't catch these. Get a yes for each:
@@ -205,6 +207,8 @@ The brief gave questions without answers, and section names without text. These 
 
 - **Google Ads only, Arjun, 28 Dec 2026:** no `/care/alcohol/`, `/care/drugs/` and `/care/100-day-programme/`, no Meta pixel, no Meta lead codes. The build fails if they come back. The three pages are still in git, in commit `6528013`.
 - **Doctors' profiles follow the doctors' own websites, Arjun, 28 Dec 2026:** what they treat, services, training and research, in the hospital's look. They go beyond the Figma frames. Left out: addiction topics, awards, and links to the doctors' sites, because those sites have de-addiction content (rule 2).
+- **Doctors, Dr. A. Uday Kiran's request through Sanjay, 28 Dec 2026:** Dr. A. Uday Kiran is "Founder and Chief Psychiatrist", Dr. Rajkumar Garkipati is listed, and the home hero shows a small card for each listed psychiatrist instead of only one.
+- **Photos, Arjun, 28 Dec 2026:** the hospital photos stay as they are.
 - **Review of 28 Dec 2026:** the line "Real photos only. No patients in any photo." is off the site, because it was a note for the builders. The time "usually within 2 hours" stays off until the front desk confirms it (`missing.callbackTime`).
 - **Removed by Arjun, 28 Dec 2026:** the betting app and gaming addiction page (`/betting-gaming-addiction/`, code BET, frames `438:18597` / `438:19434`) and everything that mentions the topic. The build fails if it comes back.
 - The title for Older adults is shortened to fit 60 characters.

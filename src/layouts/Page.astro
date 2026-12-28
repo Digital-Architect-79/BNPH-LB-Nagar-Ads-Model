@@ -11,6 +11,7 @@ import { place, placeAlt } from '@/data/images';
 import { pageAt, pages } from '@/data/pages';
 import { heroImage } from '@/lib/hero-image';
 import { contentPolicy, hasGoogleTag } from '@/lib/security';
+import type { TrackingIds } from '@/scripts/tracking';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import StickyBar from '@/components/layout/StickyBar.astro';
@@ -23,8 +24,8 @@ const hero = page.photo ? await heroImage(page.photo) : undefined;
 const url = settings.siteUrl && page !== pages.notFound ? `${settings.siteUrl}${page.path}` : '';
 const share = settings.siteUrl && page.photo ? await getImage({ src: place(page.photo), width: 1200, height: 630, fit: 'cover', format: 'jpeg' }) : undefined;
 
-/** IDs for the tracking script. Only on a live build. */
-const tracking = { ads: settings.googleAds.id, labels: settings.googleAds.labels, ga4: settings.ga4Id };
+/** For the tracking script: the only address it runs on, and the IDs. Not in a preview build. */
+const tracking: TrackingIds = { host: new URL(settings.siteUrl).hostname, ads: settings.googleAds.id, labels: settings.googleAds.labels, ga4: settings.ga4Id };
 ---
 
 <!doctype html>

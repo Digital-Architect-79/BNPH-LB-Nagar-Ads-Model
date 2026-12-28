@@ -9,12 +9,14 @@ import PersonCard from './PersonCard.astro';
 const foot = pageAt(Astro.url.pathname) !== pages.doctors;
 const withPhoto = listedDoctors.filter((d) => d.photo);
 const withoutPhoto = listedDoctors.filter((d) => !d.photo);
+/** Three in a row, but four doctors get one row of four, or two rows of two on a narrow desktop. */
+const columns = withPhoto.length === 4 ? 'lg:grid-cols-2 xl:grid-cols-4' : 'lg:grid-cols-3';
 const names = new Intl.ListFormat('en-GB').format(psychologists.map((p) => p.name));
 ---
 
 <Section tone="grey" eyebrow="Our doctors" title="Meet our doctors" gap="normal">
   <div class="flex flex-col gap-3.5 lg:gap-6">
-    <ul class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">{withPhoto.map((d) => <PersonCard person={d} />)}</ul>
+    <ul class:list={['grid gap-3.5 sm:grid-cols-2 lg:gap-6', columns]}>{withPhoto.map((d) => <PersonCard person={d} />)}</ul>
     {withoutPhoto.length > 0 && <ul class="grid gap-3.5 sm:grid-cols-2 lg:gap-6">{withoutPhoto.map((d) => <PersonCard person={d} />)}</ul>}
   </div>
   {

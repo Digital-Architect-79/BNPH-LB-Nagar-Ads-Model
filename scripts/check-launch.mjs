@@ -14,9 +14,7 @@ export function review({ settings, facts, doctors }) {
     [settings.whatsapp, 'whatsapp: the WhatsApp number (question 1)'],
     [settings.siteUrl, 'siteUrl: the domain (question 2)'],
     [settings.googleAds.id, 'googleAds.id: the Google Ads account, AW-…'],
-    [settings.googleAds.labels.whatsapp, 'googleAds.labels.whatsapp: conversion label'],
-    [settings.googleAds.labels.call, 'googleAds.labels.call: conversion label'],
-    [settings.googleAds.labels.form, 'googleAds.labels.form: conversion label'],
+    ...['whatsapp', 'form', `call_${settings.phone.slice(-5)}`].map((kind) => [settings.googleAds.labels[kind] ?? '', `googleAds.labels.${kind}: conversion label`]),
     [settings.ga4Id, 'ga4Id: the Analytics property, G-…'],
   ];
   const labels = Object.values(settings.googleAds.labels);
@@ -26,7 +24,7 @@ export function review({ settings, facts, doctors }) {
     [/\.vercel\.app$/.test(settings.siteUrl), 'siteUrl must be the hospital’s own domain, not vercel.app'],
     [settings.googleAds.id && !/^AW-\d{6,}$/.test(settings.googleAds.id), 'googleAds.id must look like AW-123456789'],
     [settings.ga4Id && !/^G-[A-Z\d]{6,}$/.test(settings.ga4Id), 'ga4Id must look like G-AB12CD34EF'],
-    [labels.every(Boolean) && new Set(labels).size < labels.length, 'googleAds.labels must be three different labels'],
+    [labels.every(Boolean) && new Set(labels).size < labels.length, 'googleAds.labels must all be different'],
     [facts.missing.gstin && !/^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/.test(facts.missing.gstin), 'gstin must have 15 characters, like 36ABCDE1234F1Z5'],
     [facts.missing.grievanceOfficerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(facts.missing.grievanceOfficerEmail), 'grievanceOfficerEmail must be an email address'],
   ];

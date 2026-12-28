@@ -138,6 +138,7 @@ export const portfolios: Record<string, Portfolio> = {
       { when: '2016 to 2018', title: 'Clinical practice', text: 'Psychiatry' },
       { when: '2018', title: 'Founded Bharosa Neuro Psychiatry Hospital', text: 'LB Nagar, Hyderabad' },
       { when: '2022 to 2025', title: 'MD (Psychiatry)', text: 'Osmania Medical College' },
+      now('Founder and Chief Psychiatrist'),
       { when: 'Author', title: 'Peace of Mind Formula', text: 'A practical guide to everyday mental health' },
     ],
   },

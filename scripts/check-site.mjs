@@ -167,7 +167,7 @@ for (const info of allPages) {
   if (policy !== contentPolicy({ googleTag, googleMap: at === pages.visit.path })) fail(at, 'the content security policy differs from src/lib/security.ts');
   if (OTHER_TRACKERS.test(html)) fail(at, `has a tracker: ${OTHER_TRACKERS.exec(html)?.[0]}`);
   if (!googleTag && GOOGLE_TAG.test(html)) fail(at, `has a tracker: ${GOOGLE_TAG.exec(html)?.[0]}`);
-  if (googleTag && !all('script').some(({ attrs }) => attrs.id === 'tracking')) fail(at, 'has no Google tag in a live build');
+  if (googleTag && !all('script').some(({ attrs }) => attrs.id === 'tracking')) fail(at, 'has no Google tag');
   if (/undefined|NaN|\[object/.test(text)) fail(at, 'shows a programming mistake');
 }
 

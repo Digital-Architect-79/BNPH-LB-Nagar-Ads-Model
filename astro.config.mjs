@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import { settings } from './src/config/settings.ts';
 
-/** Tracking is part of a build only when it is asked for by name. Previews never have it. */
+/** Tracking is part of a build only when scripts/build.mjs asks for it. Previews never have it. */
 const tracking = process.env.TRACKING === 'on';
 
 /** Otherwise a style or script file is named after a page or component that uses it. */

@@ -51,7 +51,7 @@ export const psychiatrists = [
     name: 'Dr. A. Uday Kiran',
     shortName: 'Dr. Uday Kiran',
     initials: 'UK',
-    role: 'Founder and Consultant Psychiatrist',
+    role: 'Founder and Chief Psychiatrist',
     cardDegrees: 'MBBS, MD (Psychiatry), Osmania',
     degrees: 'MBBS, MD (Psychiatry)',
     registration: 'TSMC/FMR/35492',
@@ -124,7 +124,7 @@ export const psychiatrists = [
   },
 ] as const satisfies readonly Doctor[];
 
-/** The psychiatrist on the home page and in "Meet the lead psychiatrist". */
+/** The psychiatrist in "Meet the lead psychiatrist". */
 export const leadDoctor: Doctor = psychiatrists[0];
 export const founder: Doctor = psychiatrists[1];
 export const listedDoctors: readonly Doctor[] = psychiatrists.filter((d) => d.listed);

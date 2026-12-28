@@ -2,7 +2,7 @@
 
 21 static landing pages for the Google Ads of Bharosa Neuro Psychiatry Hospital, LB Nagar. Built with Astro and Tailwind from the Figma page "26 Ads · LB Nagar hospital landing site". The rules for wording, tracking and launch are in [CLAUDE.md](CLAUDE.md).
 
-**Status: preview. The site may not go live yet.** `pnpm check:launch` lists what is still open.
+**Status: live on https://www.bharosahospitals.info since 28 Dec 2026.** A push to `build/lb-nagar-site` publishes it, so work on another branch and ask Arjun before merging. `pnpm check:launch` lists what is still open before ads run.
 
 ## Commands
 
@@ -12,12 +12,13 @@ Needs Node 22.18 or newer (not 23 or 24.0 and 24.1) and pnpm.
 |---|---|
 | `pnpm install` | Installs everything |
 | `pnpm dev` | Site on your computer, updates while you edit |
-| `pnpm build` | Preview build in `dist/`, tracking off, then the wording and site checks. A broken rule stops it |
+| `pnpm build` | The site as the host publishes it, in `dist/`, then the wording and site checks. A broken rule stops it. The Google tag is in it, and runs on www.bharosahospitals.info only |
+| `pnpm build:preview` | The same with all tracking off: no Google tag in the files |
 | `pnpm preview` | Shows `dist/` the way the host serves it, on http://127.0.0.1:4321 |
 | `pnpm check` | Type check and unit tests |
 | `pnpm test:browser` | Browser tests: Chrome on Android, Safari on iPhone, Chrome on a desktop. Run `pnpm build` first. The first time: `pnpm exec playwright install chromium webkit` |
 | `pnpm check:launch` | Open questions, missing facts, unconfirmed claims, wording to approve |
-| `pnpm build:live` | Live build with tracking on. Refuses to start while `check:launch` finds anything |
+| `pnpm build:live` | Like `pnpm build`, but refuses to start while `check:launch` finds anything |
 | `pnpm shots` | Screenshots of the four pages Arjun reviews, in `shots/`. Run `pnpm build` first |
 
 ## Where things are
@@ -47,21 +48,26 @@ Needs Node 22.18 or newer (not 23 or 24.0 and 24.1) and pnpm.
 
 ## Tracking
 
-Off in every preview. On only in a live build: `pnpm build:live`, or a production build on Vercel. The browser tests make their own build with tracking on and send nothing to Google.
+Set up as in "bharosa-lb-nagar-tracking-setup.pdf" of 28 Dec 2026. The Google tag runs on `www.bharosahospitals.info` only: not on a preview, not on this computer, and not on the address without www. The browser tests send nothing to Google.
 
-- **Google Ads and GA4:** conversions for a WhatsApp tap, a call tap and a valid form. Ad personalisation, Google signals and enhanced conversions are off. There is no other tracker.
+- **IDs and labels** are in `src/config/settings.ts`. Each phone number has its own call label, by its last five digits. 95050 58887 is ready, but not on the site.
+- **Counted once each:** a WhatsApp tap, a tap on our phone number and a valid form. Each sends one Google Ads conversion and one Analytics event (`whatsapp_click`, `call_click_58886`, `callback_form`). 112, the map, the menu and "Open WhatsApp again" count nothing.
+- **One line more than the PDF:** `gtag('set', …)` in `src/scripts/tracking.ts` switches ad personalisation and Google signals off for the whole page. It has to be the first call. With the PDF's code alone, Google still got a remarketing request.
+- **Off:** ad personalisation, Google signals, enhanced conversions. There is no other tracker.
 - **In the accounts, before launch:** switch off automatic enhanced conversions in Google Ads and "Enhanced measurement" in GA4, because it records link addresses. Don't import the GA4 events into Google Ads as well, or each lead counts twice.
 
 ## Going live
 
 1. Fill in and confirm everything `pnpm check:launch` lists.
 2. Get a clear yes from Arjun.
-3. Publish it on `www.bharosahospitals.info`. That host reads `public/.htaccess` (404 page and headers). It doesn't run the launch check by itself: the live version has to come from `pnpm build:live`. On Vercel instead: add the domain and set `git.deploymentEnabled.main` in `vercel.json` to `true`.
-4. After the launch: send one test lead from a Google ad address (`?gclid=test`) and one without it, and check that `BLN-WEB-G` and `BLN-WEB` arrive.
+3. Merge into `build/lb-nagar-site`. The host of `www.bharosahospitals.info` runs `pnpm build` by itself and reads `public/.htaccess` (404 page and headers). It doesn't run the launch check. On Vercel instead: add the domain and set `git.deploymentEnabled.main` in `vercel.json` to `true`.
+4. With Google's Tag Assistant on the live site: both IDs are found once, a tap on 95050 58886 and a valid form each count one conversion, and 112 counts nothing.
+5. Send one test lead from a Google ad address (`?gclid=test`) and one without it, and check that `BLN-WEB-G` and `BLN-WEB` arrive.
 
 ## Where the site differs from the design on purpose
 
-- Facts that are still missing are hidden instead of shown in brackets. Dr. Priyanka, Dr. Madhu Vamsi Ganduri and Dr. Rajkumar Garkipati have pages, but nothing links to them (`listDoctor` in the settings).
+- Facts that are still missing are hidden instead of shown in brackets. Dr. Priyanka and Dr. Madhu Vamsi Ganduri have pages, but nothing links to them (`listDoctor` in the settings).
+- The home hero shows a small card for each psychiatrist, not only for the chief psychiatrist.
 - The doctors' profiles follow the doctors' own websites instead of the Figma frame: what they treat, services, training, research.
 - Phone numbers and the email address inside sentences are links, underlined.
 - On phones, footer links are 44 px apart instead of 34, so they are easy to tap.

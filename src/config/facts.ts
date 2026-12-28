@@ -71,9 +71,9 @@ export const unconfirmed: readonly Claim[] = [
   { claim: 'Email contact@bharosahospitals.com', where: 'Footer, /visit/, privacy, terms', confirmed: false },
   // From the doctors' own websites. Their texts are in src/data/portfolios.ts.
   { claim: 'Dr. B. Nikitha Reddy: 6+ years, MD from IMH Visakhapatnam, portrait (question 11). Conditions, services, quote and training from the doctor’s own site', where: 'Home, /doctors/, profile', confirmed: false },
-  { claim: 'Dr. A. Uday Kiran: 10+ years, languages, training dates, book "Peace of Mind Formula"', where: 'Home, /doctors/, profile, About', confirmed: false },
+  { claim: 'Dr. A. Uday Kiran: Founder and Chief Psychiatrist (asked for on 28 Dec 2026), 10+ years, languages, training dates, book "Peace of Mind Formula"', where: 'Home, /doctors/, profile, About', confirmed: false },
   { claim: 'Dr. Rahul Patley: Chief Consultant Psychiatrist at all Bharosa branches, and what he treats, from his own site', where: 'Home, /doctors/, profile', confirmed: false },
-  { claim: 'Dr. Rajkumar Garkipati: still works at Bharosa LB Nagar; registration number, training, research', where: 'Profile (nothing links to it)', confirmed: false },
+  { claim: 'Dr. Rajkumar Garkipati: role "Psychiatrist", registration number, training, research', where: 'Home, /doctors/, profile', confirmed: false },
 ];
 
 export interface Approval {
@@ -114,7 +114,7 @@ export const questions: readonly Question[] = [
   { id: 1, question: 'Which WhatsApp number gets the leads: 95050 58886 or 63049 39820?', now: 'WhatsApp buttons are hidden, and the form opens WhatsApp without a contact', answered: false },
   { id: 2, question: 'Which domain?', now: 'www.bharosahospitals.info, from the review of 28 Dec 2026', answered: true },
   { id: 3, question: 'Registered address, Clinical Establishment Reg. No. and GSTIN, exactly as in the Google verification?', now: 'Hidden', answered: false },
-  { id: 4, question: 'Dr. Priyanka, Dr. Madhu Vamsi Ganduri and Dr. Rajkumar Garkipati: list them (settings.listDoctor) or delete their pages?', now: 'Three pages that nothing links to', answered: false },
+  { id: 4, question: 'Dr. Priyanka and Dr. Madhu Vamsi Ganduri: list them (settings.listDoctor) or delete their pages?', now: 'Two pages that nothing links to', answered: false },
   { id: 10, question: 'A line about ECT on /inpatient-care/?', now: 'Hidden', answered: false },
   { id: 11, question: 'Dr. B. Nikitha Reddy: years of experience, college, and is the portrait a real photo?', now: "The brief's facts and the current portrait", answered: false },
   { id: 12, question: 'NABH: "Entry Level Pre-Accredited" or "accredited"? Certificate number?', now: "The brief's wording, no number", answered: false },
@@ -127,6 +127,7 @@ export const questions: readonly Question[] = [
     now: 'Hidden (settings.showPatleyHistory), his profile shows his degrees only',
     answered: false,
   },
+  { id: 16, question: 'Dr. A. Uday Kiran is Chief Psychiatrist now. Does Dr. B. Nikitha Reddy stay "Chief Psychiatrist, LB Nagar"?', now: 'Both show the title', answered: false },
 ];
 
 export interface Chore {

@@ -1,8 +1,10 @@
 /**
- * The three things worth counting: a tap on Call, a tap on WhatsApp and a valid form.
- * This file only announces them. src/scripts/tracking.ts listens, and only a build made with TRACKING=on includes it.
+ * The things worth counting: a tap on Call, a tap on WhatsApp and a valid form.
+ * This file only announces them. src/scripts/tracking.ts listens, and only on the hospital's own address.
  */
-export type ActionKind = 'call' | 'whatsapp' | 'form';
+
+/** A call carries the last five digits of the number that was tapped: call_58886. */
+export type ActionKind = 'whatsapp' | 'form' | `call_${string}`;
 
 type Listener = (kind: ActionKind) => void;
 const heard: ActionKind[] = [];
@@ -28,7 +30,7 @@ export function onAction(listener: Listener): void {
 /** One announcement per tap on a link marked data-action="call" or "whatsapp". */
 export function watchTaps(): void {
   document.addEventListener('click', (event) => {
-    const link = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-action]') : null;
-    if (link) announce(link.dataset.action as ActionKind);
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-action]') : null;
+    if (link) announce(link.dataset.action === 'whatsapp' ? 'whatsapp' : `call_${link.href.slice(-5)}`);
   });
 }

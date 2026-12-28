@@ -1,9 +1,10 @@
 ---
-/** Hero of the home page, with the chief psychiatrist's card. */
-import { leadDoctor, profilePath, yearsOnCard } from '@/config/doctors';
+/** Hero of the home page, with a small card for each psychiatrist. */
+import { listedDoctors, profilePath } from '@/config/doctors';
 import Portrait from '@/components/ui/Portrait.astro';
 import Button from '@/components/ui/Button.astro';
 import CallButton from '@/components/ui/CallButton.astro';
+import Icon from '@/components/ui/Icon.astro';
 import CallbackForm from './CallbackForm.astro';
 import Eyebrow from './Eyebrow.astro';
 import HeroFrame from './HeroFrame.astro';
@@ -25,14 +26,22 @@ import HeroFrame from './HeroFrame.astro';
       <Button look="yellow" href="#call-back" class="max-lg:hidden">Request a call back</Button>
       <CallButton look="dark">Call 24x7</CallButton>
     </div>
-    <a href={profilePath(leadDoctor)} class="flex items-center gap-4 self-start rounded-card border border-line bg-white py-3 pr-[22px] pl-3 shadow-chip hover:border-line-strong">
-      <Portrait person={leadDoctor} sizes="88px" eager class="h-[94px] w-20 rounded-button" />
-      <span class="flex flex-col gap-px">
-        <span class="type-label">{leadDoctor.name}</span>
-        <span class="type-small text-ink-2">{leadDoctor.role.split(',')[0]}</span>
-        <span class="type-note-strong">{leadDoctor.degrees}</span>
-        <span class="type-note text-ink-2">{yearsOnCard(leadDoctor)}</span>
-      </span>
-    </a>
+    <ul class="grid gap-2.5 sm:grid-cols-2 lg:gap-3" aria-label="Our psychiatrists">
+      {
+        listedDoctors.map((doctor) => (
+          <li class="flex">
+            <a href={profilePath(doctor)} class="flex grow items-center gap-3 rounded-row border border-line bg-white p-2.5 shadow-chip hover:border-line-strong">
+              <Portrait person={doctor} sizes="64px" eager class="h-[72px] w-16 rounded-input" />
+              <span class="flex min-w-0 grow flex-col gap-px">
+                <span class="type-label">{doctor.name}</span>
+                <span class="type-note text-ink-2">{doctor.role.split(',')[0]}</span>
+                <span class="type-note-strong">{doctor.degrees}</span>
+              </span>
+              <Icon name="arrow-right" size={17} class="mr-1 text-ink-2 sm:hidden" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </HeroFrame>

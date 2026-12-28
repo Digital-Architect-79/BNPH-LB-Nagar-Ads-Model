@@ -19,18 +19,27 @@ export const settings = {
    */
   whatsapp: process.env.TEST_WHATSAPP ?? '',
 
-  /** Google tag: only in a build made with TRACKING=on. */
+  /**
+   * The Google tag, from "bharosa-lb-nagar-tracking-setup.pdf" (28 Dec 2026). It runs on the address in `siteUrl` only,
+   * so not on this computer and not on a preview. No labels of Bharosa Mind Center here, and no Google Tag Manager.
+   */
   googleAds: {
-    /** AW-… */
-    id: '',
-    /** Conversion labels, the part after the slash in "AW-123/AbC". */
-    labels: { whatsapp: '', call: '', form: '' },
+    /** The account, shared with Bharosa Mind Center. */
+    id: 'AW-18624322144',
+    /** Conversion labels, the part after the slash in "AW-123/AbC". Calls: one label for each number, by its last five digits. */
+    labels: {
+      whatsapp: 'OOSPCLKN29YdEOC04rBF',
+      form: 'MJFsCLWN29YdEOC04rBF',
+      call_58886: 'rl_PCMeQs9YdEOC04rBF',
+      /** 95050 58887 is not on the site yet. Its label is ready. */
+      call_58887: 'fOMQCMqQs9YdEOC04rBF',
+    },
   },
-  /** G-… */
-  ga4Id: '',
+  /** Google Analytics, for this site only. */
+  ga4Id: 'G-WHCMJQLGF2',
 
   /** Doctors whose place on this site is not confirmed (question 4). false: the page exists, but nothing links to it. */
-  listDoctor: { priyanka: false, madhuVamsi: false, rajkumar: false },
+  listDoctor: { priyanka: false, madhuVamsi: false, rajkumar: true },
 
   /**
    * Dr. Rahul Patley: Kannada, the publication counts, his posts, the fellowship, the course and the list of papers
