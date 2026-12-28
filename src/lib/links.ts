@@ -9,6 +9,8 @@ export const phoneShort = spaced(settings.phone.slice(-10));
 /** "+91 95050 58886" */
 export const phoneFull = withCountryCode(settings.phone);
 export const callHref = `tel:${settings.phone}`;
+/** Without a number there is no WhatsApp button anywhere, and the texts beside them don't mention it (question 1). */
+export const hasWhatsApp = Boolean(settings.whatsapp);
 
 /**
  * What makes a link a WhatsApp button: the message carries the page's code and, for a doctor, the doctor's name.

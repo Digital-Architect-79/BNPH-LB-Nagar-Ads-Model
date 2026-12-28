@@ -1,5 +1,6 @@
 ---
 import { pages } from '@/data/pages';
+import { hasWhatsApp } from '@/lib/links';
 import Page from '@/layouts/Page.astro';
 import Art from '@/components/ui/Art.astro';
 import CallButton from '@/components/ui/CallButton.astro';
@@ -13,7 +14,7 @@ import ItemTiles from '@/components/sections/ItemTiles.astro';
     <div class="wrap flex flex-col items-center gap-5 pt-9 pb-6 text-center lg:gap-[26px] lg:pt-[72px] lg:pb-10">
       <Art name="not-found" eager class="aspect-[2/1] w-full max-w-[600px] rounded-form" />
       <h1 class="type-h1-plain">This page is not here</h1>
-      <p class="type-body text-ink-2 lg:text-[19px]/[30px]">The address may have changed. Call or WhatsApp us, or pick a page below.</p>
+      <p class="type-body text-ink-2 lg:text-[19px]/[30px]">The address may have changed. Call{hasWhatsApp && ' or WhatsApp'} us, or pick a page below.</p>
       <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row lg:gap-3">
         <WhatsAppButton look="dark">Chat on WhatsApp</WhatsAppButton>
         <CallButton look="yellow">Call 24x7</CallButton>

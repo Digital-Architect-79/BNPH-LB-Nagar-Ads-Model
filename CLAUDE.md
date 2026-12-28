@@ -157,7 +157,7 @@ WhatsApp buttons type `<source code>: Enquiry from the website` and `Ref: <page 
 
 Keep the code in `sessionStorage` so it survives a move between pages. Wrap storage in try/catch. WhatsApp buttons use the same code and page ref.
 
-**Numbers live in one settings file:** Call `+91 95050 58886`. WhatsApp is **not decided** (95050 58886 or 63049 39820), so the launch check fails while it is empty.
+**Numbers live in one settings file:** Call `+91 95050 58886`. WhatsApp is **not decided** (95050 58886 or 63049 39820), so the launch check fails while it is empty. Until then every WhatsApp button is hidden and only Call shows; "Book" on a doctor's card makes a call (review of 28 Dec 2026).
 
 ## 5. Tracking
 
@@ -173,21 +173,22 @@ Build with the default. Don't launch until each has an answer. Questions 5 to 9 
 
 | # | Question | Default while building |
 |---|---|---|
-| 1 | WhatsApp number? | Empty; launch blocked |
-| 2 | Domain? The brief suggests a subdomain of bharosahospitals.com, not vercel.app | Preview only |
+| 1 | WhatsApp number? | Empty; WhatsApp buttons hidden; launch blocked |
+| 2 | Domain? **Answered** by the review of 28 Dec 2026 | `https://www.bharosahospitals.info` |
 | 3 | Registered address, Clinical Establishment Reg. No. and GSTIN, exactly as in the Google verification? | Launch blocked |
 | 4 | Dr. Priyanka and Dr. Madhu Vamsi Ganduri: the brief includes them, but the Mind Center site notes say the owner removed them on 14 Dec 2026. Dr. Rajkumar Garkipati is the reverse | All three pages built, not linked |
 | 10 | ECT line on `/inpatient-care/`? | Hidden |
 | 11 | Dr. B. Nikitha Reddy: 6+ years (brief) or 5 (her own site design)? MD from IMH Visakhapatnam or Andhra Medical College? Is there a real portrait? The site notes say the current one looks AI-made | Brief's facts |
 | 12 | NABH: "Entry Level Pre-Accredited" (brief) or "NABH-accredited" (live site)? Certificate number? | Brief's wording |
 | 13 | Is there a real video of the building? | Section hidden |
+| 14 | Plot No. 114 (this site) or 144 (the hospital's Google listing)? | 114 |
+| 15 | Dr. Rahul Patley: does he confirm Kannada, 41 articles, 35 chapters, 2 books, the NIMHANS fellowship and post, Monash Health and the RANZCP course? | Hidden; his profile shows his degrees only (`settings.showPatleyHistory`) |
 
 ### Shown without brackets, but still unconfirmed
 The "[" check won't catch these. Get a yes for each:
 - In LB Nagar since 2018
 - NABH Entry Level Pre-Accredited
 - OPD 9 AM to 9 PM and day care 10 AM to 4 PM, Monday to Saturday
-- Call back "usually within 2 hours"
 - 6+ and 10+ years of experience
 - English, Telugu and Hindi at LB Nagar
 - A team on site day and night
@@ -204,6 +205,7 @@ The brief gave questions without answers, and section names without text. These 
 
 - **Google Ads only, Arjun, 28 Dec 2026:** no `/care/alcohol/`, `/care/drugs/` and `/care/100-day-programme/`, no Meta pixel, no Meta lead codes. The build fails if they come back. The three pages are still in git, in commit `6528013`.
 - **Doctors' profiles follow the doctors' own websites, Arjun, 28 Dec 2026:** what they treat, services, training and research, in the hospital's look. They go beyond the Figma frames. Left out: addiction topics, awards, and links to the doctors' sites, because those sites have de-addiction content (rule 2).
+- **Review of 28 Dec 2026:** the line "Real photos only. No patients in any photo." is off the site, because it was a note for the builders. The time "usually within 2 hours" stays off until the front desk confirms it (`missing.callbackTime`).
 - **Removed by Arjun, 28 Dec 2026:** the betting app and gaming addiction page (`/betting-gaming-addiction/`, code BET, frames `438:18597` / `438:19434`) and everything that mentions the topic. The build fails if it comes back.
 - The title for Older adults is shortened to fit 60 characters.
 - Day care is called a step down after a stay without "at Banjara Hills", because LB Nagar has day care too.

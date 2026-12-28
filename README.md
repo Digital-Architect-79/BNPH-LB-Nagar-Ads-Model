@@ -24,7 +24,7 @@ Needs Node 22.18 or newer (not 23 or 24.0 and 24.1) and pnpm.
 
 | Change | File |
 |---|---|
-| Phone, WhatsApp number, domain, Google IDs, which doctors are listed | `src/config/settings.ts` |
+| Phone, WhatsApp number, domain, Google IDs, which doctors are listed, Dr. Patley's posts and publications | `src/config/settings.ts` |
 | Missing facts, claims to confirm, approvals, open questions | `src/config/facts.ts` |
 | Doctors and psychologists | `src/config/doctors.ts` |
 | What a doctor treats, services, training, research | `src/data/portfolios.ts` |
@@ -33,6 +33,8 @@ Needs Node 22.18 or newer (not 23 or 24.0 and 24.1) and pnpm.
 | Text of a page | `src/pages/` |
 | Wording rules | `scripts/wording-rules.mjs` |
 | Colours, type, spacing | `src/styles/global.css` |
+
+**Without a WhatsApp number** every WhatsApp button stays off the site and only Call shows. They come back as soon as the number is in `settings.ts`.
 
 **A missing fact is an empty text (`''`).** Its line stays off the page and shows up in `pnpm check:launch`. Never write a placeholder in [brackets]: the build stops on it.
 
@@ -54,7 +56,7 @@ Off in every preview. On only in a live build: `pnpm build:live`, or a productio
 
 1. Fill in and confirm everything `pnpm check:launch` lists.
 2. Get a clear yes from Arjun.
-3. Add the domain in Vercel, and set `git.deploymentEnabled.main` in `vercel.json` to `true`.
+3. Publish it on `www.bharosahospitals.info`. That host reads `public/.htaccess` (404 page and headers). It doesn't run the launch check by itself: the live version has to come from `pnpm build:live`. On Vercel instead: add the domain and set `git.deploymentEnabled.main` in `vercel.json` to `true`.
 4. After the launch: send one test lead from a Google ad address (`?gclid=test`) and one without it, and check that `BLN-WEB-G` and `BLN-WEB` arrive.
 
 ## Where the site differs from the design on purpose

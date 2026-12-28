@@ -1,8 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/** The site as previews have it, and a second build with tracking on (made by tests/browser/setup.ts). */
+/** The site as previews have it, and a second build with tracking and a WhatsApp number (made by tests/browser/setup.ts). */
 const site = 'http://127.0.0.1:4390';
 export const trackedSite = 'http://127.0.0.1:4391';
+export const testNumber = '919999999999';
 
 const phones = /\.phone\.spec\.ts$/;
 const everywhere = /\.all\.spec\.ts$/;

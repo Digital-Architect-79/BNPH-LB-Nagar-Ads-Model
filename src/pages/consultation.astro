@@ -1,4 +1,5 @@
 ---
+import { callbackTime } from '@/config/facts';
 import { trust } from '@/data/trust';
 import Page from '@/layouts/Page.astro';
 import Hero from '@/components/hero/Hero.astro';
@@ -16,7 +17,7 @@ import YourVisit from '@/components/sections/YourVisit.astro';
   <Hero
     eyebrow="Outpatient consultation"
     title="Book a consultation with a psychiatrist in LB Nagar"
-    lead="OPD Monday to Saturday, 9 AM to 9 PM. Request a call back and the front desk calls you, usually within 2 hours."
+    lead={`OPD Monday to Saturday, 9 AM to 9 PM. Request a call back and the front desk calls you${callbackTime}.`}
   />
   <TrustStrip
     items={[

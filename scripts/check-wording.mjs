@@ -39,6 +39,8 @@ export function readFileText(name, content) {
     return { spoken: [text, ...labels].join('\n'), hidden: [...comments, ...words].join('\n') };
   }
   if (/\.(?:txt|xml|json|webmanifest)$/.test(name)) return { spoken: content, hidden: '' };
+  // Settings for the web server. Visitors never see them.
+  if (name === '.htaccess') return { spoken: '', hidden: content };
   // Licence notices of the libraries we use have to stay in the files. They are not our wording.
   if (/\.(?:css|js|mjs|map)$/.test(name)) {
     const code = content.replace(/\/\*![\s\S]*?\*\//g, '');
@@ -89,7 +91,7 @@ async function main() {
 
   const problems = [];
   for (const file of files) {
-    const readable = /\.(?:html|svg|txt|xml|json|webmanifest|css|js|mjs|map)$/.test(file);
+    const readable = file === '.htaccess' || /\.(?:html|svg|txt|xml|json|webmanifest|css|js|mjs|map)$/.test(file);
     if (!readable && !/\.(?:png|jpe?g|webp|avif|woff2)$/.test(file)) problems.push({ file, rule: 'a kind of file this check can’t read', hit: file });
     problems.push(...checkFile(file, readable ? await readFile(join(dist, file), 'utf8') : ''));
   }

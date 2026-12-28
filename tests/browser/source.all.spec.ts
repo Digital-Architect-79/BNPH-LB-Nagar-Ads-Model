@@ -2,12 +2,16 @@
 import type { Page } from '@playwright/test';
 import { listedDoctors } from '../../src/config/doctors.ts';
 import { allPages } from '../../src/data/pages.ts';
-import { expect, test, typedText } from './support.ts';
+import { expect, test, testNumber, trackedSite, typedText } from './support.ts';
+
+// The copy with a WhatsApp number: without one there are no WhatsApp buttons.
+test.use({ baseURL: trackedSite });
 
 /** Every message the page's WhatsApp buttons type, without doubles. */
 const codes = async (page: Page) => {
   const links = await page.locator('a[data-action="whatsapp"]').evaluateAll((all) => all.map((link) => (link as HTMLAnchorElement).href));
   expect(links.length).toBeGreaterThan(0);
+  for (const link of links) expect(new URL(link).pathname).toBe(`/${testNumber}`);
   return [...new Set(links.map(typedText))].sort();
 };
 const text = (source: string, ref: string, doctors: readonly (string | undefined)[] = [undefined]) =>

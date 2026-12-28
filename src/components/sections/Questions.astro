@@ -1,6 +1,7 @@
 ---
 /** Questions and answers. The first one starts open. */
 import { faqs } from '@/data/faqs';
+import { hasWhatsApp } from '@/lib/links';
 import type { Tone } from '@/components/ui/Section.astro';
 import Art from '@/components/ui/Art.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -12,7 +13,7 @@ interface Props {
   tone?: Tone;
   lead?: string;
 }
-const { of, tone = 'white', lead = 'Still unsure? Call or WhatsApp us.' } = Astro.props;
+const { of, tone = 'white', lead = `Still unsure? Call${hasWhatsApp ? ' or WhatsApp' : ''} us.` } = Astro.props;
 ---
 
 <Split {tone} eyebrow="Questions" title="Questions families ask" {lead}>

@@ -10,6 +10,7 @@ import { root } from './files.mjs';
 
 const live = process.argv.includes('--live') || Boolean(process.env.VERCEL) && !['preview', 'development'].includes(process.env.VERCEL_ENV ?? '');
 const env = { ...process.env, TRACKING: live ? 'on' : 'off' };
+if (live) delete env.TEST_WHATSAPP;
 
 const run = (...args) => {
   const { status } = spawnSync(process.execPath, args, { cwd: root, env, stdio: 'inherit' });

@@ -1,7 +1,8 @@
 ---
+/** Leaves itself out while there is no WhatsApp number. */
 import type { ComponentProps } from 'astro/types';
 import { pageAt } from '@/data/pages';
-import { whatsappLink } from '@/lib/links';
+import { hasWhatsApp, whatsappLink } from '@/lib/links';
 import Button from './Button.astro';
 
 interface Props extends Omit<ComponentProps<typeof Button>, 'href' | 'icon'> {
@@ -11,4 +12,4 @@ interface Props extends Omit<ComponentProps<typeof Button>, 'href' | 'icon'> {
 const { doctor, ...rest } = Astro.props;
 ---
 
-<Button {...whatsappLink(pageAt(Astro.url.pathname), doctor)} icon="chat" {...rest}><slot /><span class="sr-only"> (opens in a new tab)</span></Button>
+{hasWhatsApp && <Button {...whatsappLink(pageAt(Astro.url.pathname), doctor)} icon="chat" {...rest}><slot /><span class="sr-only"> (opens in a new tab)</span></Button>}

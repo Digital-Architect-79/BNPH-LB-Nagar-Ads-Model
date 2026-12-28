@@ -1,10 +1,13 @@
 ---
 /**
  * Card of a doctor or a psychologist. Desktop: portrait on top. Phones: a small portrait beside the name.
- * Doctors also get their registration number, a WhatsApp button and a link to their profile.
+ * Doctors also get their registration number, a link to their profile and a Book button: WhatsApp, or a call while there
+ * is no WhatsApp number.
  */
 import { profilePath, registrationLine, yearsOnCard, type Doctor, type Psychologist } from '@/config/doctors';
+import { hasWhatsApp } from '@/lib/links';
 import Button from '@/components/ui/Button.astro';
+import CallButton from '@/components/ui/CallButton.astro';
 import Portrait from '@/components/ui/Portrait.astro';
 import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
 
@@ -50,9 +53,15 @@ const wide = !person.photo;
   {
     doctor && (
       <div class="col-span-2 flex gap-2.5 pt-2.5 max-lg:*:flex-1 lg:col-span-1 lg:mt-auto lg:px-[22px] lg:pt-3.5">
-        <WhatsAppButton look="dark" small doctor={doctor.name}>
-          Book<span class="sr-only"> with {doctor.name} on WhatsApp</span>
-        </WhatsAppButton>
+        {hasWhatsApp ? (
+          <WhatsAppButton look="dark" small doctor={doctor.name}>
+            Book<span class="sr-only"> with {doctor.name} on WhatsApp</span>
+          </WhatsAppButton>
+        ) : (
+          <CallButton look="dark" small>
+            Book<span class="sr-only"> with {doctor.name} by phone</span>
+          </CallButton>
+        )}
         <Button look="outline-soft" small iconAfter="arrow-right" href={profilePath(doctor)}>
           Profile<span class="sr-only"> of {doctor.name}</span>
         </Button>

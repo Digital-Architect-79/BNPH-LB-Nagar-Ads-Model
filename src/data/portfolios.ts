@@ -3,6 +3,7 @@
  * the parts this site may not show: awards, talks on addiction, and treatments the hospital has not confirmed here.
  * Everything in this file is on the lists in src/config/facts.ts until the doctor says yes.
  */
+import { settings } from '../config/settings.ts';
 import type { ArtName } from './art.ts';
 import type { TrustItem } from './trust.ts';
 
@@ -30,6 +31,43 @@ const mood = 'Low mood, loss of interest and energy lasting weeks.';
 const highsAndLows = 'Highs and lows in mood, and care to help prevent relapse.';
 const psychosis = 'Hearing voices, unusual beliefs and long-term recovery.';
 const worry = 'Constant worry, panic attacks and physical anxiety.';
+
+/**
+ * Dr. Patley's posts, courses and publications (question 15). They come from his own website, whose notes name his CV of
+ * 2026 as the source of the counts. They stay off the page until he confirms them: settings.showPatleyHistory.
+ */
+const patleyHistory: Pick<Portfolio, 'intro' | 'figures' | 'about' | 'journey' | 'research'> = {
+  intro: 'Dr. Patley trained in psychiatry at NIMHANS, Bengaluru, and has worked in India and Australia. He sees adults, children and older adults.',
+  figures: [
+    { figure: '41', label: 'Research articles in journals' },
+    { figure: '35', label: 'Chapters in books and manuals' },
+    { figure: '2', label: 'Books edited for doctors and counsellors' },
+  ],
+  about: {
+    title: 'Training at NIMHANS, work in India and Australia',
+    text: 'After his MBBS in Hyderabad, Dr. Rahul Patley completed his MD in Psychiatry and a post-doctoral fellowship at NIMHANS, Bengaluru. He has worked as a psychiatrist with Monash Health in Melbourne and as Assistant Professor of Psychiatry at NIMHANS.',
+  },
+  journey: [
+    { when: 'MBBS', title: 'Osmania Medical College', text: 'Hyderabad' },
+    { when: 'MD', title: 'MD (Psychiatry), NIMHANS', text: 'National Institute of Mental Health and Neurosciences, Bengaluru' },
+    { when: 'Fellowship', title: 'Post-doctoral Fellowship, Community Mental Health', text: 'NIMHANS, Bengaluru' },
+    { when: 'Australia', title: 'Psychiatrist, Mental Health Unit', text: 'Monash Health, Melbourne' },
+    { when: 'Faculty', title: 'Assistant Professor of Psychiatry', text: 'NIMHANS, Bengaluru' },
+    { when: 'Course', title: 'Leadership Management Course for Psychiatrists', text: 'Royal Australian and New Zealand College of Psychiatrists' },
+    { when: 'Now', title: 'Chief Consultant Psychiatrist', text: 'All Bharosa branches' },
+  ],
+  research: {
+    title: 'Books and selected papers',
+    text: 'Community psychiatry and care at a distance, published with colleagues at NIMHANS.',
+    list: [
+      { kind: 'book', title: 'Primary Care Psychiatry: A Clinician’s Companion', text: 'Editor. NIMHANS Publication No. 257, 2024' },
+      { kind: 'book', title: 'Handbook for Lay Counsellors', text: 'Editor. NIMHANS Publication No. 243, 2023' },
+      { kind: 'paper', title: 'Technology-driven innovative model for integrating mental healthcare into primary care: example from Chhattisgarh', text: 'Psychiatry Research, 2025' },
+      { kind: 'paper', title: 'Nationally representative epidemiological study of social anxiety disorder from India', text: 'Indian Journal of Psychiatry, 2023' },
+      { kind: 'paper', title: 'Telephonic follow-up during COVID-19 to maintain continuity of care for persons with psychiatric disorders', text: 'Asian Journal of Psychiatry, 2021' },
+    ],
+  },
+};
 
 export const portfolios: Record<string, Portfolio> = {
   'dr-b-nikitha-reddy': {
@@ -104,12 +142,8 @@ export const portfolios: Record<string, Portfolio> = {
     ],
   },
   'dr-rahul-patley': {
-    intro: 'Dr. Patley trained in psychiatry at NIMHANS, Bengaluru, and has worked in India and Australia. He sees adults, children and older adults.',
-    figures: [
-      { figure: '41', label: 'Research articles in journals' },
-      { figure: '35', label: 'Chapters in books and manuals' },
-      { figure: '2', label: 'Books edited for doctors and counsellors' },
-    ],
+    intro: 'Dr. Patley trained in psychiatry at NIMHANS, Bengaluru. He sees adults, children and older adults.',
+    figures: [{ figure: 'MD', label: 'Psychiatry, NIMHANS' }, { figure: 'MBBS', label: 'Osmania Medical College' }, emergency],
     treats: {
       lead: 'Psychiatric care for adults, children and older adults.',
       items: [
@@ -128,29 +162,15 @@ export const portfolios: Record<string, Portfolio> = {
       list: ['Adult psychiatry', 'Child and adolescent psychiatry', 'Older adults and memory', 'Psychiatric emergencies', 'Mental health care alongside a physical illness'],
     },
     about: {
-      title: 'Training at NIMHANS, work in India and Australia',
-      text: 'After his MBBS in Hyderabad, Dr. Rahul Patley completed his MD in Psychiatry and a post-doctoral fellowship at NIMHANS, Bengaluru. He has worked as a psychiatrist with Monash Health in Melbourne and as Assistant Professor of Psychiatry at NIMHANS.',
+      title: 'Trained at Osmania and NIMHANS',
+      text: 'Dr. Rahul Patley completed his MBBS at Osmania Medical College, Hyderabad, and his MD in Psychiatry at NIMHANS, Bengaluru.',
     },
     journey: [
       { when: 'MBBS', title: 'Osmania Medical College', text: 'Hyderabad' },
       { when: 'MD', title: 'MD (Psychiatry), NIMHANS', text: 'National Institute of Mental Health and Neurosciences, Bengaluru' },
-      { when: 'Fellowship', title: 'Post-doctoral Fellowship, Community Mental Health', text: 'NIMHANS, Bengaluru' },
-      { when: 'Australia', title: 'Psychiatrist, Mental Health Unit', text: 'Monash Health, Melbourne' },
-      { when: 'Faculty', title: 'Assistant Professor of Psychiatry', text: 'NIMHANS, Bengaluru' },
-      { when: 'Course', title: 'Leadership Management Course for Psychiatrists', text: 'Royal Australian and New Zealand College of Psychiatrists' },
       { when: 'Now', title: 'Chief Consultant Psychiatrist', text: 'All Bharosa branches' },
     ],
-    research: {
-      title: 'Books and selected papers',
-      text: 'Community psychiatry and care at a distance, published with colleagues at NIMHANS.',
-      list: [
-        { kind: 'book', title: 'Primary Care Psychiatry: A Clinician’s Companion', text: 'Editor. NIMHANS Publication No. 257, 2024' },
-        { kind: 'book', title: 'Handbook for Lay Counsellors', text: 'Editor. NIMHANS Publication No. 243, 2023' },
-        { kind: 'paper', title: 'Technology-driven innovative model for integrating mental healthcare into primary care: example from Chhattisgarh', text: 'Psychiatry Research, 2025' },
-        { kind: 'paper', title: 'Nationally representative epidemiological study of social anxiety disorder from India', text: 'Indian Journal of Psychiatry, 2023' },
-        { kind: 'paper', title: 'Telephonic follow-up during COVID-19 to maintain continuity of care for persons with psychiatric disorders', text: 'Asian Journal of Psychiatry, 2021' },
-      ],
-    },
+    ...(settings.showPatleyHistory ? patleyHistory : {}),
   },
   'dr-rajkumar-garkipati': {
     intro: 'Dr. Rajkumar sees adults for depression, anxiety, OCD, bipolar disorder and schizophrenia.',

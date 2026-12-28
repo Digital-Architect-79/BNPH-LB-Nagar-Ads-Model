@@ -4,6 +4,7 @@
  * Nothing is sent to or stored on this site. The fields have no `name`, so their content can never end up in an address.
  */
 import { pages, pageAt } from '@/data/pages';
+import { callbackTime } from '@/config/facts';
 import { settings } from '@/config/settings';
 import { phoneFull } from '@/lib/links';
 import { DEFAULT_SOURCE, enquiryMessage } from '@/lib/lead';
@@ -113,7 +114,7 @@ const error = 'type-note mt-1.5 text-yellow';
   <div class="flex flex-col gap-[18px]" data-callback-sent hidden>
     <h2 class="type-panel outline-none" tabindex="-1">Almost done: tap Send in WhatsApp</h2>
     <p class="type-small text-on-dark">
-      WhatsApp has opened with your request already typed. Once you send it, the front desk calls you back, usually within 2 hours.
+      WhatsApp has opened with your request already typed. Once you send it, the front desk calls you back{callbackTime}.
     </p>
     <Button look="yellow" icon="chat" class="w-full" data-callback-reopen>Open WhatsApp again</Button>
     <p class="type-note text-on-dark">Did not open? Call <Linked text={`${phoneFull}.`} /></p>

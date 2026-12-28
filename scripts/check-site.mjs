@@ -110,7 +110,7 @@ for (const info of allPages) {
     if (/^https:/.test(href ?? '') && !/\bnoopener\b/.test(attrs.rel ?? '')) fail(at, `${href} needs rel="noopener"`);
   }
   if (!all('a').some(({ attrs }) => attrs.href === `tel:${settings.phone}` && attrs['data-action'] === 'call')) fail(at, 'has no call button');
-  if (!all('a').some(({ attrs }) => attrs['data-action'] === 'whatsapp')) fail(at, 'has no WhatsApp button');
+  if (all('a').some(({ attrs }) => attrs['data-action'] === 'whatsapp') !== Boolean(settings.whatsapp)) fail(at, settings.whatsapp ? 'has no WhatsApp button' : 'has a WhatsApp button, but there is no number yet');
   for (const { attrs } of all('a')) {
     const kind = attrs.href === `tel:${settings.phone}` ? 'call' : attrs.href?.startsWith('https://wa.me/') ? 'whatsapp' : undefined;
     if (attrs['data-action'] !== kind) fail(at, `${attrs.href} is counted as "${attrs['data-action']}" but should be "${kind}"`);

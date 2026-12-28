@@ -5,7 +5,7 @@ import { hospital, missing } from '@/config/facts';
 import { footerLinks } from '@/data/nav';
 import { pageAt } from '@/data/pages';
 import type { IconName } from '@/data/icons';
-import { callHref, mapsHref, phoneFull, whatsappLink } from '@/lib/links';
+import { callHref, hasWhatsApp, mapsHref, phoneFull, whatsappLink } from '@/lib/links';
 import Icon from '@/components/ui/Icon.astro';
 
 const page = pageAt(Astro.url.pathname);
@@ -18,7 +18,7 @@ interface Row {
 const visit: Row[] = [
   { icon: 'map-pin', text: hospital.address, link: { href: mapsHref, target: '_blank', rel: 'noopener' } },
   { icon: 'phone', text: phoneFull, link: { href: callHref, 'data-action': 'call' } },
-  { icon: 'whatsapp', text: 'WhatsApp', link: whatsappLink(page) },
+  ...(hasWhatsApp ? [{ icon: 'whatsapp' as const, text: 'WhatsApp', link: whatsappLink(page) }] : []),
   { icon: 'mail', text: hospital.email, link: { href: `mailto:${hospital.email}` } },
 ];
 const hours: Row[] = [

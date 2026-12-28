@@ -72,7 +72,7 @@ export const psychiatrists = [
     degrees: 'MBBS, MD (Psychiatry)',
     registration: '',
     years: '',
-    languages: 'English, Hindi, Telugu and Kannada',
+    languages: settings.showPatleyHistory ? 'English, Hindi, Telugu and Kannada' : 'English, Hindi and Telugu',
     opdDays: '',
     photo: 'dr-rahul-patley',
     listed: true,

@@ -2,6 +2,8 @@
 /** Home only: insurance, and the hospital's recognition. The recognition may not appear on any other page. */
 import { missing } from '@/config/facts';
 import type { IconName } from '@/data/icons';
+import { hasWhatsApp } from '@/lib/links';
+import CallButton from '@/components/ui/CallButton.astro';
 import Icon from '@/components/ui/Icon.astro';
 import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
 
@@ -26,6 +28,7 @@ const tile = 'flex size-[46px] shrink-0 items-center justify-center rounded-inpu
         <p class="type-body text-ink-2">Our front desk checks what your policy covers before admission.</p>
       </div>
       <WhatsAppButton look="dark" class="max-sm:w-full">Ask on WhatsApp</WhatsAppButton>
+      {!hasWhatsApp && <CallButton look="dark" class="max-sm:w-full">Call and ask</CallButton>}
     </section>
     <section class={`${card} flex flex-col gap-[22px]`} aria-labelledby="recognition">
       <h2 id="recognition" class="type-h3-large">Recognition</h2>

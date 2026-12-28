@@ -6,7 +6,7 @@
 import { hospital } from '@/config/facts';
 import type { IconName } from '@/data/icons';
 import { pageAt, pages } from '@/data/pages';
-import { mapsEmbed, mapsHref, phoneFull } from '@/lib/links';
+import { hasWhatsApp, mapsEmbed, mapsHref, phoneFull } from '@/lib/links';
 import CallButton from '@/components/ui/CallButton.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Linked from '@/components/ui/Linked.astro';
@@ -19,7 +19,7 @@ const loadsMap = page === pages.visit;
 const lead =
   page === pages.emergency
     ? 'Come any time, or call us on the way. The psychiatric emergency is open 24x7.'
-    : 'Request a call back, WhatsApp or call. You can also walk in to the OPD.';
+    : `Request a call back${hasWhatsApp ? ', WhatsApp' : ''} or call. You can also walk in to the OPD.`;
 const rows: { icon: IconName; text: string }[] = [
   { icon: 'map-pin', text: hospital.address },
   { icon: 'clock', text: 'OPD: Monday to Saturday, 9 AM to 9 PM' },

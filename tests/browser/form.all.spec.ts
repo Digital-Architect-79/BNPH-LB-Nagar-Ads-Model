@@ -1,5 +1,6 @@
 /** The call-back form (CLAUDE.md, section 4). */
-import { afterSending, expect, form, test, typedText } from './support.ts';
+import { settings } from '../../src/config/settings.ts';
+import { afterSending, expect, form, test, testNumber, trackedSite, typedText } from './support.ts';
 
 const message = (source: string, ref: string, name = 'Ravi Kumar', mobile = '98765 43210') =>
   `${source}: Call-back request from the website\nName: ${name}\nMobile: ${mobile}\nPlease call me back.\nRef: ${ref}`;
@@ -15,6 +16,26 @@ test('a valid request opens WhatsApp with the right text', async ({ page }) => {
   await expect(f.sent).toBeVisible();
   await expect(f.sent).toBeFocused();
   await expect(f.submit).toBeHidden();
+});
+
+test('with a WhatsApp number, the request goes to it', async ({ page }) => {
+  await page.goto(`${trackedSite}/visit/`);
+  const f = form(page);
+  await f.fill();
+  const popup = page.waitForEvent('popup');
+  await f.submit.click();
+  const url = (await popup).url();
+  expect(new URL(url).pathname).toBe(`/${testNumber}`);
+  expect(typedText(url)).toBe(message('BLN-WEB', 'VIS'));
+});
+
+test('without a WhatsApp number, calling is the only button', async ({ page }) => {
+  test.skip(Boolean(settings.whatsapp), 'There is a number.');
+  for (const path of ['/', '/doctors/', '/emergency/', '/404']) {
+    await page.goto(path);
+    expect(await page.locator('a[href*="wa.me"], a[data-action="whatsapp"]').count(), path).toBe(0);
+    expect(await page.locator('main a[data-action="call"]').count(), path).toBeGreaterThan(0);
+  }
 });
 
 test('with pop-ups blocked, WhatsApp opens in the same tab', async ({ page }) => {

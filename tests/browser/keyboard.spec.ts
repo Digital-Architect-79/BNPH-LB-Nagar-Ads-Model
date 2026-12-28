@@ -109,12 +109,15 @@ test('an unknown address shows our own 404 page', async ({ page, messages }) => 
   expect(messages.splice(0)).toHaveLength(4);
 });
 
-test('no page loads anything from another site', async ({ page, outside }) => {
-  for (const path of addresses) {
-    await page.goto(path);
-    await page.evaluate(() => document.querySelectorAll('img').forEach((image) => (image.loading = 'eager')));
-    await page.waitForLoadState('networkidle');
-    expect(outside.map((request) => request.url()), path).toEqual([]);
-    expect(await page.evaluate(() => [...document.images].filter((image) => !image.naturalWidth).map((image) => image.src)), path).toEqual([]);
-  }
-});
+// In three parts that run side by side, because each page has to fall quiet first.
+for (const part of [0, 1, 2]) {
+  test(`no page loads anything from another site, part ${part + 1} of 3`, async ({ page, outside }) => {
+    for (const path of addresses.filter((_, index) => index % 3 === part)) {
+      await page.goto(path);
+      await page.evaluate(() => document.querySelectorAll('img').forEach((image) => (image.loading = 'eager')));
+      await page.waitForLoadState('networkidle');
+      expect(outside.map((request) => request.url()), path).toEqual([]);
+      expect(await page.evaluate(() => [...document.images].filter((image) => !image.naturalWidth).map((image) => image.src)), path).toEqual([]);
+    }
+  });
+}

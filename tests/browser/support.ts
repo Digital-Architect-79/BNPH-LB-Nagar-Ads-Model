@@ -2,7 +2,7 @@ import { test as base, expect, type Page, type Request } from '@playwright/test'
 import { allPages } from '../../src/data/pages.ts';
 
 export { expect };
-export { trackedSite } from '../../playwright.config.ts';
+export { testNumber, trackedSite } from '../../playwright.config.ts';
 
 export const addresses = allPages.map((page) => page.path);
 

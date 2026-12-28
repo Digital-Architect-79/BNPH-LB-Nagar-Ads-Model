@@ -1,0 +1,24 @@
+# Server rules for the host of www.bharosahospitals.info. The build copies this file into dist/.
+# The preview host has its own copy of these headers: change both.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+AddType image/avif .avif
+AddType font/woff2 .woff2
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin"
+Header always set X-Frame-Options "DENY"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+# Pages are always checked for a newer version. Files in /assets/ carry a code in their name, so they can be kept for a year.
+<FilesMatch "\.html$">
+Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>
+<FilesMatch "\.(css|js|woff2|avif|webp|jpe?g)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>

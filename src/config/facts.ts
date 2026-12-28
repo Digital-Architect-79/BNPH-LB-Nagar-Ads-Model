@@ -30,6 +30,8 @@ export const missing = {
   childAges: '',
   /** Length of a first visit on /psychiatry-services/. The design suggests "About 45 minutes". */
   firstVisitLength: '',
+  /** How soon the front desk calls back, on /consultation/ and after the form. The brief suggests "usually within 2 hours". */
+  callbackTime: '',
   /** Parking and family visiting hours on /visit/. */
   parking: '',
   visitingHours: '',
@@ -41,9 +43,13 @@ export const optional: readonly (keyof typeof missing)[] = [
   'timesAwardName',
   'childAges',
   'firstVisitLength',
+  'callbackTime',
   'parking',
   'visitingHours',
 ];
+
+/** ", usually within 2 hours" at the end of a sentence, or nothing. */
+export const callbackTime = missing.callbackTime && `, ${missing.callbackTime}`;
 
 export interface Claim {
   /** What the site says. */
@@ -59,7 +65,6 @@ export const unconfirmed: readonly Claim[] = [
   { claim: 'Times of India health award 2026', where: 'Home', confirmed: false },
   { claim: 'OPD 9 AM to 9 PM, Monday to Saturday', where: 'Every page', confirmed: false },
   { claim: 'Day care 10 AM to 4 PM, Monday to Saturday, at LB Nagar (the brief also speaks of day care at Banjara Hills)', where: 'Every page', confirmed: false },
-  { claim: 'Call back "usually within 2 hours"', where: 'Form, /consultation/', confirmed: false },
   { claim: 'English, Telugu and Hindi at LB Nagar', where: 'Most pages', confirmed: false },
   { claim: 'A team on site day and night', where: 'Home, /psychiatry-services/, /emergency/', confirmed: false },
   { claim: 'Which therapies run at LB Nagar', where: '/counselling/, /child-and-teen/, /day-care/', confirmed: false },
@@ -67,7 +72,7 @@ export const unconfirmed: readonly Claim[] = [
   // From the doctors' own websites. Their texts are in src/data/portfolios.ts.
   { claim: 'Dr. B. Nikitha Reddy: 6+ years, MD from IMH Visakhapatnam, portrait (question 11). Conditions, services, quote and training from the doctor’s own site', where: 'Home, /doctors/, profile', confirmed: false },
   { claim: 'Dr. A. Uday Kiran: 10+ years, languages, training dates, book "Peace of Mind Formula"', where: 'Home, /doctors/, profile, About', confirmed: false },
-  { claim: 'Dr. Rahul Patley: 41 articles, 35 chapters, 2 books, posts at NIMHANS and Monash Health', where: 'Profile', confirmed: false },
+  { claim: 'Dr. Rahul Patley: Chief Consultant Psychiatrist at all Bharosa branches, and what he treats, from his own site', where: 'Home, /doctors/, profile', confirmed: false },
   { claim: 'Dr. Rajkumar Garkipati: still works at Bharosa LB Nagar; registration number, training, research', where: 'Profile (nothing links to it)', confirmed: false },
 ];
 
@@ -106,14 +111,22 @@ export interface Question {
 }
 
 export const questions: readonly Question[] = [
-  { id: 1, question: 'Which WhatsApp number gets the leads: 95050 58886 or 63049 39820?', now: 'WhatsApp opens without a contact', answered: false },
-  { id: 2, question: 'Which domain?', now: 'Preview address only', answered: false },
+  { id: 1, question: 'Which WhatsApp number gets the leads: 95050 58886 or 63049 39820?', now: 'WhatsApp buttons are hidden, and the form opens WhatsApp without a contact', answered: false },
+  { id: 2, question: 'Which domain?', now: 'www.bharosahospitals.info, from the review of 28 Dec 2026', answered: true },
   { id: 3, question: 'Registered address, Clinical Establishment Reg. No. and GSTIN, exactly as in the Google verification?', now: 'Hidden', answered: false },
   { id: 4, question: 'Dr. Priyanka, Dr. Madhu Vamsi Ganduri and Dr. Rajkumar Garkipati: list them (settings.listDoctor) or delete their pages?', now: 'Three pages that nothing links to', answered: false },
   { id: 10, question: 'A line about ECT on /inpatient-care/?', now: 'Hidden', answered: false },
   { id: 11, question: 'Dr. B. Nikitha Reddy: years of experience, college, and is the portrait a real photo?', now: "The brief's facts and the current portrait", answered: false },
   { id: 12, question: 'NABH: "Entry Level Pre-Accredited" or "accredited"? Certificate number?', now: "The brief's wording, no number", answered: false },
   { id: 13, question: 'Is there a real video of the building?', now: 'Section hidden', answered: false },
+  { id: 14, question: 'Plot No. 114, as on this site, or 144, as on the hospital’s Google listing?', now: 'Plot No. 114', answered: false },
+  {
+    id: 15,
+    question:
+      'Dr. Rahul Patley: does he confirm Kannada, 41 articles, 35 chapters, 2 books, the NIMHANS fellowship and post, Monash Health and the RANZCP course?',
+    now: 'Hidden (settings.showPatleyHistory), his profile shows his degrees only',
+    answered: false,
+  },
 ];
 
 export interface Chore {
