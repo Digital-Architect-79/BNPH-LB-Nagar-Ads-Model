@@ -17,8 +17,8 @@ const rows = (heading) => {
 
 test('addresses, codes, hero photos and titles match the page table', () => {
   const table = rows('### Pages');
-  assert.equal(table.length, 24);
-  assert.equal(allPages.length, 24);
+  assert.equal(table.length, 23);
+  assert.equal(allPages.length, 23);
   for (const [address, code, , photo, title] of table) {
     const care = address.startsWith('**Meta only**');
     const path = address === '404' ? '/404' : address.replace('**Meta only** ', '');
@@ -40,7 +40,7 @@ test('descriptions match the description table', () => {
       }
     } else assert.equal(pageAt(path).description, description, path);
   }
-  assert.equal(table.length, 19);
+  assert.equal(table.length, 18);
 });
 
 test('each /care/ page has its own source code, and no other page has one', () => {

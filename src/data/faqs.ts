@@ -114,22 +114,6 @@ export const faqs = {
     night,
     languages,
   ],
-  betting: [
-    {
-      q: 'Is this really an illness?',
-      a: 'Gambling disorder and gaming disorder are recognised by the World Health Organization as health conditions.',
-    },
-    {
-      q: 'What if the person refuses to come?',
-      a: 'Call us. The team can talk through how to start the conversation.',
-    },
-    {
-      q: 'Do you help with debts?',
-      a: 'We do not give loans or financial advice. Family sessions cover handling money and stress together during treatment.',
-    },
-    referral,
-    languages,
-  ],
   doctors: [
     {
       q: 'Which doctor will I see?',

@@ -10,7 +10,6 @@ export const services = [
   { label: 'Day care', href: pages.dayCare.path },
   { label: 'Children and teenagers', href: pages.child.path },
   { label: 'Older adults and memory', href: pages.older.path },
-  { label: 'Betting app and gaming addiction', href: pages.betting.path },
 ] as const;
 
 export const topLinks = [

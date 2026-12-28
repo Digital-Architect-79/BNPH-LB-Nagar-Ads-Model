@@ -95,14 +95,6 @@ export const pages = {
     description:
       'Help for memory problems, low mood, sleep and confusion in older family members. OPD Monday to Saturday in Karmanghat, LB Nagar.',
   }),
-  betting: page({
-    path: '/betting-gaming-addiction/',
-    code: 'BET',
-    photo: 'consultation-room',
-    title: 'Betting App and Gaming Addiction Help, Hyderabad | Bharosa',
-    description:
-      'When betting apps or games take over money, sleep or family life, talk to a psychiatrist and a counsellor in LB Nagar.',
-  }),
   doctors: page({
     path: '/doctors/',
     code: 'DOC',

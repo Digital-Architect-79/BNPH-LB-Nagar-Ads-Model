@@ -59,6 +59,8 @@ export const everywhere = [
   { rule: '"Dr." before a psychologist', pattern: words('(?:dr\\.?|doctor)(?: |-)*(?:ballepu|yamini|rapulu|gayathri|prathima)') },
   { rule: 'agency, vendor or developer names', pattern: words('digital-? ?architects?|digitalarchitect\\p{L}*|(?:designed|developed|powered|built|made|created) (?:by|with)|website by|vercel|netlify|astro|figma|tailwind(?:css)?|react|next\\.?js|wordpress') },
   { rule: 'vendor name Wanexa', pattern: words('wanexa'), allow: ['/privacy/'] },
+  // Arjun took this subject off the site on 28 Dec 2026.
+  { rule: 'betting and gaming', pattern: words('betting|gambl\\p{L}*|gaming') },
   { rule: 'missing fact in [brackets]', where: 'text', pattern: /\[[^\]]*\]?|\](?!\S)/gu },
   { rule: 'placeholder text', where: 'text', pattern: words('to confirm|tbd|tbc|to be confirmed|lorem ipsum|real photo needed|coming soon|undefined|null|NaN') },
 ];
@@ -67,7 +69,7 @@ export const everywhere = [
 export const outsideCare = [
   { rule: 'alcohol', pattern: words('alcohol\\p{L}*|liquor|drinking|drunk\\p{L}*|sobriety|sober') },
   { rule: 'drugs', pattern: words('drugs?|narcotics?|opioids?|opiates?|cannabis|ganja|marijuana|weed|heroin|cocaine|brown sugar|smack|tobacco|gutk?ha|nicotine|cigarettes?|smok(?:e|er|ers|ing)|substances?(?: (?:use|abuse|misuse|dependence))?') },
-  { rule: 'de-addiction', pattern: words('de-? ?addict\\p{L}*') },
+  { rule: 'addiction', pattern: words('(?:de-? ?)?addict\\p{L}*') },
   { rule: 'detox', pattern: words('detox\\p{L}*|withdrawal (?:care|symptoms?|management)|supervised withdrawal|severe withdrawal') },
   { rule: 'rehab', pattern: words('rehab\\p{L}*') },
   { rule: '100-Day', pattern: words('(?:100|hundred)-? ?days?(?:-? ?programme)?') },

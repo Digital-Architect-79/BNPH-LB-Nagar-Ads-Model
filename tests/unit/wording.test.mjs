@@ -28,6 +28,7 @@ test('words that are never allowed are found on every page', () => {
     '"Dr." before a psychologist': ['Dr. Ballepu Yamini', 'Dr Prathima', 'Doctor Gayathri'],
     'agency, vendor or developer names': ['Designed by X', 'Powered by Vercel', 'Digital Architects'],
     'vendor name Wanexa': ['Wanexa'],
+    'betting and gaming': ['Betting app help', 'online gaming', 'Gambling disorder'],
     'missing fact in [brackets]': ['[Years to confirm]', 'open [bracket'],
     'placeholder text': ['Details to confirm', 'Real photo needed', 'undefined'],
   };
@@ -52,7 +53,7 @@ test('Meta-only subjects never reach a Google page', () => {
   const bad = {
     alcohol: ['alcohol', 'Alcoholism', 'drinking'],
     drugs: ['drug', 'Drugs', 'opioids', 'Cannabis', 'tobacco', 'smoking', 'substance use'],
-    'de-addiction': ['de-addiction', 'De-Addiction', 'deaddiction', 'de addiction', 'de‑addiction'],
+    addiction: ['de-addiction', 'De-Addiction', 'deaddiction', 'de addiction', 'de‑addiction', 'Addiction psychiatry', 'addicted'],
     detox: ['detox', 'Detoxification', 'supervised withdrawal'],
     rehab: ['rehab', 'Rehabilitation'],
     '100-Day': ['100-Day', '100 days', '100day', 'hundred-day'],
@@ -86,7 +87,6 @@ test('ordinary sentences pass', () => {
     'Daily psychiatrist review',
     'Fees are paid at the hospital',
     'Care in English, Telugu and Hindi. Open 24x7. 6+ years of experience',
-    'Betting app and gaming addiction',
   ];
   for (const text of fine) assert.deepEqual(rulesFor(GOOGLE, text), [], text);
 });

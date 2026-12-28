@@ -24,7 +24,6 @@ const alts = {
   families: 'Drawing of a family on a sofa with a doctor beside them',
   faqs: 'Drawing of two people talking, one asking a question and one answering it',
   'home-care': 'Drawing of two people on a sofa at home with their doctor on a screen',
-  'money-jar': 'Drawing of two people at a table with a jar of coins between them',
   'not-found': 'Drawing of a person with a map beside a signpost',
   'out-of-the-mist': 'Drawing of a person walking out of the mist towards the sun',
   privacy: 'Drawing of a person putting a folder into a locked cabinet',

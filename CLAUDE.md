@@ -41,7 +41,6 @@ All pages are `noindex, follow`.
 | `/day-care/` | DAY | `438:13988` / `438:14751` | waiting-hall | Psychiatric Day Care in LB Nagar, Hyderabad \| Bharosa |
 | `/child-and-teen/` | CHD | `438:15617` / `438:16391` | consultation-room | Child and Teen Mental Health in LB Nagar \| Bharosa |
 | `/older-adults/` | OLD | `438:17085` / `438:17586` | waiting-hall | Memory Care for Older Adults in LB Nagar \| Bharosa |
-| `/betting-gaming-addiction/` | BET | `438:18597` / `438:19434` | consultation-room | Betting App and Gaming Addiction Help, Hyderabad \| Bharosa |
 | `/doctors/` | DOC | `438:20083` / `438:20644` | waiting-hall | Psychiatrists and Psychologists in LB Nagar \| Bharosa |
 | `/doctors/dr-b-nikitha-reddy/` | DOC | `439:20226` / `439:20884` | consultation-room | Dr. B. Nikitha Reddy, Psychiatrist in LB Nagar \| Bharosa |
 | `/doctors/dr-a-uday-kiran/` | DOC | `439:21753` / `439:22411` | consultation-room | Dr. A. Uday Kiran, Psychiatrist in LB Nagar \| Bharosa |
@@ -208,7 +207,8 @@ The brief gave questions without answers, and section names without text. These 
 
 ## 7. Differences from the brief
 
-- Titles for Older adults, Betting and gaming, and Alcohol are shortened to fit 60 characters.
+- **Removed by Arjun, 28 Dec 2026:** the betting app and gaming addiction page (`/betting-gaming-addiction/`, code BET, frames `438:18597` / `438:19434`) and everything that mentions the topic. The build fails if it comes back.
+- Titles for Older adults and Alcohol are shortened to fit 60 characters.
 - Home has an emergency section. The brief's overview lists it; its numbered list doesn't.
 - The footer names Bharosa Mind Center without "(consultations and day care)", because it is a full hospital.
 - The map is a drawn card that opens Google Maps. The brief asks for a map embed on `/visit/`: load Google's map there only after a tap.
@@ -241,7 +241,6 @@ The brief gave questions without answers, and section names without text. These 
 | `/day-care/` | A structured day of therapy and activities in LB Nagar, Monday to Saturday, 10 AM to 4 PM. Home by evening. |
 | `/child-and-teen/` | Help for school stress, attention, behaviour, mood and development in Karmanghat, LB Nagar, with parents part of every step. |
 | `/older-adults/` | Help for memory problems, low mood, sleep and confusion in older family members. OPD Monday to Saturday in Karmanghat, LB Nagar. |
-| `/betting-gaming-addiction/` | When betting apps or games take over money, sleep or family life, talk to a psychiatrist and a counsellor in LB Nagar. |
 | `/doctors/` | Meet the psychiatrists and psychologists at Bharosa Neuro Psychiatry Hospital, LB Nagar: degrees, registration numbers and OPD days. |
 | Doctor profiles | [Name], [role]: degrees, registration, languages and OPD days at Bharosa Neuro Psychiatry Hospital, Karmanghat. |
 | `/visit/` | Plot No. 114, Mythripuram, Karmanghat, opposite TKR College Kaman, LB Nagar. OPD Monday to Saturday, 9 AM to 9 PM. Emergency 24x7. |

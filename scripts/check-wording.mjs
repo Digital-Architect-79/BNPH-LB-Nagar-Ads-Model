@@ -5,6 +5,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { allPages } from '../src/data/pages.ts';
 import { addressOf, dist, filesIn } from './files.mjs';
 import { readHtml } from './html.mjs';
 import { everywhere, hits, insideCare, outsideCare } from './wording-rules.mjs';
@@ -75,7 +76,7 @@ export function checkFile(file, content) {
 async function main() {
   const files = await filesIn(dist);
   const pages = files.filter((file) => file.endsWith('.html'));
-  if (pages.length < 24) throw new Error(`Only ${pages.length} pages in ${dist}. Build the site first.`);
+  if (pages.length < allPages.length) throw new Error(`Only ${pages.length} of ${allPages.length} pages in ${dist}. Build the site first.`);
 
   const problems = [];
   for (const file of files) {
