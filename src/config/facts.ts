@@ -110,7 +110,7 @@ export interface Question {
 }
 
 export const questions: readonly Question[] = [
-  { id: 1, question: 'Which WhatsApp number gets the leads: 95050 58886 or 63049 39820?', now: '63049 39820, from the WhatsApp codes PDF of 28 Dec 2026. Calls stay on 95050 58886', answered: true },
+  { id: 1, question: 'Which WhatsApp number gets the leads: 95050 58886 or 63049 39820?', now: 'WhatsApp on 93918 51459, calls on 63010 47730 (Sanjay, 28 Dec 2026)', answered: true },
   { id: 2, question: 'Which domain?', now: 'www.bharosahospitals.info, from the review of 28 Dec 2026', answered: true },
   { id: 3, question: 'Registered address, Clinical Establishment Reg. No. and GSTIN, exactly as in the Google verification?', now: 'Hidden', answered: false },
   { id: 4, question: 'Dr. Priyanka and Dr. Madhu Vamsi Ganduri: list them (settings.listDoctor) or delete their pages?', now: 'Two pages that nothing links to', answered: false },

@@ -166,7 +166,7 @@ From "bharosa-lb-nagar-ads-and-whatsapp-codes.pdf" (28 Dec 2026). They live in `
 - `BLN-ACUTE-G` is kept for later, because its ad opens `/inpatient-care/` too.
 - Not in the PDF: on a doctor's card or profile a second line says `Doctor: <name>`, and the call-back form starts with the page's code.
 
-**Numbers live in one settings file:** Call `+91 95050 58886`, WhatsApp `63049 39820` (written `916304939820` in links, connected to Wanexa). 95050 58887 is not on the site yet. If the WhatsApp number is ever emptied, the launch check fails, every WhatsApp button is hidden and "Book" on a doctor's card makes a call.
+**Numbers live in one settings file:** Call `+91 63010 47730`, WhatsApp `93918 51459` (written `919391851459` in links). Changed by Sanjay, 28 Dec 2026. If the WhatsApp number is ever emptied, the launch check fails, every WhatsApp button is hidden and "Book" on a doctor's card makes a call.
 
 ## 5. Tracking
 
@@ -183,7 +183,7 @@ Build with the default. Don't launch until each has an answer. Questions 5 to 9 
 
 | # | Question | Default while building |
 |---|---|---|
-| 1 | WhatsApp number? **Answered**, 28 Dec 2026 | 63049 39820 |
+| 1 | WhatsApp number? **Answered**, 28 Dec 2026 | 93918 51459 |
 | 2 | Domain? **Answered** by the review of 28 Dec 2026 | `https://www.bharosahospitals.info` |
 | 3 | Registered address, Clinical Establishment Reg. No. and GSTIN, exactly as in the Google verification? | Launch blocked |
 | 4 | Dr. Priyanka and Dr. Madhu Vamsi Ganduri: the brief includes them, but the Mind Center site notes say the owner removed them on 14 Dec 2026. Dr. Rajkumar Garkipati is the reverse. **Answered for him**, 28 Dec 2026: he is on the site | The other two pages built, not linked |
@@ -248,8 +248,8 @@ The brief gave questions without answers, and section names without text. These 
 |---|---|
 | `/` | Psychiatrists, inpatient care and 24x7 psychiatric emergency at Bharosa Neuro Psychiatry Hospital, Karmanghat, LB Nagar. Request a call back. |
 | `/psychiatry-services/` | See a psychiatrist at Bharosa Neuro Psychiatry Hospital, Karmanghat. OPD Monday to Saturday, emergency care 24x7. |
-| `/consultation/` | Request a call back or call +91 95050 58886 to see a psychiatrist in Karmanghat, LB Nagar. OPD Monday to Saturday, 9 AM to 9 PM. |
-| `/emergency/` | In a mental health crisis, call +91 95050 58886 any time. Psychiatric emergency care in Karmanghat, LB Nagar, open day and night. |
+| `/consultation/` | Request a call back or call +91 63010 47730 to see a psychiatrist in Karmanghat, LB Nagar. OPD Monday to Saturday, 9 AM to 9 PM. |
+| `/emergency/` | In a mental health crisis, call +91 63010 47730 any time. Psychiatric emergency care in Karmanghat, LB Nagar, open day and night. |
 | `/inpatient-care/` | Hospital care for a family member who cannot be looked after at home: daily psychiatrist review, therapy and nursing round the clock. |
 | `/counselling/` | Counselling with psychologists in Karmanghat, LB Nagar: one to one, as a couple or as a family. Request a call back. |
 | `/day-care/` | A structured day of therapy and activities in LB Nagar, Monday to Saturday, 10 AM to 4 PM. Home by evening. |

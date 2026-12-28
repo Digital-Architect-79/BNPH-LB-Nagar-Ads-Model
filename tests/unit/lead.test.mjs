@@ -38,8 +38,8 @@ test('every page types the message of the WhatsApp codes PDF', () => {
   const general = "BLN-WEB-G: Hi, I'd like to know more about Bharosa Hospital, LB Nagar.";
   for (const page of allPages) assert.equal(enquiryMessage(leadOf(page)), typed[page.path] ?? general, page.path);
   for (const path of Object.keys(typed)) assert.ok(allPages.some((page) => page.path === path), path);
-  assert.equal(settings.whatsapp, '916304939820');
-  assert.equal(settings.phone, '+919505058886');
+  assert.equal(settings.whatsapp, '919391851459');
+  assert.equal(settings.phone, '+916301047730');
 });
 
 test('the call-back message is exactly the one in CLAUDE.md', () => {
