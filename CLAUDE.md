@@ -135,7 +135,7 @@ The words "stop" and "top of the page" are fine; match whole words.
 - **On a valid submit,** inside the same tap, open WhatsApp with:
 
   ```
-  <source code>: Call-back request from the website
+  <WhatsApp code>: Call-back request from the website
   Name: <name>
   Mobile: <98765 43210>
   Please call me back.
@@ -146,18 +146,27 @@ The words "stop" and "top of the page" are fine; match whole words.
 - Spam trap filled: show the sent state, open nothing, count nothing.
 - **Never put the name or number** in an address on this site, an analytics event or a console message.
 
-WhatsApp buttons type `<source code>: Enquiry from the website` and `Ref: <page code>`. On a doctor's card or profile they add `Doctor: <name>`.
+### WhatsApp codes
 
-**Source codes** (Sanjay's proposal, to confirm with whoever sorts leads in Wanexa)
+From "bharosa-lb-nagar-ads-and-whatsapp-codes.pdf" (28 Dec 2026). They live in `src/config/leads.ts`. A WhatsApp button types the code, then the message, word for word. The code is always the very first thing.
 
-| Visit | Code |
-|---|---|
-| Google (`gclid`, `gbraid` or `wbraid` in the address) | `BLN-WEB-G` |
-| No Google click | `BLN-WEB` (not in the brief) |
+| Page | Code | Message |
+|---|---|---|
+| `/consultation/` | `BLN-CONS-G` | Hi, I'd like to book a consultation at Bharosa Hospital, LB Nagar. |
+| `/psychiatry-services/` | `BLN-PSY-G` | Hi, I'd like to ask about psychiatry care at Bharosa Hospital, LB Nagar. |
+| `/child-and-teen/` | `BLN-CHILD-G` | Hi, I'd like to book a visit for my child at Bharosa Hospital, LB Nagar. |
+| `/older-adults/` | `BLN-ELDER-G` | Hi, I'd like to book a visit for an older family member at Bharosa Hospital, LB Nagar. |
+| `/inpatient-care/` | `BLN-IPD-G` | Hi, I'd like to ask about inpatient care at Bharosa Hospital, LB Nagar. |
+| `/emergency/` | `BLN-EMR-G` | Hi, I need urgent help from Bharosa Hospital, LB Nagar. |
+| `/counselling/` | `BLN-COUN-G` | Hi, I'd like to book counselling at Bharosa Hospital, LB Nagar. |
+| `/day-care/` | `BLN-DAY-G` | Hi, I'd like to ask about day care at Bharosa Hospital, LB Nagar. |
+| Every other page | `BLN-WEB-G` | Hi, I'd like to know more about Bharosa Hospital, LB Nagar. |
 
-Keep the code in `sessionStorage` so it survives a move between pages. Wrap storage in try/catch. WhatsApp buttons use the same code and page ref.
+- A page keeps its own code, even when the visitor came through another ad. Nothing is kept in the browser.
+- `BLN-ACUTE-G` is kept for later, because its ad opens `/inpatient-care/` too.
+- Not in the PDF: on a doctor's card or profile a second line says `Doctor: <name>`, and the call-back form starts with the page's code.
 
-**Numbers live in one settings file:** Call `+91 95050 58886`. WhatsApp is **not decided** (95050 58886 or 63049 39820), so the launch check fails while it is empty. Until then every WhatsApp button is hidden and only Call shows; "Book" on a doctor's card makes a call (review of 28 Dec 2026).
+**Numbers live in one settings file:** Call `+91 95050 58886`, WhatsApp `63049 39820` (written `916304939820` in links, connected to Wanexa). 95050 58887 is not on the site yet. If the WhatsApp number is ever emptied, the launch check fails, every WhatsApp button is hidden and "Book" on a doctor's card makes a call.
 
 ## 5. Tracking
 
@@ -174,7 +183,7 @@ Build with the default. Don't launch until each has an answer. Questions 5 to 9 
 
 | # | Question | Default while building |
 |---|---|---|
-| 1 | WhatsApp number? | Empty; WhatsApp buttons hidden; launch blocked |
+| 1 | WhatsApp number? **Answered**, 28 Dec 2026 | 63049 39820 |
 | 2 | Domain? **Answered** by the review of 28 Dec 2026 | `https://www.bharosahospitals.info` |
 | 3 | Registered address, Clinical Establishment Reg. No. and GSTIN, exactly as in the Google verification? | Launch blocked |
 | 4 | Dr. Priyanka and Dr. Madhu Vamsi Ganduri: the brief includes them, but the Mind Center site notes say the owner removed them on 14 Dec 2026. Dr. Rajkumar Garkipati is the reverse. **Answered for him**, 28 Dec 2026: he is on the site | The other two pages built, not linked |
@@ -182,9 +191,9 @@ Build with the default. Don't launch until each has an answer. Questions 5 to 9 
 | 11 | Dr. B. Nikitha Reddy: 6+ years (brief) or 5 (her own site design)? MD from IMH Visakhapatnam or Andhra Medical College? Is there a real portrait? The site notes say the current one looks AI-made | Brief's facts |
 | 12 | NABH: "Entry Level Pre-Accredited" (brief) or "NABH-accredited" (live site)? Certificate number? | Brief's wording |
 | 13 | Is there a real video of the building? | Section hidden |
-| 14 | Plot No. 114 (this site) or 144 (the hospital's Google listing)? | 114 |
+| 14 | Plot No. 114 (this site) or 144 (the hospital's Google listing and GST certificate)? | 114 |
 | 15 | Dr. Rahul Patley: does he confirm Kannada, 41 articles, 35 chapters, 2 books, the NIMHANS fellowship and post, Monash Health and the RANZCP course? | Hidden; his profile shows his degrees only (`settings.showPatleyHistory`) |
-| 16 | Dr. A. Uday Kiran is Chief Psychiatrist now. Does Dr. B. Nikitha Reddy stay "Chief Psychiatrist, LB Nagar"? | Both show the title |
+| 16 | Dr. A. Uday Kiran is Chief Psychiatrist now. Does Dr. B. Nikitha Reddy stay "Chief Psychiatrist, LB Nagar"? **Answered**, 28 Dec 2026: yes | Both keep their titles |
 
 ### Shown without brackets, but still unconfirmed
 The "[" check won't catch these. Get a yes for each:
@@ -208,6 +217,7 @@ The brief gave questions without answers, and section names without text. These 
 - **Google Ads only, Arjun, 28 Dec 2026:** no `/care/alcohol/`, `/care/drugs/` and `/care/100-day-programme/`, no Meta pixel, no Meta lead codes. The build fails if they come back. The three pages are still in git, in commit `6528013`.
 - **Doctors' profiles follow the doctors' own websites, Arjun, 28 Dec 2026:** what they treat, services, training and research, in the hospital's look. They go beyond the Figma frames. Left out: addiction topics, awards, and links to the doctors' sites, because those sites have de-addiction content (rule 2).
 - **Doctors, Dr. A. Uday Kiran's request through Sanjay, 28 Dec 2026:** Dr. A. Uday Kiran is "Founder and Chief Psychiatrist", Dr. Rajkumar Garkipati is listed, and the home hero shows a small card for each listed psychiatrist instead of only one.
+- **WhatsApp codes, 28 Dec 2026:** one code for each page instead of one for each ad click, and the messages of the PDF instead of "Enquiry from the website" and `Ref:`.
 - **Photos, Arjun, 28 Dec 2026:** the hospital photos stay as they are.
 - **Review of 28 Dec 2026:** the line "Real photos only. No patients in any photo." is off the site, because it was a note for the builders. The time "usually within 2 hours" stays off until the front desk confirms it (`missing.callbackTime`).
 - **Removed by Arjun, 28 Dec 2026:** the betting app and gaming addiction page (`/betting-gaming-addiction/`, code BET, frames `438:18597` / `438:19434`) and everything that mentions the topic. The build fails if it comes back.

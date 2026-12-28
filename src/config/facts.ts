@@ -95,10 +95,9 @@ export const approvals: readonly Approval[] = [
     approved: false,
   },
   { wording: 'The terms of use, sections 6 and 9 above all', who: 'Bharosa and legal', approved: false },
-  { wording: 'Added while building: WhatsApp buttons type "<code>: Enquiry from the website", and "Doctor: <name>" on a doctor’s card or profile', who: 'Arjun', approved: false },
+  { wording: 'Added while building: "Doctor: <name>" under the WhatsApp message on a doctor’s card or profile, and the page’s WhatsApp code at the start of a call-back request', who: 'Arjun', approved: false },
   { wording: 'Added while building: "Show the map here" on the map of /visit/', who: 'Arjun', approved: false },
   { wording: 'Added while building: "Come any time, or call us on the way" and "Still unsure? Call us, day or night" on /emergency/', who: 'Arjun', approved: false },
-  { wording: 'The lead source codes BLN-WEB-G and BLN-WEB', who: 'Whoever sorts the leads', approved: false },
 ];
 
 export interface Question {
@@ -111,7 +110,7 @@ export interface Question {
 }
 
 export const questions: readonly Question[] = [
-  { id: 1, question: 'Which WhatsApp number gets the leads: 95050 58886 or 63049 39820?', now: 'WhatsApp buttons are hidden, and the form opens WhatsApp without a contact', answered: false },
+  { id: 1, question: 'Which WhatsApp number gets the leads: 95050 58886 or 63049 39820?', now: '63049 39820, from the WhatsApp codes PDF of 28 Dec 2026. Calls stay on 95050 58886', answered: true },
   { id: 2, question: 'Which domain?', now: 'www.bharosahospitals.info, from the review of 28 Dec 2026', answered: true },
   { id: 3, question: 'Registered address, Clinical Establishment Reg. No. and GSTIN, exactly as in the Google verification?', now: 'Hidden', answered: false },
   { id: 4, question: 'Dr. Priyanka and Dr. Madhu Vamsi Ganduri: list them (settings.listDoctor) or delete their pages?', now: 'Two pages that nothing links to', answered: false },
@@ -119,7 +118,7 @@ export const questions: readonly Question[] = [
   { id: 11, question: 'Dr. B. Nikitha Reddy: years of experience, college, and is the portrait a real photo?', now: "The brief's facts and the current portrait", answered: false },
   { id: 12, question: 'NABH: "Entry Level Pre-Accredited" or "accredited"? Certificate number?', now: "The brief's wording, no number", answered: false },
   { id: 13, question: 'Is there a real video of the building?', now: 'Section hidden', answered: false },
-  { id: 14, question: 'Plot No. 114, as on this site, or 144, as on the hospital’s Google listing?', now: 'Plot No. 114', answered: false },
+  { id: 14, question: 'Plot No. 114, as on this site, or 144, as on the hospital’s Google listing and GST certificate?', now: 'Plot No. 114', answered: false },
   {
     id: 15,
     question:
@@ -127,7 +126,7 @@ export const questions: readonly Question[] = [
     now: 'Hidden (settings.showPatleyHistory), his profile shows his degrees only',
     answered: false,
   },
-  { id: 16, question: 'Dr. A. Uday Kiran is Chief Psychiatrist now. Does Dr. B. Nikitha Reddy stay "Chief Psychiatrist, LB Nagar"?', now: 'Both show the title', answered: false },
+  { id: 16, question: 'Dr. A. Uday Kiran is Chief Psychiatrist now. Does Dr. B. Nikitha Reddy stay "Chief Psychiatrist, LB Nagar"?', now: 'Yes, both keep their titles (Arjun, 28 Dec 2026)', answered: true },
 ];
 
 export interface Chore {

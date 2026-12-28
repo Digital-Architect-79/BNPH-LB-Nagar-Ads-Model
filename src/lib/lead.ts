@@ -1,19 +1,4 @@
-/** What a WhatsApp message says and which code it starts with. This file is part of the script that every page loads. */
-
-export const DEFAULT_SOURCE = 'BLN-WEB';
-/** For a visit that came from a Google ad. */
-export const GOOGLE_SOURCE = 'BLN-WEB-G';
-
-/**
- * The code for this visit.
- * @param search the query part of the address, e.g. "?gclid=…"
- * @param stored the code kept from an earlier page of the same visit
- */
-export function sourceFor(search: string, stored?: string | null): string {
-  const query = new URLSearchParams(search);
-  const adClick = query.get('gclid') || query.get('gbraid') || query.get('wbraid');
-  return adClick || stored === GOOGLE_SOURCE ? GOOGLE_SOURCE : DEFAULT_SOURCE;
-}
+/** What a WhatsApp message says. This file is part of the script that every page loads. */
 
 /**
  * One line of text: no line breaks, no text-direction marks, single spaces, 80 characters at most.
@@ -27,9 +12,10 @@ export function cleanName(input: string): string {
   return [...line].slice(0, 80).join('').trim();
 }
 
-export function callbackMessage(lead: { source: string; name: string; mobile: string; ref: string }): string {
+/** The call-back form. It starts with the page's WhatsApp code, like the buttons. */
+export function callbackMessage(lead: { code: string; name: string; mobile: string; ref: string }): string {
   return [
-    `${lead.source}: Call-back request from the website`,
+    `${lead.code}: Call-back request from the website`,
     `Name: ${lead.name}`,
     `Mobile: ${lead.mobile}`,
     'Please call me back.',
@@ -37,16 +23,9 @@ export function callbackMessage(lead: { source: string; name: string; mobile: st
   ].join('\n');
 }
 
-/**
- * What the WhatsApp buttons type. The privacy notice and the terms have no page code.
- * On a doctor's card and profile the message also names the doctor.
- */
-export function enquiryMessage(visit: { source: string; ref?: string | undefined; doctor?: string | undefined }): string {
-  return [
-    `${visit.source}: Enquiry from the website`,
-    ...(visit.doctor ? [`Doctor: ${visit.doctor}`] : []),
-    ...(visit.ref ? [`Ref: ${visit.ref}`] : []),
-  ].join('\n');
+/** What the WhatsApp buttons type. On a doctor's card and profile a second line names the doctor. */
+export function enquiryMessage({ code, text, doctor }: { code: string; text: string; doctor?: string | undefined }): string {
+  return `${code}: ${text}${doctor ? `\nDoctor: ${doctor}` : ''}`;
 }
 
 /** Without a number, WhatsApp opens with the text typed and asks who to send it to. */

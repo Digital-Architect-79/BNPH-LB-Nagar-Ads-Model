@@ -26,6 +26,7 @@ Needs Node 22.18 or newer (not 23 or 24.0 and 24.1) and pnpm.
 | Change | File |
 |---|---|
 | Phone, WhatsApp number, domain, Google IDs, which doctors are listed, Dr. Patley's posts and publications | `src/config/settings.ts` |
+| WhatsApp codes and messages (which page uses which is in `src/data/pages.ts`) | `src/config/leads.ts` |
 | Missing facts, claims to confirm, approvals, open questions | `src/config/facts.ts` |
 | Doctors and psychologists | `src/config/doctors.ts` |
 | What a doctor treats, services, training, research | `src/data/portfolios.ts` |
@@ -35,7 +36,7 @@ Needs Node 22.18 or newer (not 23 or 24.0 and 24.1) and pnpm.
 | Wording rules | `scripts/wording-rules.mjs` |
 | Colours, type, spacing | `src/styles/global.css` |
 
-**Without a WhatsApp number** every WhatsApp button stays off the site and only Call shows. They come back as soon as the number is in `settings.ts`.
+**WhatsApp goes to 63049 39820**, which is connected to Wanexa. Calls go to 95050 58886. Each page types its own code and message, from "bharosa-lb-nagar-ads-and-whatsapp-codes.pdf" of 28 Dec 2026. If the number in `settings.ts` is emptied, every WhatsApp button leaves the site and only Call shows.
 
 **A missing fact is an empty text (`''`).** Its line stays off the page and shows up in `pnpm check:launch`. Never write a placeholder in [brackets]: the build stops on it.
 
@@ -62,7 +63,7 @@ Set up as in "bharosa-lb-nagar-tracking-setup.pdf" of 28 Dec 2026. The Google ta
 2. Get a clear yes from Arjun.
 3. Merge into `build/lb-nagar-site`. The host of `www.bharosahospitals.info` runs `pnpm build` by itself and reads `public/.htaccess` (404 page and headers). It doesn't run the launch check. On Vercel instead: add the domain and set `git.deploymentEnabled.main` in `vercel.json` to `true`.
 4. With Google's Tag Assistant on the live site: both IDs are found once, a tap on 95050 58886 and a valid form each count one conversion, and 112 counts nothing.
-5. Send one test lead from a Google ad address (`?gclid=test`) and one without it, and check that `BLN-WEB-G` and `BLN-WEB` arrive.
+5. Send one test message from `/consultation/` and one call-back request from the home page, and check that `BLN-CONS-G` and `BLN-WEB-G` arrive in Wanexa.
 
 ## Where the site differs from the design on purpose
 
@@ -73,6 +74,6 @@ Set up as in "bharosa-lb-nagar-tracking-setup.pdf" of 28 Dec 2026. The Google ta
 - On phones, footer links are 44 px apart instead of 34, so they are easy to tap.
 - The founder's portrait is cropped above the book he holds. Its title, "100 Stories of Healing", reads as patient stories, which rule 1 does not allow.
 - On `/visit/`, the drawn map says "Show the map here" and loads Google's map after a tap.
-- The privacy notice has more sentences than the design: about cookies, the code for ads and pages, Google's map, and when WhatsApp gets the name and number.
+- The privacy notice has more sentences than the design: about cookies, the code of the page, Google's map, and when WhatsApp gets the name and number.
 - The ward photo is cropped on the right, where pen marks on the wall showed.
 - Each FAQ, the menus and the form also work without JavaScript. The form then opens WhatsApp without the name and number.

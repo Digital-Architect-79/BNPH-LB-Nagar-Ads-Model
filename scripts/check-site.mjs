@@ -8,8 +8,8 @@ import sharp from 'sharp';
 import { hospital } from '../src/config/facts.ts';
 import { profilePath, psychiatrists } from '../src/config/doctors.ts';
 import { settings } from '../src/config/settings.ts';
-import { allPages, pages, sitemapPaths } from '../src/data/pages.ts';
-import { DEFAULT_SOURCE, enquiryMessage, whatsappUrl } from '../src/lib/lead.ts';
+import { allPages, leadOf, pages, sitemapPaths } from '../src/data/pages.ts';
+import { enquiryMessage, whatsappUrl } from '../src/lib/lead.ts';
 import { contentPolicy, hasGoogleTag } from '../src/lib/security.ts';
 import { addressOf, dist, filesIn } from './files.mjs';
 import { readHtml } from './html.mjs';
@@ -102,7 +102,7 @@ for (const info of allPages) {
     } else if (href.startsWith('https://wa.me/')) {
       const doctor = attrs['data-doctor'];
       if (doctor && !psychiatrists.some(({ name }) => name === doctor)) fail(at, `a WhatsApp link names an unknown doctor: ${doctor}`);
-      const right = whatsappUrl(settings.whatsapp, enquiryMessage({ source: DEFAULT_SOURCE, ref: info.code, doctor }));
+      const right = whatsappUrl(settings.whatsapp, enquiryMessage({ ...leadOf(info), doctor }));
       if (href !== right) fail(at, `a WhatsApp link carries the wrong number, code or text: ${decodeURIComponent(href)}`);
     } else if (!href.startsWith('https://www.google.com/maps')) {
       fail(at, `links to another site: ${href}`);
@@ -115,6 +115,9 @@ for (const info of allPages) {
     const kind = attrs.href === `tel:${settings.phone}` ? 'call' : attrs.href?.startsWith('https://wa.me/') ? 'whatsapp' : undefined;
     if (attrs['data-action'] !== kind) fail(at, `${attrs.href} is counted as "${attrs['data-action']}" but should be "${kind}"`);
   }
+
+  const body = all('body')[0]?.attrs ?? {};
+  if (body['data-lead'] !== leadOf(info).code || (body['data-ref'] ?? '') !== info.code || body['data-whatsapp'] !== settings.whatsapp) fail(at, 'the form would send the wrong code or go to the wrong number');
 
   /* Files the page loads */
   for (const { name, attrs } of elements) {
@@ -153,8 +156,7 @@ for (const info of allPages) {
     }
     for (const id of ['callback-name', 'callback-mobile', 'callback-consent']) if (!inputs.some(({ attrs }) => attrs.id === id && 'required' in attrs)) fail(at, `${id} must be required`);
     const [hidden, ...more] = all('input').filter(({ attrs }) => attrs.type === 'hidden');
-    const typed = [DEFAULT_SOURCE, ...(info.code ? [`Ref: ${info.code}`] : [])];
-    if (more.length || hidden?.attrs.name !== 'text' || !typed.every((words) => hidden.attrs.value.includes(words))) fail(at, 'the hidden WhatsApp text of the form is wrong');
+    if (more.length || hidden?.attrs.name !== 'text' || hidden.attrs.value !== enquiryMessage({ ...leadOf(info), doctor: info.doctor })) fail(at, 'the hidden WhatsApp text of the form is wrong');
     if (form[0].attrs.action !== `https://wa.me/${settings.whatsapp}`) fail(at, 'the form leads somewhere else than our WhatsApp');
     if (!/I agree to Bharosa Neuro Psychiatry Hospital contacting me/.test(form[0].text) || !/Privacy notice/.test(form[0].text)) fail(at, 'the consent text is missing from the form');
     if (all('select').length || all('textarea').length) fail(at, 'the form has extra fields');

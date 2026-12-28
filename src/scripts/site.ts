@@ -5,9 +5,7 @@ import { setUpMap } from './map';
 import { setUpMenus } from './menus';
 import { setUpStickyBar } from './sticky-bar';
 import type { TrackingIds } from './tracking';
-import { labelWhatsAppLinks } from './visit';
 
-labelWhatsAppLinks();
 watchTaps();
 setUpMenus();
 setUpCallbackForm();

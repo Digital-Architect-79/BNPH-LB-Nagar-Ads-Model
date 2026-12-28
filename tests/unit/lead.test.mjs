@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { callbackMessage, cleanName, enquiryMessage, sourceFor, whatsappUrl } from '../../src/lib/lead.ts';
+import { settings } from '../../src/config/settings.ts';
+import { allPages, leadOf } from '../../src/data/pages.ts';
+import { callbackMessage, cleanName, enquiryMessage, whatsappUrl } from '../../src/lib/lead.ts';
 import { normaliseMobile, spaced, withCountryCode } from '../../src/lib/phone.ts';
 
 test('a mobile number may have spaces, +91 or a leading 0', () => {
@@ -21,26 +23,35 @@ test('numbers are written in groups of five', () => {
   assert.equal(withCountryCode('+919505058886'), '+91 95050 58886');
 });
 
-test('the source code: an ad click, now or earlier in the visit', () => {
-  assert.equal(sourceFor(''), 'BLN-WEB');
-  for (const key of ['gclid', 'gbraid', 'wbraid']) assert.equal(sourceFor(`?${key}=abc`), 'BLN-WEB-G');
-  assert.equal(sourceFor('?gclid='), 'BLN-WEB');
-  assert.equal(sourceFor('?utm_source=x'), 'BLN-WEB');
-  assert.equal(sourceFor('', 'BLN-WEB-G'), 'BLN-WEB-G');
-  for (const stored of ['', 'x', 'BLN-WEB-G: hello', '<b>', 'BLN-WEB-GG', null, undefined]) assert.equal(sourceFor('', stored), 'BLN-WEB');
+test('every page types the message of the WhatsApp codes PDF', () => {
+  // Copied from the PDF, not from src/config/leads.ts, so a slip there shows up here.
+  const typed = {
+    '/consultation/': "BLN-CONS-G: Hi, I'd like to book a consultation at Bharosa Hospital, LB Nagar.",
+    '/psychiatry-services/': "BLN-PSY-G: Hi, I'd like to ask about psychiatry care at Bharosa Hospital, LB Nagar.",
+    '/child-and-teen/': "BLN-CHILD-G: Hi, I'd like to book a visit for my child at Bharosa Hospital, LB Nagar.",
+    '/older-adults/': "BLN-ELDER-G: Hi, I'd like to book a visit for an older family member at Bharosa Hospital, LB Nagar.",
+    '/inpatient-care/': "BLN-IPD-G: Hi, I'd like to ask about inpatient care at Bharosa Hospital, LB Nagar.",
+    '/emergency/': 'BLN-EMR-G: Hi, I need urgent help from Bharosa Hospital, LB Nagar.',
+    '/counselling/': "BLN-COUN-G: Hi, I'd like to book counselling at Bharosa Hospital, LB Nagar.",
+    '/day-care/': "BLN-DAY-G: Hi, I'd like to ask about day care at Bharosa Hospital, LB Nagar.",
+  };
+  const general = "BLN-WEB-G: Hi, I'd like to know more about Bharosa Hospital, LB Nagar.";
+  for (const page of allPages) assert.equal(enquiryMessage(leadOf(page)), typed[page.path] ?? general, page.path);
+  for (const path of Object.keys(typed)) assert.ok(allPages.some((page) => page.path === path), path);
+  assert.equal(settings.whatsapp, '916304939820');
+  assert.equal(settings.phone, '+919505058886');
 });
 
 test('the call-back message is exactly the one in CLAUDE.md', () => {
   assert.equal(
-    callbackMessage({ source: 'BLN-WEB-G', name: 'Ravi Kumar', mobile: '98765 43210', ref: 'HOM' }),
+    callbackMessage({ code: 'BLN-WEB-G', name: 'Ravi Kumar', mobile: '98765 43210', ref: 'HOM' }),
     'BLN-WEB-G: Call-back request from the website\nName: Ravi Kumar\nMobile: 98765 43210\nPlease call me back.\nRef: HOM',
   );
 });
 
-test('the message of a WhatsApp button', () => {
-  assert.equal(enquiryMessage({ source: 'BLN-WEB', ref: 'OPD' }), 'BLN-WEB: Enquiry from the website\nRef: OPD');
-  assert.equal(enquiryMessage({ source: 'BLN-WEB', ref: '' }), 'BLN-WEB: Enquiry from the website');
-  assert.equal(enquiryMessage({ source: 'BLN-WEB-G', ref: 'DOC', doctor: 'Dr. A' }), 'BLN-WEB-G: Enquiry from the website\nDoctor: Dr. A\nRef: DOC');
+test('on a doctor’s card the message names the doctor', () => {
+  assert.equal(enquiryMessage({ code: 'BLN-WEB-G', text: 'Hi.' }), 'BLN-WEB-G: Hi.');
+  assert.equal(enquiryMessage({ code: 'BLN-WEB-G', text: 'Hi.', doctor: 'Dr. A' }), 'BLN-WEB-G: Hi.\nDoctor: Dr. A');
 });
 
 test('a name stays one line of ordinary text, in any script', () => {

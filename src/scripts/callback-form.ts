@@ -5,7 +5,6 @@
 import { callbackMessage, cleanName, whatsappUrl } from '../lib/lead';
 import { normaliseMobile, spaced } from '../lib/phone';
 import { announce } from './actions';
-import { pageCode, source, whatsappNumber } from './visit';
 
 const input = (id: string) => document.getElementById(id) as HTMLInputElement;
 
@@ -38,6 +37,8 @@ export function setUpCallbackForm(): void {
   // Our own messages replace the browser's.
   form.noValidate = true;
 
+  /** The page's WhatsApp code and page code, and our number. */
+  const { lead = '', ref = '', whatsapp = '' } = document.body.dataset;
   const name = input('callback-name');
   const mobile = input('callback-mobile');
   const consent = input('callback-consent');
@@ -90,8 +91,8 @@ export function setUpCallbackForm(): void {
     }
     const digits = normaliseMobile(mobile.value) ?? '';
     request = whatsappUrl(
-      whatsappNumber,
-      callbackMessage({ source, name: cleanName(name.value), mobile: spaced(digits), ref: pageCode }),
+      whatsapp,
+      callbackMessage({ code: lead, name: cleanName(name.value), mobile: spaced(digits), ref }),
     );
     announce('form');
     showSent();

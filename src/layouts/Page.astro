@@ -8,7 +8,7 @@ import poppins700 from '@fontsource/poppins/files/poppins-latin-700-normal.woff2
 import { settings } from '@/config/settings';
 import { hospital } from '@/config/facts';
 import { place, placeAlt } from '@/data/images';
-import { pageAt, pages } from '@/data/pages';
+import { leadOf, pageAt, pages } from '@/data/pages';
 import { heroImage } from '@/lib/hero-image';
 import { contentPolicy, hasGoogleTag } from '@/lib/security';
 import type { TrackingIds } from '@/scripts/tracking';
@@ -57,7 +57,7 @@ const tracking: TrackingIds = { host: new URL(settings.siteUrl).hostname, ads: s
     {share && page.photo && <meta property="og:image:alt" content={placeAlt[page.photo]} />}
     <slot name="head" />
   </head>
-  <body data-ref={page.code || undefined} data-whatsapp={settings.whatsapp}>
+  <body data-lead={leadOf(page).code} data-ref={page.code || undefined} data-whatsapp={settings.whatsapp}>
     <a href="#main" class="type-button sr-only rounded-button bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50">Skip to the page</a>
     <Header />
     <main id="main" tabindex="-1" class="outline-none">

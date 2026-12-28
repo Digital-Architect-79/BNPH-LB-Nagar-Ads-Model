@@ -2,8 +2,8 @@
 import { settings } from '../../src/config/settings.ts';
 import { afterSending, expect, form, test, testNumber, trackedSite, typedText } from './support.ts';
 
-const message = (source: string, ref: string, name = 'Ravi Kumar', mobile = '98765 43210') =>
-  `${source}: Call-back request from the website\nName: ${name}\nMobile: ${mobile}\nPlease call me back.\nRef: ${ref}`;
+const message = (code: string, ref: string, name = 'Ravi Kumar', mobile = '98765 43210') =>
+  `${code}: Call-back request from the website\nName: ${name}\nMobile: ${mobile}\nPlease call me back.\nRef: ${ref}`;
 
 test('a valid request opens WhatsApp with the right text', async ({ page }) => {
   await page.goto('/');
@@ -12,7 +12,7 @@ test('a valid request opens WhatsApp with the right text', async ({ page }) => {
   await f.fill();
   const popup = page.waitForEvent('popup');
   await f.submit.click();
-  expect(typedText((await popup).url())).toBe(message('BLN-WEB', 'HOM'));
+  expect(typedText((await popup).url())).toBe(message('BLN-WEB-G', 'HOM'));
   await expect(f.sent).toBeVisible();
   await expect(f.sent).toBeFocused();
   await expect(f.submit).toBeHidden();
@@ -26,7 +26,7 @@ test('with a WhatsApp number, the request goes to it', async ({ page }) => {
   await f.submit.click();
   const url = (await popup).url();
   expect(new URL(url).pathname).toBe(`/${testNumber}`);
-  expect(typedText(url)).toBe(message('BLN-WEB', 'VIS'));
+  expect(typedText(url)).toBe(message('BLN-WEB-G', 'VIS'));
 });
 
 test('without a WhatsApp number, calling is the only button', async ({ page }) => {
@@ -47,7 +47,7 @@ test('with pop-ups blocked, WhatsApp opens in the same tab', async ({ page }) =>
   await f.fill('Sita', '09876543210');
   await f.submit.click();
   await page.waitForURL(/^https:\/\/wa\.me\//);
-  expect(typedText(page.url())).toBe(message('BLN-WEB', 'OLD', 'Sita'));
+  expect(typedText(page.url())).toBe(message('BLN-ELDER-G', 'OLD', 'Sita'));
 });
 
 test('"Open WhatsApp again" opens the same request', async ({ page }) => {
@@ -62,7 +62,7 @@ test('"Open WhatsApp again" opens the same request', async ({ page }) => {
   const second = page.waitForEvent('popup');
   await f.again.click();
   expect((await second).url()).toBe(url);
-  expect(typedText(url)).toBe(message('BLN-WEB-G', 'OPD'));
+  expect(typedText(url)).toBe(message('BLN-CONS-G', 'OPD'));
 });
 
 test('an empty form shows an error next to each field and moves to the first', async ({ page, context }) => {
@@ -116,7 +116,7 @@ test('Enter in a field sends the form', async ({ page }) => {
   await f.fill();
   const popup = page.waitForEvent('popup');
   await f.mobile.press('Enter');
-  expect(typedText((await popup).url())).toBe(message('BLN-WEB', 'DOC'));
+  expect(typedText((await popup).url())).toBe(message('BLN-WEB-G', 'DOC'));
 });
 
 test('the name and number go to WhatsApp and nowhere else', async ({ page, context }) => {
@@ -143,7 +143,7 @@ test('names in Telugu and odd characters arrive as typed', async ({ page }) => {
   await f.fill('రవి కుమార్ & "Sons" #1?', '98765-43210');
   const popup = page.waitForEvent('popup');
   await f.submit.click();
-  expect(typedText((await popup).url())).toBe(message('BLN-WEB', 'VIS', 'రవి కుమార్ & "Sons" #1?'));
+  expect(typedText((await popup).url())).toBe(message('BLN-WEB-G', 'VIS', 'రవి కుమార్ & "Sons" #1?'));
 });
 
 test('a double tap on the button opens WhatsApp once and nothing else', async ({ page, context }) => {
@@ -168,5 +168,5 @@ test('a browser that throws on a new tab still gets to WhatsApp', async ({ page 
   await f.fill();
   await f.submit.click();
   await page.waitForURL(/^https:\/\/wa\.me\//);
-  expect(typedText(page.url())).toBe(message('BLN-WEB', 'ABT'));
+  expect(typedText(page.url())).toBe(message('BLN-WEB-G', 'ABT'));
 });

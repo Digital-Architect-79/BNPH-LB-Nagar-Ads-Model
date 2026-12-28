@@ -1,4 +1,5 @@
 import { profilePath, psychiatrists, type Doctor } from '../config/doctors.ts';
+import { leads, type Lead } from '../config/leads.ts';
 import { settings } from '../config/settings.ts';
 import { withCountryCode } from '../lib/phone.ts';
 
@@ -9,8 +10,10 @@ export type Photo = 'waiting-hall' | 'consultation-room' | 'ward';
 
 export interface PageInfo {
   path: string;
-  /** Page code, the "Ref:" line in WhatsApp. '' for the privacy notice and the terms. */
+  /** Page code, the "Ref:" line of a call-back request. '' for the privacy notice and the terms. */
   code: string;
+  /** The WhatsApp code and message of this page. Without one it uses the general one. */
+  lead?: Lead;
   title: string;
   /** '' on the 404 page, which needs none. */
   description: string;
@@ -33,6 +36,7 @@ export const pages = {
   psychiatry: page({
     path: '/psychiatry-services/',
     code: 'PSY',
+    lead: leads.psychiatry,
     photo: 'waiting-hall',
     title: 'Psychiatrist in LB Nagar, Hyderabad | Bharosa Hospital',
     description: 'See a psychiatrist at Bharosa Neuro Psychiatry Hospital, Karmanghat. OPD Monday to Saturday, emergency care 24x7.',
@@ -40,6 +44,7 @@ export const pages = {
   consultation: page({
     path: '/consultation/',
     code: 'OPD',
+    lead: leads.consultation,
     photo: 'consultation-room',
     title: 'Book a Psychiatrist Consultation in LB Nagar | Bharosa',
     description:
@@ -48,6 +53,7 @@ export const pages = {
   emergency: page({
     path: '/emergency/',
     code: 'EMG',
+    lead: leads.emergency,
     photo: 'waiting-hall',
     title: '24x7 Psychiatric Emergency in LB Nagar, Hyderabad | Bharosa',
     description:
@@ -56,6 +62,7 @@ export const pages = {
   inpatient: page({
     path: '/inpatient-care/',
     code: 'INP',
+    lead: leads.inpatient,
     photo: 'ward',
     title: 'Inpatient Psychiatric Care in LB Nagar, Hyderabad | Bharosa',
     description:
@@ -64,6 +71,7 @@ export const pages = {
   counselling: page({
     path: '/counselling/',
     code: 'CNS',
+    lead: leads.counselling,
     photo: 'consultation-room',
     title: 'Counselling and Therapy in LB Nagar, Hyderabad | Bharosa',
     description: 'Counselling with psychologists in Karmanghat, LB Nagar: one to one, as a couple or as a family. Request a call back.',
@@ -71,6 +79,7 @@ export const pages = {
   dayCare: page({
     path: '/day-care/',
     code: 'DAY',
+    lead: leads.dayCare,
     photo: 'waiting-hall',
     title: 'Psychiatric Day Care in LB Nagar, Hyderabad | Bharosa',
     description: 'A structured day of therapy and activities in LB Nagar, Monday to Saturday, 10 AM to 4 PM. Home by evening.',
@@ -78,6 +87,7 @@ export const pages = {
   child: page({
     path: '/child-and-teen/',
     code: 'CHD',
+    lead: leads.child,
     photo: 'consultation-room',
     title: 'Child and Teen Mental Health in LB Nagar | Bharosa',
     description:
@@ -86,6 +96,7 @@ export const pages = {
   older: page({
     path: '/older-adults/',
     code: 'OLD',
+    lead: leads.older,
     photo: 'waiting-hall',
     title: 'Memory Care for Older Adults in LB Nagar | Bharosa',
     description:
@@ -153,6 +164,8 @@ export const sitemapPaths: readonly string[] = allPages
   .filter((p) => p.code !== '404')
   .map((p) => p.path)
   .filter((path) => !psychiatrists.some((d) => !d.listed && profilePath(d) === path));
+
+export const leadOf = (page: PageInfo): Lead => page.lead ?? leads.general;
 
 /** The entry for the page being built. */
 export function pageAt(pathname: string): PageInfo {

@@ -3,11 +3,11 @@
  * The call-back form. src/scripts/callback-form.ts checks it and opens WhatsApp with the request typed.
  * Nothing is sent to or stored on this site. The fields have no `name`, so their content can never end up in an address.
  */
-import { pages, pageAt } from '@/data/pages';
+import { leadOf, pages, pageAt } from '@/data/pages';
 import { callbackTime } from '@/config/facts';
 import { settings } from '@/config/settings';
 import { phoneFull } from '@/lib/links';
-import { DEFAULT_SOURCE, enquiryMessage } from '@/lib/lead';
+import { enquiryMessage } from '@/lib/lead';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Linked from '@/components/ui/Linked.astro';
@@ -37,7 +37,7 @@ const error = 'type-note mt-1.5 text-yellow';
 >
   {/* Without JavaScript the button still opens WhatsApp, with the page's code but without the details. */}
   <form class="flex flex-col gap-[18px]" action={`https://wa.me/${settings.whatsapp}`} target="_blank" data-callback-form>
-    <input type="hidden" name="text" value={enquiryMessage({ source: DEFAULT_SOURCE, ref: page.code, doctor: page.doctor })} />
+    <input type="hidden" name="text" value={enquiryMessage({ ...leadOf(page), doctor: page.doctor })} />
     <div class="flex flex-col gap-1.5">
       <h2 id="callback-title" class="type-panel">Request a call back</h2>
       <p class="type-small text-on-dark">Your request opens in WhatsApp. Tap Send there and the front desk will call you back.</p>

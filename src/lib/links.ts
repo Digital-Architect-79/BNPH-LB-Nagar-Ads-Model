@@ -1,7 +1,7 @@
 /** Links the pages are built with. Nothing here reaches the visitor's browser as code. */
 import { mapsQuery, settings } from '../config/settings.ts';
-import type { PageInfo } from '../data/pages.ts';
-import { DEFAULT_SOURCE, enquiryMessage, whatsappUrl } from './lead.ts';
+import { leadOf, type PageInfo } from '../data/pages.ts';
+import { enquiryMessage, whatsappUrl } from './lead.ts';
 import { spaced, withCountryCode } from './phone.ts';
 
 /** "95050 58886" */
@@ -12,12 +12,9 @@ export const callHref = `tel:${settings.phone}`;
 /** Without a number there is no WhatsApp button anywhere, and the texts beside them don't mention it (question 1). */
 export const hasWhatsApp = Boolean(settings.whatsapp);
 
-/**
- * What makes a link a WhatsApp button: the message carries the page's code and, for a doctor, the doctor's name.
- * The page script swaps in the ad's own source code if there is one.
- */
+/** What makes a link a WhatsApp button: the page's own code and message and, for a doctor, the doctor's name. */
 export const whatsappLink = (page: PageInfo, doctor = page.doctor) => ({
-  href: whatsappUrl(settings.whatsapp, enquiryMessage({ source: DEFAULT_SOURCE, ref: page.code, doctor })),
+  href: whatsappUrl(settings.whatsapp, enquiryMessage({ ...leadOf(page), doctor })),
   target: '_blank',
   rel: 'noopener',
   'data-action': 'whatsapp',
