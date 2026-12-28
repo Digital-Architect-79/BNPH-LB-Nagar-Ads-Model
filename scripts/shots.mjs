@@ -26,9 +26,19 @@ await Promise.all(
       await page.goto(url + path);
       await page.evaluate(async () => {
         const images = [...document.images];
-        images.forEach((image) => (image.loading = 'eager'));
+        for (const image of images) {
+          image.loading = 'eager';
+          // Otherwise the picture can be taken before a large photo is painted.
+          image.decoding = 'sync';
+        }
+        // The phone's bottom bar goes to the end of the page. In a picture of the whole page it would cover the middle.
+        const bar = document.querySelector('[data-sticky-bar]');
+        if (bar) {
+          Object.assign(bar.style, { position: 'static', translate: 'none', visibility: 'visible' });
+        }
         await Promise.all([document.fonts.ready, ...images.map((image) => image.decode().catch(() => {}))]);
       });
+      await page.waitForTimeout(400);
       const file = `${path.replaceAll('/', ' ').trim().replaceAll(' ', '-') || 'home'}-${name}.png`;
       await page.screenshot({ path: join(folder, file), fullPage: true });
       console.log(`shots/${file}`);

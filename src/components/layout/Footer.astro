@@ -13,7 +13,7 @@ const page = pageAt(Astro.url.pathname);
 interface Row {
   icon: IconName;
   text: string;
-  link?: Record<string, string>;
+  link?: Record<string, string | undefined>;
 }
 const visit: Row[] = [
   { icon: 'map-pin', text: hospital.address, link: { href: mapsHref, target: '_blank', rel: 'noopener' } },

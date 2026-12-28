@@ -97,10 +97,10 @@ test('the phone menu opens, leads somewhere and closes', async ({ page }) => {
   await button.tap();
   await expect(menu).toBeVisible();
   // What is behind the menu can't be reached.
-  expect(await outOfReach()).toEqual([true, true, true]);
+  await expect.poll(outOfReach).toEqual([true, true, true]);
   await button.tap();
   await expect(menu).toBeHidden();
-  expect(await outOfReach()).toEqual([false, false, false]);
+  await expect.poll(outOfReach).toEqual([false, false, false]);
   await button.tap();
   await menu.getByRole('link', { name: 'Inpatient care' }).tap();
   await page.waitForURL('**/inpatient-care/');

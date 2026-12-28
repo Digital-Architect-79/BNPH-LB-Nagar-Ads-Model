@@ -12,12 +12,13 @@ const codes = async (page: Page) => {
 };
 const text = (source: string, ref: string, doctors: readonly (string | undefined)[] = [undefined]) =>
   doctors.map((doctor) => [`${source}: Enquiry from the website`, ...(doctor ? [`Doctor: ${doctor}`] : []), ...(ref ? [`Ref: ${ref}`] : [])].join('\n')).sort();
+const pagesWithCards = ['/', '/psychiatry-services/', '/doctors/'];
 const cards = [undefined, ...listedDoctors.map((doctor) => doctor.name)];
 
 test('every page without an ad click', async ({ page }) => {
   for (const info of allPages) {
     await page.goto(info.path);
-    const about = ['/', '/doctors/'].includes(info.path) ? cards : [info.doctor];
+    const about = pagesWithCards.includes(info.path) ? cards : [info.doctor];
     expect((await codes(page)).filter((typed) => !about.some((doctor) => typed === text('BLN-WEB', info.code, [doctor])[0])), info.path).toEqual([]);
     if (about.length > 1) expect(await codes(page), info.path).toEqual(text('BLN-WEB', info.code, about));
   }

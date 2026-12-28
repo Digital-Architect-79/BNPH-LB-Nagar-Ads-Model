@@ -4,7 +4,7 @@
  */
 import type { Page } from '@playwright/test';
 import { contentPolicy } from '../../src/lib/security.ts';
-import { addresses, expect, form, test, trackedSite } from './support.ts';
+import { addresses, afterSending, expect, form, test, trackedSite } from './support.ts';
 
 const google = { ads: 'AW-000000001', labels: { whatsapp: 'LabelW', call: 'LabelC', form: 'LabelF' }, ga4: 'G-TEST000001' };
 
@@ -89,6 +89,7 @@ test('a spam form, 112 and the map count nothing', async ({ page }) => {
   await page.locator('#callback-extra').evaluate((trap: HTMLInputElement) => (trap.value = 'x'));
   await f.submit.click();
   await expect(f.sent).toBeVisible();
+  await page.waitForTimeout(afterSending);
   await tap(page, 'a[href="tel:112"]');
   const map = page.waitForEvent('popup');
   await tap(page, 'main a[href^="https://www.google.com/maps"]');

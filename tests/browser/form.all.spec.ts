@@ -1,5 +1,5 @@
 /** The call-back form (CLAUDE.md, section 4). */
-import { expect, form, test, typedText } from './support.ts';
+import { afterSending, expect, form, test, typedText } from './support.ts';
 
 const message = (source: string, ref: string, name = 'Ravi Kumar', mobile = '98765 43210') =>
   `${source}: Call-back request from the website\nName: ${name}\nMobile: ${mobile}\nPlease call me back.\nRef: ${ref}`;
@@ -107,6 +107,7 @@ test('the name and number go to WhatsApp and nowhere else', async ({ page, conte
   const popup = page.waitForEvent('popup');
   await f.submit.click();
   await popup;
+  await page.waitForTimeout(afterSending);
   await page.getByRole('link', { name: 'Doctors' }).first().evaluate((link: HTMLAnchorElement) => link.click());
   await page.waitForURL('**/doctors/');
   const kept = await page.evaluate(() => JSON.stringify([{ ...sessionStorage }, { ...localStorage }, document.cookie, location.href, document.referrer]));

@@ -47,6 +47,9 @@ export const test = base.extend<{ outside: Request[]; messages: string[] }>({
   ],
 });
 
+/** For 0.6 s after a sent form the page ignores taps, so a double tap presses nothing else. */
+export const afterSending = 700;
+
 /** The message inside a wa.me address. */
 export const typedText = (url: string): string => new URL(url).searchParams.get('text') ?? '';
 
