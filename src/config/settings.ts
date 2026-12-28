@@ -9,15 +9,15 @@ export const settings = {
   siteUrl: 'https://www.bharosahospitals.info',
 
   /** The number people call. */
-  phone: '+916301047730',
+  phone: '+919505058886',
   /**
    * The WhatsApp number that gets the leads: country code first, no plus sign (question 1).
-   * 93918 51459 takes WhatsApp and 63010 47730 takes calls (Sanjay, 28 Dec 2026). The codes and messages are in `leads.ts`.
+   * 63049 39820 is connected to Wanexa. Calls stay on 95050 58886. The codes and messages are in `leads.ts`.
    * While it is empty, every WhatsApp button stays off the site and only Call is left. The form still opens WhatsApp,
    * which then asks who to send the request to.
    * TEST_WHATSAPP is only for the browser tests, so that they never use the real number.
    */
-  whatsapp: process.env.TEST_WHATSAPP ?? '919391851459',
+  whatsapp: process.env.TEST_WHATSAPP ?? '916304939820',
 
   /**
    * The Google tag, from "bharosa-lb-nagar-tracking-setup.pdf" (28 Dec 2026). It runs on the address in `siteUrl` only,
@@ -31,8 +31,6 @@ export const settings = {
       whatsapp: 'OOSPCLKN29YdEOC04rBF',
       form: 'MJFsCLWN29YdEOC04rBF',
       call_58886: 'rl_PCMeQs9YdEOC04rBF',
-      /** 63010 47730: no label yet, so a call tap is not counted. */
-      call_47730: '',
       /** 95050 58887 is not on the site yet. Its label is ready. */
       call_58887: 'fOMQCMqQs9YdEOC04rBF',
     },

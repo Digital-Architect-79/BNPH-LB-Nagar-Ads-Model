@@ -36,7 +36,7 @@ Needs Node 22.18 or newer (not 23 or 24.0 and 24.1) and pnpm.
 | Wording rules | `scripts/wording-rules.mjs` |
 | Colours, type, spacing | `src/styles/global.css` |
 
-**WhatsApp goes to 93918 51459** and calls go to 63010 47730. Each page types its own code and message, from "bharosa-lb-nagar-ads-and-whatsapp-codes.pdf" of 28 Dec 2026. If the number in `settings.ts` is emptied, every WhatsApp button leaves the site and only Call shows.
+**WhatsApp goes to 63049 39820**, which is connected to Wanexa. Calls go to 95050 58886. Each page types its own code and message, from "bharosa-lb-nagar-ads-and-whatsapp-codes.pdf" of 28 Dec 2026. If the number in `settings.ts` is emptied, every WhatsApp button leaves the site and only Call shows.
 
 **A missing fact is an empty text (`''`).** Its line stays off the page and shows up in `pnpm check:launch`. Never write a placeholder in [brackets]: the build stops on it.
 
@@ -51,7 +51,7 @@ Needs Node 22.18 or newer (not 23 or 24.0 and 24.1) and pnpm.
 
 Set up as in "bharosa-lb-nagar-tracking-setup.pdf" of 28 Dec 2026. The Google tag runs on `www.bharosahospitals.info` only: not on a preview and not on this computer. The address without www sends visitors to the www address (`public/.htaccess`). The browser tests send nothing to Google.
 
-- **IDs and labels** are in `src/config/settings.ts`. Each phone number has its own call label, by its last five digits. 63010 47730 has no label yet, so its call taps are not counted.
+- **IDs and labels** are in `src/config/settings.ts`. Each phone number has its own call label, by its last five digits. 95050 58887 is ready, but not on the site.
 - **Counted once each:** a WhatsApp tap, a tap on our phone number and a valid form. Each sends one Google Ads conversion and one Analytics event (`whatsapp_click`, `call_click_58886`, `callback_form`). 112, the map, the menu and "Open WhatsApp again" count nothing.
 - **One line more than the PDF:** `gtag('set', …)` in `src/scripts/tracking.ts` switches ad personalisation and Google signals off for the whole page. It has to be the first call. With the PDF's code alone, Google still got a remarketing request.
 - **Off:** ad personalisation, Google signals, enhanced conversions. There is no other tracker.
@@ -62,7 +62,7 @@ Set up as in "bharosa-lb-nagar-tracking-setup.pdf" of 28 Dec 2026. The Google ta
 1. Fill in and confirm everything `pnpm check:launch` lists.
 2. Get a clear yes from Arjun.
 3. Merge into `build/lb-nagar-site`. The host of `www.bharosahospitals.info` runs `pnpm build` by itself and reads `public/.htaccess` (404 page and headers). It doesn't run the launch check. On Vercel instead: add the domain and set `git.deploymentEnabled.main` in `vercel.json` to `true`.
-4. With Google's Tag Assistant on the live site: both IDs are found once, a tap on 63010 47730 and a valid form each count one conversion, and 112 counts nothing.
+4. With Google's Tag Assistant on the live site: both IDs are found once, a tap on 95050 58886 and a valid form each count one conversion, and 112 counts nothing.
 5. Send one test message from `/consultation/` and one call-back request from the home page, and check that `BLN-CONS-G` and `BLN-WEB-G` arrive in Wanexa.
 
 ## Where the site differs from the design on purpose
