@@ -1,6 +1,6 @@
 # Bharosa LB Nagar ad site
 
-21 static landing pages for the Google Ads of Bharosa Neuro Psychiatry Hospital, LB Nagar. Built with Astro and Tailwind from the Figma page "26 Ads · LB Nagar hospital landing site". The rules for wording, tracking and launch are in [CLAUDE.md](CLAUDE.md).
+23 static landing pages for the Google Ads of Bharosa Neuro Psychiatry Hospital, LB Nagar. Built with Astro and Tailwind from the Figma page "26 Ads · LB Nagar hospital landing site". The rules for wording, tracking and launch are in [CLAUDE.md](CLAUDE.md).
 
 **Status: live on https://www.bharosahospitals.info since 28 Dec 2026.** A push to `build/lb-nagar-site` publishes it, so work on another branch and ask Arjun before merging. `pnpm check:launch` lists what is still open before ads run.
 
@@ -32,6 +32,7 @@ Needs Node 22.18 or newer (not 23 or 24.0 and 24.1) and pnpm.
 | What a doctor treats, services, training, research | `src/data/portfolios.ts` |
 | Addresses, page codes, titles, descriptions, hero photos | `src/data/pages.ts` |
 | Questions and answers | `src/data/faqs.ts` |
+| Text of `/rtms-treatment/` and `/ect-treatment/` | `src/data/treatments.ts` |
 | Text of a page | `src/pages/` |
 | Wording rules | `scripts/wording-rules.mjs` |
 | Colours, type, spacing | `src/styles/global.css` |
