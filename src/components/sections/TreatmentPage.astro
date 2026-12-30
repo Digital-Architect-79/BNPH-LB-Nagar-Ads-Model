@@ -1,0 +1,116 @@
+---
+/** /rtms-treatment/ and /ect-treatment/. The text is in src/data/treatments.ts. */
+import type { Treatment } from '@/data/treatments';
+import { phoneFull } from '@/lib/links';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Art from '@/components/ui/Art.astro';
+import Button from '@/components/ui/Button.astro';
+import CallButton from '@/components/ui/CallButton.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Note from '@/components/ui/Note.astro';
+import Section from '@/components/ui/Section.astro';
+import Split from '@/components/ui/Split.astro';
+import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
+import LeadDoctor from './LeadDoctor.astro';
+import TrustStrip from './TrustStrip.astro';
+import YourVisit from './YourVisit.astro';
+
+interface Props {
+  of: Treatment;
+}
+const { of: t } = Astro.props;
+const card = 'flex flex-col items-start gap-3.5 rounded-form p-6 lg:p-9';
+---
+
+<Page>
+  <Hero eyebrow={t.name} title={t.title} lead={t.summary} />
+  <TrustStrip items={t.facts} />
+
+  <Section tone="linen" eyebrow={t.name} title={t.what} lead={t.about}>
+    {t.aboutNote && <Note>{t.aboutNote}</Note>}
+    <div class="grid gap-3.5 sm:grid-cols-2 lg:gap-6">
+      <div class={`${card} border border-line bg-white`}>
+        <h3 class="type-h3-large">{t.advised.title}</h3>
+        <ul class="flex flex-col gap-3.5">
+          {
+            t.advised.items.map((item) => (
+              <li class="flex gap-3.5">
+                <Icon name="check" size={20} class="mt-[3px]" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="type-small text-ink-2">{t.advised.note}</p>
+      </div>
+      <div class:list={[card, t.aside.dark ? 'on-dark bg-ink text-white' : 'border border-line bg-white']}>
+        <h3 class="type-h3-large">{t.aside.title}</h3>
+        <ul class="flex flex-col gap-3.5">
+          {
+            t.aside.items.map((item) => (
+              <li class="flex gap-3.5">
+                <Icon name={t.aside.dark ? 'check' : 'info'} size={20} class={t.aside.dark ? 'mt-[3px] text-yellow' : 'mt-[3px]'} />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="white" eyebrow="Step by step" title={t.stepsTitle}>
+    <ol class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      {
+        t.steps.map((s, i) => (
+          <li class="flex flex-col gap-2 rounded-card border border-line bg-white p-[22px]">
+            <span class="type-label mb-1 flex size-[38px] items-center justify-center rounded-full bg-yellow" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3 class="type-card-large">{s.title}</h3>
+            <p class="type-card-text text-ink-2">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <Note>How long is a course? {t.course}</Note>
+  </Section>
+
+  <Section tone="linen" eyebrow="Good to know" title="Side effects" lead={t.sideEffects}>
+    <div class={`${card} w-full border border-line bg-white sm:items-center sm:text-center`}>
+      <h3 class="type-h3-large">{t.action.title}</h3>
+      <p class="type-body text-ink-2">{t.action.text}</p>
+      <div class="flex w-full flex-col gap-2.5 pt-2 sm:flex-row sm:flex-wrap sm:justify-center lg:gap-3">
+        <Button look="yellow" href="#call-back">Request a call back</Button>
+        <WhatsAppButton look="dark">Chat on WhatsApp</WhatsAppButton>
+        <CallButton look="white">{phoneFull}</CallButton>
+      </div>
+    </div>
+  </Section>
+
+  <Split tone="white" eyebrow="Questions" title="Common questions">
+    <Art slot="picture" name="faqs" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
+    <div>
+      {
+        t.questions.map((f, i) => (
+          <details class="group border-b border-line-strong" open={i === 0}>
+            <summary class="flex items-center justify-between gap-3 rounded-check px-1 py-5">
+              <h3 class="type-card">{f.q}</h3>
+              <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-yellow">
+                <Icon name="plus" size={16} class="group-open:hidden" />
+                <Icon name="x" size={16} class="hidden group-open:block" />
+              </span>
+            </summary>
+            <p class="type-small -mt-2 px-1 pb-5 text-ink-2 lg:type-body">{f.a}</p>
+          </details>
+        ))
+      }
+      <p class="type-small px-1 pt-6 text-ink-2">This page gives general information. It does not replace a consultation with a psychiatrist.</p>
+      <Button look="outline-soft" small iconAfter="arrow-right" href={t.other.href} class="mt-5">{t.other.text}</Button>
+    </div>
+  </Split>
+
+  <LeadDoctor />
+  <YourVisit />
+</Page>
