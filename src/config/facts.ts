@@ -68,6 +68,7 @@ export const unconfirmed: readonly Claim[] = [
   { claim: 'English, Telugu and Hindi at LB Nagar', where: 'Most pages', confirmed: false },
   { claim: 'A team on site day and night', where: 'Home, /psychiatry-services/, /emergency/', confirmed: false },
   { claim: 'Which therapies run at LB Nagar', where: '/counselling/, /child-and-teen/, /day-care/', confirmed: false },
+  { claim: 'rTMS and ECT are both given at LB Nagar, with these session lengths and courses, and an anaesthetist checks the person before ECT', where: '/rtms-treatment/, /ect-treatment/', confirmed: false },
   { claim: 'Email contact@bharosahospitals.com', where: 'Footer, /visit/, privacy, terms', confirmed: false },
   // From the doctors' own websites. Their texts are in src/data/portfolios.ts.
   { claim: 'Dr. B. Nikitha Reddy: 6+ years, MD from IMH Visakhapatnam, portrait (question 11). Conditions, services, quote and training from the doctor’s own site', where: 'Home, /doctors/, profile', confirmed: false },
@@ -85,6 +86,7 @@ export interface Approval {
 export const approvals: readonly Approval[] = [
   { wording: 'FAQ answers on the service pages', who: 'Dr. A. Uday Kiran', approved: false },
   { wording: 'The lists of signs and the therapy descriptions', who: 'Dr. A. Uday Kiran', approved: false },
+  { wording: '/rtms-treatment/ and /ect-treatment/', who: 'A Bharosa psychiatrist', approved: false },
   { wording: '"What the first visit covers" and "Support for carers" on /older-adults/', who: 'Dr. A. Uday Kiran', approved: false },
   { wording: 'Each doctor’s profile: what they treat, their services, quote and training', who: 'The doctor it is about', approved: false },
   { wording: 'The privacy notice', who: 'Bharosa and legal', approved: false },

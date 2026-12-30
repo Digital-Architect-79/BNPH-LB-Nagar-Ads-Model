@@ -4,7 +4,7 @@ Read this whole file before writing code. If a request conflicts with a rule her
 
 ## 0. The job
 
-Build the LB Nagar ad site from the finished Figma designs: static, mobile first, 21 pages.
+Build the LB Nagar ad site from the finished Figma designs: static, mobile first, 23 pages.
 
 **Google Ads only (Arjun, 28 Dec 2026).** Every page is a landing page for Google Ads. The Meta-only pages, the Meta pixel and the Meta lead codes are gone, and the strictest wording rules hold on every page.
 
@@ -43,6 +43,8 @@ All pages are `noindex, follow`.
 | `/day-care/` | DAY | `438:13988` / `438:14751` | waiting-hall | Psychiatric Day Care in LB Nagar, Hyderabad \| Bharosa |
 | `/child-and-teen/` | CHD | `438:15617` / `438:16391` | consultation-room | Child and Teen Mental Health in LB Nagar \| Bharosa |
 | `/older-adults/` | OLD | `438:17085` / `438:17586` | waiting-hall | Memory Care for Older Adults in LB Nagar \| Bharosa |
+| `/rtms-treatment/` | OPD | no frame | consultation-room | rTMS Treatment in LB Nagar, Hyderabad \| Bharosa |
+| `/ect-treatment/` | OPD | no frame | consultation-room | ECT Treatment in LB Nagar, Hyderabad \| Bharosa |
 | `/doctors/` | DOC | `438:20083` / `438:20644` | waiting-hall | Psychiatrists and Psychologists in LB Nagar \| Bharosa |
 | `/doctors/dr-b-nikitha-reddy/` | DOC | `439:20226` / `439:20884` | consultation-room | Dr. B. Nikitha Reddy, Psychiatrist in LB Nagar \| Bharosa |
 | `/doctors/dr-a-uday-kiran/` | DOC | `439:21753` / `439:22411` | consultation-room | Dr. A. Uday Kiran, Psychiatrist in LB Nagar \| Bharosa |
@@ -153,6 +155,7 @@ From "bharosa-lb-nagar-ads-and-whatsapp-codes.pdf" (28 Dec 2026). They live in `
 | Page | Code | Message |
 |---|---|---|
 | `/consultation/` | `BLN-CONS-G` | Hi, I'd like to book a consultation at Bharosa Hospital, LB Nagar. |
+| `/rtms-treatment/`, `/ect-treatment/` | `BLN-CONS-G` | The message of `/consultation/` |
 | `/psychiatry-services/` | `BLN-PSY-G` | Hi, I'd like to ask about psychiatry care at Bharosa Hospital, LB Nagar. |
 | `/child-and-teen/` | `BLN-CHILD-G` | Hi, I'd like to book a visit for my child at Bharosa Hospital, LB Nagar. |
 | `/older-adults/` | `BLN-ELDER-G` | Hi, I'd like to book a visit for an older family member at Bharosa Hospital, LB Nagar. |
@@ -222,6 +225,7 @@ The brief gave questions without answers, and section names without text. These 
 - **Photos, Arjun, 28 Dec 2026:** the hospital photos stay as they are.
 - **Review of 28 Dec 2026:** the line "Real photos only. No patients in any photo." is off the site, because it was a note for the builders. The time "usually within 2 hours" stays off until the front desk confirms it (`missing.callbackTime`).
 - **Removed by Arjun, 28 Dec 2026:** the betting app and gaming addiction page (`/betting-gaming-addiction/`, code BET, frames `438:18597` / `438:19434`) and everything that mentions the topic. The build fails if it comes back.
+- **`/rtms-treatment/` and `/ect-treatment/`, Sanjay, 31 Dec 2026:** two pages that are not in Figma, for ads only: no menu links to them. The text is in `src/data/treatments.ts`, from "bharosa-rtms-and-ect-page-content-both-websites.pdf".
 - The title for Older adults is shortened to fit 60 characters.
 - Day care is called a step down after a stay without "at Banjara Hills", because LB Nagar has day care too.
 - Home has an emergency section. The brief's overview lists it; its numbered list doesn't.
@@ -255,6 +259,8 @@ The brief gave questions without answers, and section names without text. These 
 | `/day-care/` | A structured day of therapy and activities in LB Nagar, Monday to Saturday, 10 AM to 4 PM. Home by evening. |
 | `/child-and-teen/` | Help for school stress, attention, behaviour, mood and development in Karmanghat, LB Nagar, with parents part of every step. |
 | `/older-adults/` | Help for memory problems, low mood, sleep and confusion in older family members. OPD Monday to Saturday in Karmanghat, LB Nagar. |
+| `/rtms-treatment/` | How rTMS (TMS therapy) works, when a psychiatrist may advise it and its side effects. OPD at Bharosa, LB Nagar, Monday to Saturday, 9 AM to 9 PM. |
+| `/ect-treatment/` | How ECT is given under anaesthesia, when a psychiatrist may advise it, side effects and consent. OPD at Bharosa, LB Nagar, Monday to Saturday. |
 | `/doctors/` | Meet the psychiatrists and psychologists at Bharosa Neuro Psychiatry Hospital, LB Nagar: degrees, registration numbers and OPD days. |
 | Doctor profiles | [Name], [role]: degrees, registration, languages and OPD days at Bharosa Neuro Psychiatry Hospital, Karmanghat. |
 | `/visit/` | Plot No. 144, Mythripuram, Karmanghat, opposite TKR College Kaman, LB Nagar. OPD Monday to Saturday, 9 AM to 9 PM. Emergency 24x7. |

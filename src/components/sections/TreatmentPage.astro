@@ -1,0 +1,76 @@
+---
+/**
+ * /rtms-treatment/ and /ect-treatment/. The text is in src/data/treatments.ts.
+ * Every block is one the other pages use: the two boxes are those of WhoItSuits, the panel is the one on /older-adults/.
+ */
+import type { Treatment } from '@/data/treatments';
+import Page from '@/layouts/Page.astro';
+import Hero from '@/components/hero/Hero.astro';
+import Art from '@/components/ui/Art.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Note from '@/components/ui/Note.astro';
+import Section from '@/components/ui/Section.astro';
+import Split from '@/components/ui/Split.astro';
+import LeadDoctor from './LeadDoctor.astro';
+import PanelRows from './PanelRows.astro';
+import Questions from './Questions.astro';
+import Steps from './Steps.astro';
+import TrustStrip from './TrustStrip.astro';
+import YourVisit from './YourVisit.astro';
+
+interface Props {
+  of: Treatment;
+}
+const { of: t } = Astro.props;
+const card = 'flex flex-col items-start gap-3.5 rounded-form p-6 lg:p-9';
+---
+
+<Page>
+  <Hero eyebrow={t.name} title={t.title} lead={t.summary} />
+  <TrustStrip items={t.facts} />
+
+  <Section tone="white" eyebrow={t.name} title={t.what} lead={t.about}>
+    <div class="grid gap-3.5 sm:grid-cols-2 lg:gap-6">
+      <div class={`${card} bg-linen`}>
+        <h3 class="type-h3-large">{t.advised.title}</h3>
+        <ul class="flex flex-col gap-3.5">
+          {
+            t.advised.items.map((item) => (
+              <li class="flex gap-3.5">
+                <Icon name="check" size={20} class="mt-[3px]" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class={`${card} on-dark bg-ink text-white`}>
+        <h3 class="type-h3-large">{t.aside.title}</h3>
+        <ul class="flex flex-col gap-3.5">
+          {
+            t.aside.items.map((item) => (
+              <li class="flex gap-3.5">
+                <Icon name="info" size={20} class="mt-[3px] text-yellow" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <Note>{t.advised.note}</Note>
+  </Section>
+
+  <Section tone="linen" eyebrow="Step by step" title={t.stepsTitle}>
+    <Steps items={t.steps} />
+  </Section>
+
+  <Split tone="white" eyebrow="Good to know" title="Course and side effects">
+    <Art slot="picture" name={t.art} class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
+    <PanelRows rows={t.goodToKnow} />
+  </Split>
+
+  <LeadDoctor />
+  <Questions of={t.questions} lead="This page gives general information. It does not replace a consultation with a psychiatrist." />
+  <YourVisit />
+</Page>

@@ -27,6 +27,9 @@ test('every page types the message of the WhatsApp codes PDF', () => {
   // Copied from the PDF, not from src/config/leads.ts, so a slip there shows up here.
   const typed = {
     '/consultation/': "BLN-CONS-G: Hi, I'd like to book a consultation at Bharosa Hospital, LB Nagar.",
+    // Not in the PDF: both use the consultation code (31 Dec 2026).
+    '/rtms-treatment/': "BLN-CONS-G: Hi, I'd like to book a consultation at Bharosa Hospital, LB Nagar.",
+    '/ect-treatment/': "BLN-CONS-G: Hi, I'd like to book a consultation at Bharosa Hospital, LB Nagar.",
     '/psychiatry-services/': "BLN-PSY-G: Hi, I'd like to ask about psychiatry care at Bharosa Hospital, LB Nagar.",
     '/child-and-teen/': "BLN-CHILD-G: Hi, I'd like to book a visit for my child at Bharosa Hospital, LB Nagar.",
     '/older-adults/': "BLN-ELDER-G: Hi, I'd like to book a visit for an older family member at Bharosa Hospital, LB Nagar.",

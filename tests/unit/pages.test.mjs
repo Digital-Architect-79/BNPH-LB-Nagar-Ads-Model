@@ -18,8 +18,8 @@ const rows = (heading) => {
 
 test('addresses, codes, hero photos and titles match the page table', () => {
   const table = rows('### Pages');
-  assert.equal(table.length, 21);
-  assert.equal(allPages.length, 21);
+  assert.equal(table.length, 23);
+  assert.equal(allPages.length, 23);
   for (const [address, code, , photo, title] of table) {
     const path = address === '404' ? '/404' : address;
     const page = allPages.find((p) => p.path === path);
@@ -39,7 +39,7 @@ test('descriptions match the description table', () => {
       }
     } else assert.equal(pageAt(path).description, description, path);
   }
-  assert.equal(table.length, 15);
+  assert.equal(table.length, 17);
 });
 
 test('the sitemap leaves out the 404 page and doctors who are not confirmed', () => {
