@@ -102,6 +102,24 @@ export const pages = {
     description:
       'Help for memory problems, low mood, sleep and confusion in older family members. OPD Monday to Saturday in Karmanghat, LB Nagar.',
   }),
+  rtms: page({
+    path: '/rtms-treatment/',
+    code: 'OPD',
+    lead: leads.consultation,
+    photo: 'consultation-room',
+    title: 'rTMS Treatment in LB Nagar, Hyderabad | Bharosa',
+    description:
+      'How rTMS (TMS therapy) works, when a psychiatrist may advise it and its side effects. OPD at Bharosa, LB Nagar, Monday to Saturday, 9 AM to 9 PM.',
+  }),
+  ect: page({
+    path: '/ect-treatment/',
+    code: 'OPD',
+    lead: leads.consultation,
+    photo: 'consultation-room',
+    title: 'ECT Treatment in LB Nagar, Hyderabad | Bharosa',
+    description:
+      'How ECT is given under anaesthesia, when a psychiatrist may advise it, side effects and consent. OPD at Bharosa, LB Nagar, Monday to Saturday.',
+  }),
   doctors: page({
     path: '/doctors/',
     code: 'DOC',
