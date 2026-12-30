@@ -1,6 +1,7 @@
 /** The text of /rtms-treatment/ and /ect-treatment/, from "bharosa-rtms-and-ect-page-content-both-websites.pdf" (31 Dec 2026). */
-import type { Faq } from './faqs.ts';
-import { pages } from './pages.ts';
+import type { PanelRow } from '../components/sections/PanelRows.astro';
+import type { ArtName } from './art.ts';
+import type { faqs } from './faqs.ts';
 import { trust, type TrustItem } from './trust.ts';
 
 export interface Treatment {
@@ -14,19 +15,16 @@ export interface Treatment {
   facts: readonly TrustItem[];
   what: string;
   about: string;
-  /** A line that stands out under the text. */
-  aboutNote?: string;
+  /** The light box, and the note under both boxes. */
   advised: { title: string; items: readonly string[]; note: string };
-  /** The second column. `dark`: the dark box. */
-  aside: { title: string; items: readonly string[]; dark?: boolean };
+  /** The dark box. */
+  aside: { title: string; items: readonly string[] };
   stepsTitle: string;
-  steps: readonly { title: string; text: string }[];
-  course: string;
-  sideEffects: string;
-  questions: readonly Faq[];
-  action: { title: string; text: string };
-  /** The page about the other treatment. */
-  other: { text: string; href: string };
+  steps: readonly { art: ArtName; title: string; text: string }[];
+  /** Drawing beside the panel "Course and side effects". */
+  art: ArtName;
+  goodToKnow: readonly PanelRow[];
+  questions: keyof typeof faqs;
 }
 
 export const treatments = {
@@ -61,33 +59,19 @@ export const treatments = {
     },
     stepsTitle: 'How rTMS works, step by step',
     steps: [
-      { title: 'Consultation', text: 'A psychiatrist decides if rTMS is suitable and explains the other options.' },
-      { title: 'Setting up', text: 'The team finds the right coil position and strength. This first visit takes longer.' },
-      { title: 'The session', text: 'The person sits in a chair, awake, with ear protection. It can take up to about 40 minutes.' },
-      { title: 'Afterwards', text: 'Most people go back to their usual day. The psychiatrist reviews progress.' },
+      { art: 'psychiatry-consultation', title: 'Consultation', text: 'A psychiatrist decides if rTMS is suitable and explains the other options.' },
+      { art: 'step-plan', title: 'Setting up', text: 'The team finds the right coil position and strength. This first visit takes longer.' },
+      { art: 'care-breathing', title: 'The session', text: 'The person sits in a chair, awake, with ear protection. It can take up to about 40 minutes.' },
+      { art: 'day-care', title: 'Afterwards', text: 'Most people go back to their usual day. The psychiatrist reviews progress.' },
     ],
-    course: 'Commonly five days a week for four to six weeks. The psychiatrist sets the plan for each person.',
-    sideEffects:
-      'Some people have scalp discomfort, a headache or light twitching of the face during a session. These usually settle. Serious effects, such as a seizure, are rare, and the checks before treatment help to lower that risk.',
-    questions: [
-      {
-        q: 'Is rTMS the same as ECT?',
-        a: 'No. During rTMS the person is awake, and the treatment is not meant to cause a seizure. ECT is given under general anaesthesia and is used for more severe illness.',
-      },
-      {
-        q: 'What does it feel like?',
-        a: 'Most people feel tapping on the scalp and hear loud clicks. Some find it uncomfortable at first. The team can pause or adjust the session.',
-      },
-      {
-        q: 'Can medicines continue during rTMS?',
-        a: 'Often, yes. The psychiatrist reviews them before the course starts. Please don’t stop or change a medicine without asking.',
-      },
+    art: 'evidence',
+    goodToKnow: [
+      { icon: 'calendar', title: 'How long is a course?', text: 'Commonly five days a week for four to six weeks. The psychiatrist sets the plan for each person.' },
+      { icon: 'info', title: 'Common side effects', text: 'Some people have scalp discomfort, a headache or light twitching of the face during a session. These usually settle.' },
+      { icon: 'activity', title: 'Rare side effects', text: 'Serious effects, such as a seizure, are rare, and the checks before treatment help to lower that risk.' },
+      { icon: 'phone', title: 'Ask if rTMS is suitable', text: 'The first step is an OPD consultation, Monday to Saturday, 9 AM to 9 PM. No referral is needed.' },
     ],
-    action: {
-      title: 'Ask if rTMS is suitable',
-      text: 'The first step is an OPD consultation, Monday to Saturday, 9 AM to 9 PM. No referral is needed.',
-    },
-    other: { text: 'Read about ECT', href: pages.ect.path },
+    questions: 'rtms',
   },
   ect: {
     name: 'ECT',
@@ -101,7 +85,6 @@ export const treatments = {
     ],
     what: 'What is ECT?',
     about: 'Electroconvulsive therapy, or ECT, is used for some severe mental illnesses. The person is asleep under a short general anaesthetic and has a muscle relaxant. A small, controlled electric current then causes a brief seizure in the brain, while the team watches the heartbeat, breathing and oxygen.',
-    aboutNote: 'This is called modified ECT. The law does not allow ECT without anaesthesia and a muscle relaxant.',
     advised: {
       title: 'When a psychiatrist may advise it',
       items: [
@@ -120,36 +103,22 @@ export const treatments = {
         'For anyone under 18, the law asks for the guardian’s informed consent and prior permission from the Mental Health Review Board.',
         'ECT is always planned. It is not given as emergency treatment.',
       ],
-      dark: true,
     },
     stepsTitle: 'How an ECT session works',
     steps: [
-      { title: 'Health checks', text: 'An anaesthetist checks that a short anaesthetic is suitable. The team says when to stop food and drink.' },
-      { title: 'Going to sleep', text: 'The anaesthetic and muscle relaxant are given through a small drip in the arm.' },
-      { title: 'The treatment', text: 'The current lasts a few seconds. The person is asleep throughout.' },
-      { title: 'Waking up', text: 'Staff stay close until the person is fully awake and steady.' },
+      { art: 'psychiatry-consultation', title: 'Health checks', text: 'An anaesthetist checks that a short anaesthetic is suitable. The team says when to stop food and drink.' },
+      { art: 'sleep', title: 'Going to sleep', text: 'The anaesthetic and muscle relaxant are given through a small drip in the arm.' },
+      { art: 'acute-care', title: 'The treatment', text: 'The current lasts a few seconds. The person is asleep throughout.' },
+      { art: 'families', title: 'Waking up', text: 'Staff stay close until the person is fully awake and steady.' },
     ],
-    course: 'Usually 6 to 12 sessions, two or three a week. The psychiatrist checks progress and memory along the way.',
-    sideEffects:
-      'Headache, aching muscles, nausea and confusion on waking are common and usually pass within hours. Memory problems are also common during a course. Most improve in the weeks after it, but some memories from around that time may not return. Serious problems are rare, and are mainly those of a general anaesthetic.',
-    questions: [
-      {
-        q: 'Can the family be involved?',
-        a: 'Yes, if the person agrees. Family members can meet the psychiatrist and ask questions before consent is given.',
-      },
-      {
-        q: 'What about driving and work?',
-        a: 'No driving during the course unless the psychiatrist says it is fine. An adult should stay with the person for 24 hours after each session. Many people take time off work or study.',
-      },
-      {
-        q: 'What happens after the course?',
-        a: 'Follow-up continues with medicines, therapy or both, to lower the chance of the illness coming back.',
-      },
+    art: 'terms',
+    goodToKnow: [
+      { icon: 'shield-check', title: 'Always under anaesthesia', text: 'This is called modified ECT. The law does not allow ECT without anaesthesia and a muscle relaxant.' },
+      { icon: 'calendar', title: 'How long is a course?', text: 'Usually 6 to 12 sessions, two or three a week. The psychiatrist checks progress and memory along the way.' },
+      { icon: 'info', title: 'Common side effects', text: 'Headache, aching muscles, nausea and confusion on waking usually pass within hours. Memory problems are also common during a course. Most improve in the weeks after it, but some memories from around that time may not return.' },
+      { icon: 'activity', title: 'Rare side effects', text: 'Serious problems are rare, and are mainly those of a general anaesthetic.' },
+      { icon: 'phone', title: 'Talk to a psychiatrist about ECT', text: 'Bring old prescriptions, reports and a list of current medicines to the OPD.' },
     ],
-    action: {
-      title: 'Talk to a psychiatrist about ECT',
-      text: 'Bring old prescriptions, reports and a list of current medicines to the OPD.',
-    },
-    other: { text: 'Read about rTMS', href: pages.rtms.path },
+    questions: 'ect',
   },
 } as const satisfies Record<string, Treatment>;

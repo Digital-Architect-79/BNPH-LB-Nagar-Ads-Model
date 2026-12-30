@@ -114,6 +114,34 @@ export const faqs = {
     night,
     languages,
   ],
+  rtms: [
+    {
+      q: 'Is rTMS the same as ECT?',
+      a: 'No. During rTMS the person is awake, and the treatment is not meant to cause a seizure. ECT is given under general anaesthesia and is used for more severe illness.',
+    },
+    {
+      q: 'What does it feel like?',
+      a: 'Most people feel tapping on the scalp and hear loud clicks. Some find it uncomfortable at first. The team can pause or adjust the session.',
+    },
+    {
+      q: 'Can medicines continue during rTMS?',
+      a: 'Often, yes. The psychiatrist reviews them before the course starts. Please don’t stop or change a medicine without asking.',
+    },
+  ],
+  ect: [
+    {
+      q: 'Can the family be involved?',
+      a: 'Yes, if the person agrees. Family members can meet the psychiatrist and ask questions before consent is given.',
+    },
+    {
+      q: 'What about driving and work?',
+      a: 'No driving during the course unless the psychiatrist says it is fine. An adult should stay with the person for 24 hours after each session. Many people take time off work or study.',
+    },
+    {
+      q: 'What happens after the course?',
+      a: 'Follow-up continues with medicines, therapy or both, to lower the chance of the illness coming back.',
+    },
+  ],
   doctors: [
     {
       q: 'Which doctor will I see?',
