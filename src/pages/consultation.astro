@@ -5,10 +5,15 @@ import Page from '@/layouts/Page.astro';
 import Hero from '@/components/hero/Hero.astro';
 import Note from '@/components/ui/Note.astro';
 import Section from '@/components/ui/Section.astro';
+import Split from '@/components/ui/Split.astro';
+import Art from '@/components/ui/Art.astro';
+import Doctors from '@/components/sections/Doctors.astro';
 import FirstVisitSteps from '@/components/sections/FirstVisitSteps.astro';
 import ItemTiles from '@/components/sections/ItemTiles.astro';
-import LeadDoctor from '@/components/sections/LeadDoctor.astro';
+import Nearby from '@/components/sections/Nearby.astro';
+import PanelRows from '@/components/sections/PanelRows.astro';
 import Questions from '@/components/sections/Questions.astro';
+import SignCards from '@/components/sections/SignCards.astro';
 import TrustStrip from '@/components/sections/TrustStrip.astro';
 import YourVisit from '@/components/sections/YourVisit.astro';
 ---
@@ -16,8 +21,8 @@ import YourVisit from '@/components/sections/YourVisit.astro';
 <Page>
   <Hero
     eyebrow="Outpatient consultation"
-    title="Book a consultation with a psychiatrist in LB Nagar"
-    lead={`OPD Monday to Saturday, 9 AM to 9 PM. Request a call back and the front desk calls you${callbackTime}.`}
+    title="See a psychiatrist in LB Nagar, Hyderabad"
+    lead={`Book an appointment at our mental health OPD, Monday to Saturday, 9 AM to 9 PM. Request a call back and the front desk calls you${callbackTime}.`}
   />
   <TrustStrip
     items={[
@@ -27,8 +32,33 @@ import YourVisit from '@/components/sections/YourVisit.astro';
       { figure: 'Same doctor', label: 'For your follow-ups' },
     ]}
   />
-  <FirstVisitSteps />
-  <Section tone="white" eyebrow="Before you come" title="What to bring">
+  <Doctors title="Our psychiatrists" lead="Each psychiatrist here is a mental health doctor with an MD in psychiatry. You can ask for a doctor by name." />
+  <Section tone="white" eyebrow="Reasons to visit" title="What people come to the OPD for" gap="normal">
+    <SignCards
+      items={[
+        { icon: 'cloud-rain', text: 'Low mood, or no interest in things' },
+        { icon: 'activity', text: 'Worry, fear or panic' },
+        { icon: 'moon', text: 'Trouble sleeping' },
+        { icon: 'search', text: 'Trouble with focus or attention' },
+        { icon: 'lightbulb', text: 'Memory changes in an older family member' },
+        { icon: 'users', text: 'A change in behaviour that the family has noticed' },
+      ]}
+    />
+    <p class="type-small text-center text-ink-2 lg:type-body">You do not need a diagnosis before you come. The psychiatrist listens first, then explains the options.</p>
+  </Section>
+  <FirstVisitSteps title="How to book a psychiatrist appointment" />
+  <Split tone="white" eyebrow="The consultation" title="What happens at the first visit">
+    <Art slot="picture" name="psychiatry-consultation" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
+    <PanelRows
+      rows={[
+        { icon: 'chat', title: 'You talk, the psychiatrist listens', text: 'What has changed, since when, and how it affects sleep, work and life at home.' },
+        { icon: 'file-text', title: 'Your health is part of it', text: 'Earlier illnesses, current medicines and any reports you bring.' },
+        { icon: 'users', title: 'Your family can add what they see', text: 'They are welcome to join the consultation.' },
+        { icon: 'check', title: 'You get a plan in writing', text: 'It may include medicine, therapy or both, and it says what happens next.' },
+      ]}
+    />
+  </Split>
+  <Section tone="grey" eyebrow="Before you come" title="What to bring">
     <ItemTiles
       items={[
         { icon: 'file-text', title: 'Prescriptions and reports', text: 'Any you have from earlier visits or other hospitals.' },
@@ -36,9 +66,9 @@ import YourVisit from '@/components/sections/YourVisit.astro';
         { icon: 'user', title: 'ID proof', text: 'For the person who is seeing the doctor.' },
       ]}
     />
-    <Note>The front desk tells you the consultation fee when you book.</Note>
+    <Note look="white">The front desk tells you the consultation fee when you book.</Note>
   </Section>
-  <LeadDoctor />
+  <Nearby title="A psychiatrist near you in LB Nagar" />
   <Questions of="consultation" />
   <YourVisit />
 </Page>

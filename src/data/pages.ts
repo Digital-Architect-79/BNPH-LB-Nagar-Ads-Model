@@ -46,9 +46,9 @@ export const pages = {
     code: 'OPD',
     lead: leads.consultation,
     photo: 'consultation-room',
-    title: 'Book a Psychiatrist Consultation in LB Nagar | Bharosa',
+    title: 'Psychiatrist in LB Nagar: Book an Appointment | Bharosa',
     description:
-      `Request a call back or call ${phone} to see a psychiatrist in Karmanghat, LB Nagar. OPD Monday to Saturday, 9 AM to 9 PM.`,
+      `Request a call back or call ${phone} for an appointment with a psychiatrist in LB Nagar, Hyderabad. OPD Monday to Saturday, 9 AM to 9 PM.`,
   }),
   emergency: page({
     path: '/emergency/',
@@ -64,17 +64,17 @@ export const pages = {
     code: 'INP',
     lead: leads.inpatient,
     photo: 'ward',
-    title: 'Inpatient Psychiatric Care in LB Nagar, Hyderabad | Bharosa',
+    title: 'Psychiatric Hospital in LB Nagar, Hyderabad | Bharosa',
     description:
-      'Hospital care for a family member who cannot be looked after at home: daily psychiatrist review, therapy and nursing round the clock.',
+      'Psychiatric hospital in Karmanghat for a family member who cannot be looked after at home: daily psychiatrist review, therapy, nursing day and night.',
   }),
   counselling: page({
     path: '/counselling/',
     code: 'CNS',
     lead: leads.counselling,
     photo: 'consultation-room',
-    title: 'Counselling and Therapy in LB Nagar, Hyderabad | Bharosa',
-    description: 'Counselling with psychologists in Karmanghat, LB Nagar: one to one, as a couple or as a family. Request a call back.',
+    title: 'Psychologist and Counselling in LB Nagar | Bharosa Hospital',
+    description: 'Psychologists in Karmanghat, LB Nagar: counselling one to one, as a couple or as a family. Book an appointment or request a call back.',
   }),
   dayCare: page({
     path: '/day-care/',

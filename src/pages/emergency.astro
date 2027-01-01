@@ -1,4 +1,5 @@
 ---
+import { pages } from '@/data/pages';
 import { trust } from '@/data/trust';
 import Page from '@/layouts/Page.astro';
 import EmergencyHero from '@/components/hero/EmergencyHero.astro';
@@ -7,6 +8,8 @@ import Note from '@/components/ui/Note.astro';
 import Section from '@/components/ui/Section.astro';
 import Split from '@/components/ui/Split.astro';
 import LeadDoctor from '@/components/sections/LeadDoctor.astro';
+import ItemTiles from '@/components/sections/ItemTiles.astro';
+import Nearby from '@/components/sections/Nearby.astro';
 import PanelRows from '@/components/sections/PanelRows.astro';
 import Questions from '@/components/sections/Questions.astro';
 import Steps from '@/components/sections/Steps.astro';
@@ -50,7 +53,18 @@ const signs = [
     />
     <Note>Admissions follow the Mental Healthcare Act, 2017. The team explains the type of admission and the person’s rights.</Note>
   </Section>
+  <Section tone="white" eyebrow="If a stay is needed" title="Admission to our psychiatric hospital">
+    <ItemTiles
+      items={[
+        { icon: 'user', title: 'A psychiatrist decides', text: 'Only after seeing the person. Many visits end with treatment and a follow-up.' },
+        { icon: 'moon', title: 'Nursing round the clock', text: 'With a psychiatrist’s review every day of the stay.' },
+        { icon: 'credit-card', title: 'Ask about insurance', text: 'The front desk checks what your policy covers.' },
+        { icon: 'arrow-right', title: 'See inpatient care', text: 'What happens during a stay and what to bring.', href: pages.inpatient.path },
+      ]}
+    />
+  </Section>
   <LeadDoctor />
   <Questions of="emergency" lead="Still unsure? Call us, day or night." />
+  <Nearby title="A psychiatric hospital near you" />
   <YourVisit />
 </Page>

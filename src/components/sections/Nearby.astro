@@ -1,0 +1,32 @@
+---
+/** Areas close to the hospital. The same names as in the ads, so that visitors see they are in the right place. */
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+import type { Tone } from '@/components/ui/Section.astro';
+import { areas } from '@/data/areas';
+
+interface Props {
+  title: string;
+  tone?: Tone;
+}
+const { title, tone = 'linen' } = Astro.props;
+---
+
+<Section
+  {tone}
+  eyebrow="Near you"
+  {title}
+  lead="We are on Main Road in Karmanghat, opposite TKR College Kaman. These parts of Hyderabad are close by."
+  gap="normal"
+>
+  <ul class="flex flex-wrap justify-center gap-2.5 lg:gap-4">
+    {
+      areas.map((name) => (
+        <li class="flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5">
+          <Icon name="map-pin" size={17} />
+          <span class="type-strong">{name}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
