@@ -2,9 +2,12 @@
 import { trust } from '@/data/trust';
 import Page from '@/layouts/Page.astro';
 import Hero from '@/components/hero/Hero.astro';
+import Note from '@/components/ui/Note.astro';
 import Section from '@/components/ui/Section.astro';
+import Doctors from '@/components/sections/Doctors.astro';
+import Facilities from '@/components/sections/Facilities.astro';
 import ItemTiles from '@/components/sections/ItemTiles.astro';
-import LeadDoctor from '@/components/sections/LeadDoctor.astro';
+import Nearby from '@/components/sections/Nearby.astro';
 import Questions from '@/components/sections/Questions.astro';
 import Steps from '@/components/sections/Steps.astro';
 import TrustStrip from '@/components/sections/TrustStrip.astro';
@@ -14,8 +17,8 @@ import YourVisit from '@/components/sections/YourVisit.astro';
 <Page>
   <Hero
     eyebrow="Inpatient care"
-    title="Inpatient psychiatric care in Hyderabad, with nursing round the clock"
-    lead="When care at home is not enough, our team admits and looks after your family member day and night."
+    title="Psychiatric hospital in LB Nagar, Hyderabad, with nursing round the clock"
+    lead="When care at home is not enough, our mental health hospital looks after your family member day and night."
   />
   <TrustStrip
     items={[
@@ -25,15 +28,25 @@ import YourVisit from '@/components/sections/YourVisit.astro';
       trust.emergency,
     ]}
   />
+  <Section tone="linen" eyebrow="Admission" title="How admission works" lead="Bharosa has been in LB Nagar since 2018.">
+    <Steps
+      items={[
+        { art: 'step-call', title: 'Call or come in', text: 'Any time, day or night. Tell us what is happening at home.' },
+        { art: 'psychiatry-consultation', title: 'A psychiatrist sees the person', text: 'They decide with the family whether a stay is the right step.' },
+        { art: 'admission', title: 'The front desk helps with admission', text: 'They check what your insurance covers.' },
+      ]}
+    />
+    <Note>Admissions follow the Mental Healthcare Act, 2017. The team explains the type of admission and the person’s rights.</Note>
+  </Section>
   {/* A line about ECT stays off this page until the hospital decides (question 10). */}
   <Section tone="white" eyebrow="During the stay" title="Care during a stay">
     <ItemTiles
       items={[
-        { icon: 'user', title: 'Daily psychiatrist review' },
-        { icon: 'chat', title: 'Therapy sessions' },
-        { icon: 'moon', title: 'Nursing round the clock' },
-        { icon: 'users', title: 'Family meetings' },
-        { icon: 'file-text', title: 'Discharge planning' },
+        { icon: 'user', title: 'Daily psychiatrist review', text: 'The plan is checked every day and changed when needed.' },
+        { icon: 'chat', title: 'Therapy sessions', text: 'Sessions with a psychologist.' },
+        { icon: 'moon', title: 'Nursing round the clock', text: 'Someone is there day and night.' },
+        { icon: 'users', title: 'Family meetings', text: 'The family hears how things are going.' },
+        { icon: 'file-text', title: 'Discharge planning', text: 'Plans for going home and the care after it.' },
       ]}
     />
   </Section>
@@ -57,7 +70,9 @@ import YourVisit from '@/components/sections/YourVisit.astro';
       ]}
     />
   </Section>
-  <LeadDoctor />
+  <Facilities />
+  <Doctors title="Our psychiatrists" />
   <Questions of="inpatient" />
+  <Nearby title="A psychiatric hospital near you" />
   <YourVisit />
 </Page>

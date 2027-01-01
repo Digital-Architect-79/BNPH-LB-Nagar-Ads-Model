@@ -23,6 +23,19 @@ const familyComesToo: Faq = {
   q: 'Can my family come with me?',
   a: 'Yes. Family members are welcome, and they can join the consultation.',
 };
+const bothHelp: Faq = {
+  q: 'Do I need a psychiatrist or a psychologist?',
+  a: 'A psychiatrist is a medical doctor who can diagnose and prescribe. A psychologist offers counselling and therapy, and does not prescribe medicines. Both work on one campus here, so the front desk can guide you.',
+};
+const medicines: Faq = {
+  q: 'Will I have to take medicines?',
+  a: 'Not always. If the psychiatrist thinks a medicine can help, they explain why and what to watch for. Therapy may be suggested instead, or along with it.',
+};
+const confidential: Faq = {
+  q: 'Is it confidential?',
+  a: 'Yes. What you say stays with you and the team treating you. The Mental Healthcare Act, 2017 gives every patient a right to confidentiality.',
+};
+const insurance: Faq = { q: 'Is the stay covered by insurance?', a: 'It depends on your policy. Our front desk checks what it covers before admission.' };
 const papers = 'Previous prescriptions and reports, a list of current medicines and ID proof.';
 
 export const faqs = {
@@ -41,15 +54,31 @@ export const faqs = {
   ],
   psychiatry: [
     referral,
+    bothHelp,
     ...(missing.firstVisitLength ? [{ q: 'How long is the first visit?', a: `${missing.firstVisitLength}.` }] : []),
+    { q: 'Do you see people for insomnia and other sleep problems?', a: 'Yes. The psychiatrist looks for what is behind the poor sleep, such as worry, low mood, habits or another illness, and plans the treatment from there.' },
+    {
+      q: 'Can you check memory or focus problems?',
+      a: 'Yes. A psychiatrist asks about memory, attention, sleep and mood, looks at current medicines, and suggests tests if they are needed.',
+    },
+    medicines,
     { ...familyComesToo, q: 'Can my family come?' },
+    confidential,
     languages,
   ],
   consultation: [
+    {
+      q: 'How do I book a psychiatrist appointment?',
+      a: `Use the form on this page, send a WhatsApp message or call ${phoneFull}. The front desk fixes a time with you. You can also walk in during OPD hours.`,
+    },
     referral,
     opdHours,
+    bothHelp,
+    { q: 'Can I ask for a doctor by name?', a: 'Yes. Tell the front desk, and they check when that psychiatrist is in the OPD.' },
+    medicines,
     { q: 'Can I book for a family member?', a: 'Yes. Request a call back and tell the front desk who the visit is for.' },
     familyComesToo,
+    confidential,
     languages,
   ],
   emergency: [
@@ -66,21 +95,31 @@ export const faqs = {
       q: 'What should we bring?',
       a: 'Medical history, current medicines and ID proof, if they are at hand. Do not delay coming to look for them.',
     },
+    { q: 'Can the family stay informed?', a: 'Yes. The team tells the family what happens next and why, and answers questions.' },
+    { ...insurance, q: 'Does insurance cover a hospital stay?' },
   ],
   inpatient: [
     whoStays,
     howLong,
     familyVisits,
+    insurance,
+    { q: 'What should we bring for admission?', a: 'Clothes, toiletries, medical history, current medicines and ID proof.' },
     { q: 'Is there 24-hour help?', a: 'Yes. Nursing is round the clock, and psychiatric emergency care is open 24x7.' },
     afterDischarge,
   ],
   counselling: [
+    {
+      q: 'What happens in the first session?',
+      a: 'You talk about what brings you, at your own pace. The psychologist asks a few questions, and at the end you agree on a plan together.',
+    },
     { q: 'Do psychologists prescribe medicines?', a: 'No. If you need medicines, a psychiatrist sees you.' },
-    { q: 'Can I come with my partner or family?', a: 'Yes. Sessions can be one to one, as a couple or as a family.' },
+    { q: 'Do you offer couples therapy and family counselling?', a: 'Yes. Sessions can be one to one, as a couple or as a family.' },
     {
       q: 'How many sessions will I need?',
       a: 'It depends on the person. Your psychologist explains the plan after the first session.',
     },
+    { q: 'Do you offer counselling for children and teenagers?', a: 'Yes. A parent or guardian makes the request, and parents are part of every step.' },
+    confidential,
     referral,
     languages,
   ],

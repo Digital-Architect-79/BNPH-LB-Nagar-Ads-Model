@@ -3,10 +3,14 @@ import { pages } from '@/data/pages';
 import { trust } from '@/data/trust';
 import Page from '@/layouts/Page.astro';
 import Hero from '@/components/hero/Hero.astro';
+import Art from '@/components/ui/Art.astro';
 import Section from '@/components/ui/Section.astro';
+import Split from '@/components/ui/Split.astro';
 import ArtCards from '@/components/sections/ArtCards.astro';
 import Conditions from '@/components/sections/Conditions.astro';
 import Doctors from '@/components/sections/Doctors.astro';
+import Nearby from '@/components/sections/Nearby.astro';
+import PanelRows from '@/components/sections/PanelRows.astro';
 import Questions from '@/components/sections/Questions.astro';
 import TrustStrip from '@/components/sections/TrustStrip.astro';
 import Why from '@/components/sections/Why.astro';
@@ -52,8 +56,21 @@ import YourVisit from '@/components/sections/YourVisit.astro';
     />
   </Section>
   <Conditions />
+  <Split tone="linen" eyebrow="Treatment" title="Treatment a psychiatrist may suggest" lead="The plan depends on the person. It is written down and reviewed at each follow-up.">
+    <Art slot="picture" name="step-plan" class="aspect-[400/210] w-full rounded-panel max-lg:hidden" />
+    <PanelRows
+      rows={[
+        { icon: 'file-text', title: 'Medicine', text: 'When it can help. The psychiatrist explains why, for how long and what to watch for.' },
+        { icon: 'chat', title: 'Therapy', text: 'Sessions with a psychologist on the same campus, alone or along with medicine.' },
+        { icon: 'users', title: 'Family meetings', text: 'So that everyone at home knows the plan.' },
+        { icon: 'sun', title: 'Day care', text: 'Structured days at the hospital, home by evening.' },
+        { icon: 'home', title: 'A hospital stay', text: 'Only when care at home is not safe or not enough.' },
+      ]}
+    />
+  </Split>
+  <Doctors title="Our psychiatrists" />
   <Why />
-  <Doctors />
   <Questions of="psychiatry" />
+  <Nearby title="Mental health care near you" />
   <YourVisit />
 </Page>

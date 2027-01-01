@@ -36,10 +36,10 @@ All pages are `noindex, follow`.
 |---|---|---|---|---|
 | `/` | HOM | `437:3243` / `437:4789` | waiting-hall | Psychiatry Hospital in LB Nagar, Hyderabad \| Bharosa |
 | `/psychiatry-services/` | PSY | `437:6037` / `437:7098` | waiting-hall | Psychiatrist in LB Nagar, Hyderabad \| Bharosa Hospital |
-| `/consultation/` | OPD | `437:7904` / `437:8614` | consultation-room | Book a Psychiatrist Consultation in LB Nagar \| Bharosa |
+| `/consultation/` | OPD | `437:7904` / `437:8614` | consultation-room | Psychiatrist in LB Nagar: Book an Appointment \| Bharosa |
 | `/emergency/` | EMG | `437:9482` / `437:10171` | waiting-hall | 24x7 Psychiatric Emergency in LB Nagar, Hyderabad \| Bharosa |
-| `/inpatient-care/` | INP | `438:10545` / `438:11231` | ward | Inpatient Psychiatric Care in LB Nagar, Hyderabad \| Bharosa |
-| `/counselling/` | CNS | `438:12223` / `438:13127` | consultation-room | Counselling and Therapy in LB Nagar, Hyderabad \| Bharosa |
+| `/inpatient-care/` | INP | `438:10545` / `438:11231` | ward | Psychiatric Hospital in LB Nagar, Hyderabad \| Bharosa |
+| `/counselling/` | CNS | `438:12223` / `438:13127` | consultation-room | Psychologist and Counselling in LB Nagar \| Bharosa Hospital |
 | `/day-care/` | DAY | `438:13988` / `438:14751` | waiting-hall | Psychiatric Day Care in LB Nagar, Hyderabad \| Bharosa |
 | `/child-and-teen/` | CHD | `438:15617` / `438:16391` | consultation-room | Child and Teen Mental Health in LB Nagar \| Bharosa |
 | `/older-adults/` | OLD | `438:17085` / `438:17586` | waiting-hall | Memory Care for Older Adults in LB Nagar \| Bharosa |
@@ -252,10 +252,10 @@ The brief gave questions without answers, and section names without text. These 
 |---|---|
 | `/` | Psychiatrists, inpatient care and 24x7 psychiatric emergency at Bharosa Neuro Psychiatry Hospital, Karmanghat, LB Nagar. Request a call back. |
 | `/psychiatry-services/` | See a psychiatrist at Bharosa Neuro Psychiatry Hospital, Karmanghat. OPD Monday to Saturday, emergency care 24x7. |
-| `/consultation/` | Request a call back or call +91 95050 58886 to see a psychiatrist in Karmanghat, LB Nagar. OPD Monday to Saturday, 9 AM to 9 PM. |
+| `/consultation/` | Request a call back or call +91 95050 58886 for an appointment with a psychiatrist in LB Nagar, Hyderabad. OPD Monday to Saturday, 9 AM to 9 PM. |
 | `/emergency/` | In a mental health crisis, call +91 95050 58886 any time. Psychiatric emergency care in Karmanghat, LB Nagar, open day and night. |
-| `/inpatient-care/` | Hospital care for a family member who cannot be looked after at home: daily psychiatrist review, therapy and nursing round the clock. |
-| `/counselling/` | Counselling with psychologists in Karmanghat, LB Nagar: one to one, as a couple or as a family. Request a call back. |
+| `/inpatient-care/` | Psychiatric hospital in Karmanghat for a family member who cannot be looked after at home: daily psychiatrist review, therapy, nursing day and night. |
+| `/counselling/` | Psychologists in Karmanghat, LB Nagar: counselling one to one, as a couple or as a family. Book an appointment or request a call back. |
 | `/day-care/` | A structured day of therapy and activities in LB Nagar, Monday to Saturday, 10 AM to 4 PM. Home by evening. |
 | `/child-and-teen/` | Help for school stress, attention, behaviour, mood and development in Karmanghat, LB Nagar, with parents part of every step. |
 | `/older-adults/` | Help for memory problems, low mood, sleep and confusion in older family members. OPD Monday to Saturday in Karmanghat, LB Nagar. |

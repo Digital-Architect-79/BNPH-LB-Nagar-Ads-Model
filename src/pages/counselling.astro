@@ -5,8 +5,11 @@ import Hero from '@/components/hero/Hero.astro';
 import Note from '@/components/ui/Note.astro';
 import Section from '@/components/ui/Section.astro';
 import ArtCards from '@/components/sections/ArtCards.astro';
+import Nearby from '@/components/sections/Nearby.astro';
 import Psychologists from '@/components/sections/Psychologists.astro';
 import Questions from '@/components/sections/Questions.astro';
+import SignCards from '@/components/sections/SignCards.astro';
+import Steps from '@/components/sections/Steps.astro';
 import TrustStrip from '@/components/sections/TrustStrip.astro';
 import YourVisit from '@/components/sections/YourVisit.astro';
 ---
@@ -14,8 +17,8 @@ import YourVisit from '@/components/sections/YourVisit.astro';
 <Page>
   <Hero
     eyebrow="Counselling and therapy"
-    title="Counselling and therapy in LB Nagar"
-    lead="Talk one to one, as a couple or as a family with our psychologists."
+    title="Psychologists and counselling in LB Nagar, Hyderabad"
+    lead="Talk to a psychologist or therapist one to one, as a couple or as a family. Book an appointment by call back, WhatsApp or phone."
   />
   <TrustStrip
     items={[
@@ -25,21 +28,45 @@ import YourVisit from '@/components/sections/YourVisit.astro';
       trust.languages,
     ]}
   />
+  <Section tone="grey" eyebrow="Who it is for" title="What people come to counselling for" gap="normal">
+    <SignCards
+      items={[
+        { icon: 'activity', text: 'Stress at work, in college or at home' },
+        { icon: 'cloud-rain', text: 'Worry or low mood' },
+        { icon: 'heart', text: 'Grief after a loss' },
+        { icon: 'bell', text: 'Anger that is hard to manage' },
+        { icon: 'users', text: 'Strain between partners or in the family' },
+        { icon: 'smile', text: 'A child or teenager who needs support, with parents involved' },
+      ]}
+    />
+    <p class="type-small text-center text-ink-2 lg:type-body">You do not need a diagnosis to start.</p>
+  </Section>
+  <Psychologists />
+  <Section tone="white" eyebrow="How it works" title="How to book a psychologist appointment">
+    <Steps
+      items={[
+        { art: 'step-call', title: 'Ask for a time', text: 'Use the form, call or send a WhatsApp message.' },
+        { art: 'step-card', title: 'We call you back', text: 'The front desk helps you find a time and a psychologist.' },
+        { art: 'counselling-and-therapy', title: 'The first session', text: 'You talk about what brings you and what you would like to change.' },
+        { art: 'step-plan', title: 'A plan you agree on', text: 'Your psychologist explains the kind of therapy and how often to meet.' },
+      ]}
+    />
+  </Section>
   <Section tone="grey" eyebrow="Types of therapy" title="Therapies we offer">
     <ArtCards
       items={[
-        { art: 'therapy-cbt', title: 'CBT', text: 'How thoughts, feelings and actions link, and what to change.' },
-        { art: 'therapy-dbt', title: 'DBT', text: 'Skills for strong emotions and difficult moments.' },
-        { art: 'therapy-person-centred', title: 'ACT', text: 'Making room for hard feelings while doing what matters.' },
+        { art: 'therapy-cbt', title: 'Cognitive behavioural therapy (CBT)', text: 'How thoughts, feelings and actions link, and what to change.' },
+        { art: 'therapy-dbt', title: 'Dialectical behaviour therapy (DBT)', text: 'Skills for strong emotions and difficult moments.' },
+        { art: 'therapy-person-centred', title: 'Acceptance and commitment therapy (ACT)', text: 'Making room for hard feelings while doing what matters.' },
         { art: 'care-breathing', title: 'Mindfulness-based therapy', text: 'Simple practice in paying attention to the present.' },
-        { art: 'care-family', title: 'Family therapy', text: 'The family works on one problem together.' },
+        { art: 'care-family', title: 'Couple and family therapy', text: 'Partners or the whole family work on one problem together.' },
         { art: 'care-group', title: 'Group therapy', text: 'Sessions with others who face similar problems.' },
         { art: 'care-play', title: 'Art and music therapy', text: 'Expressing feelings through making, not only talking.' },
       ]}
     />
     <Note look="white">Psychologists do not prescribe medicines. If you need medicines, a psychiatrist sees you.</Note>
   </Section>
-  <Psychologists />
   <Questions of="counselling" />
+  <Nearby title="A counselling centre near you" />
   <YourVisit />
 </Page>
